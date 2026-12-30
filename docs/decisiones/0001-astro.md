@@ -18,10 +18,10 @@ Usar Astro con TypeScript estricto y generar un sitio estático.
 
 ## Alternativas
 
-| Opción | A favor | Por qué no |
-|---|---|---|
-| Next.js | Muy demandado; también puede exportar un sitio estático | Envía React al navegador aunque la página no tenga interacción. Sus ventajas de servidor aquí no se usan |
-| React con Vite | Es lo que el autor ya conoce | Parte de una página vacía que se rellena en el navegador. Prerenderizado, rutas, idiomas y validación habría que añadirlos aparte |
+| Opción         | A favor                                                 | Por qué no                                                                                                                        |
+| -------------- | ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Next.js        | Muy demandado; también puede exportar un sitio estático | Envía React al navegador aunque la página no tenga interacción. Sus ventajas de servidor aquí no se usan                          |
+| React con Vite | Es lo que el autor ya conoce                            | Parte de una página vacía que se rellena en el navegador. Prerenderizado, rutas, idiomas y validación habría que añadirlos aparte |
 
 ## Consecuencias
 

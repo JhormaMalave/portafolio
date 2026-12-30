@@ -35,10 +35,10 @@ Los criterios visuales se comprueban a 1366×768 (escritorio) y a 390×844 (móv
 
 **Issue:** [#2](https://github.com/JhormaMalave/portafolio/issues/2)
 
-- [ ] Astro funciona en local con TypeScript estricto.
-- [ ] La versión de Node está fijada en el repositorio.
-- [ ] Un solo comando ejecuta linter, formato y tipos.
-- [ ] Playwright comprueba que la página inicial carga.
+- [x] Astro funciona en local con TypeScript estricto.
+- [x] La versión de Node está fijada en el repositorio.
+- [x] Un solo comando ejecuta linter, formato y tipos.
+- [x] Playwright comprueba que la página inicial carga.
 - [ ] La CI ejecuta todo en cada PR y GitHub impide integrar si algo falla.
 - [ ] Se comprobó con un error intencionado que la CI bloquea.
 
