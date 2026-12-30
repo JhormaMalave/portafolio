@@ -1,0 +1,109 @@
+# Hoja de ruta
+
+Las fases se hacen en orden y de una en una. Al terminar cada una, el trabajo se detiene hasta que el autor la revisa.
+
+## Criterios comunes a todas las fases
+
+- El trabajo llega a `main` por un PR que cierra el issue de la fase.
+- Otra sesión revisó el PR y cada hallazgo tiene respuesta.
+- El linter y las pruebas pasan. Este criterio se aplica desde la fase 1, que es la que los crea.
+- Las decisiones nuevas están en [`docs/decisiones/`](decisiones/README.md).
+- El autor aprobó el resultado.
+
+## Fase 0: Documentación
+
+**Alcance:** dejar por escrito qué se construye, en qué orden y por qué.
+
+- [ ] Existen la visión, la hoja de ruta y el README.
+- [ ] Las propuestas aprobadas están registradas como decisiones; la primera explica por qué Astro.
+- [ ] Hay plantillas de issue y de PR.
+- [ ] Cada fase tiene su issue en GitHub.
+- [ ] `main` solo admite cambios por PR y con squash.
+
+## Fase 1: Base técnica
+
+**Alcance:** un proyecto Astro mínimo en el que los errores no puedan llegar a `main`.
+
+- [ ] Astro funciona en local con TypeScript estricto.
+- [ ] La versión de Node está fijada en el repositorio.
+- [ ] Un solo comando ejecuta linter, formato y tipos.
+- [ ] Playwright comprueba que la página inicial carga.
+- [ ] La CI ejecuta todo en cada PR y GitHub impide integrar si algo falla.
+- [ ] Se comprobó con un error intencionado que la CI bloquea.
+
+## Fase 2: Configuración de IA
+
+**Alcance:** que cualquier sesión de IA trabaje con las mismas reglas, y que cada pieza tenga un motivo escrito.
+
+- [ ] `CLAUDE.md` contiene solo lo necesario en cada sesión y enlaza a `docs/`.
+- [ ] Hay reglas de diseño, de contenido bilingüe y de pruebas.
+- [ ] Hay skills para iniciar una fase, agregar un proyecto y hacer una revisión visual.
+- [ ] Un hook aplica el formato y los permisos impiden el push directo a `main`.
+- [ ] Se probó cada hook y cada permiso, también en el caso que deben bloquear.
+
+## Fase 3: Despliegue
+
+**Alcance:** publicar el sitio y poder ver cada PR antes de integrarlo.
+
+- [ ] El alojamiento está elegido y registrado como decisión.
+- [ ] `main` se publica automáticamente.
+- [ ] Cada PR tiene su propia vista previa.
+- [ ] No hay secretos en el repositorio.
+
+## Fase 4: Diseño
+
+**Alcance:** un prototipo de los modos día y noche. No se construye ninguna página hasta que el autor lo apruebe.
+
+- [ ] El prototipo muestra los dos modos con el mismo HTML.
+- [ ] Se ve bien en escritorio y en móvil.
+- [ ] Los colores cumplen WCAG AA, con los valores medidos.
+- [ ] Colores, biseles y tipografías están definidos como variables.
+- [ ] Los recursos gráficos son propios y las tipografías tienen licencia compatible.
+- [ ] El autor aprobó el prototipo.
+
+## Fase 5: Estructura
+
+**Alcance:** ventanas, barra de tareas, menú y selectores de idioma y de modo.
+
+- [ ] Se navega con un clic o con teclado, con el foco siempre visible.
+- [ ] El CV y el contacto están visibles en todas las páginas. Hasta la fase 6 pueden ser enlaces de ejemplo, marcados como tales.
+- [ ] El selector de idioma lleva a la misma página en el otro idioma.
+- [ ] El modo elegido se recuerda y la página no parpadea al cargar.
+- [ ] En móvil hay una sola columna.
+- [ ] Hay pruebas de menú, idioma y modo.
+
+## Fase 6: Contenido
+
+**Alcance:** el esquema de los proyectos y los textos en ambos idiomas.
+
+- [ ] El esquema define los campos obligatorios de un proyecto.
+- [ ] El build falla si falta un campo o una traducción, y hay una prueba de cada caso.
+- [ ] Hay dos o tres proyectos reales, al menos uno con Rails y React.
+- [ ] El autor confirmó que todos los datos son ciertos.
+
+## Fase 7: Páginas
+
+**Alcance:** inicio, proyectos, cómo trabajo y contacto.
+
+- [ ] Las cuatro páginas existen en ambos idiomas y siguen el prototipo aprobado.
+- [ ] La portada dice quién es el autor, qué hace y cómo contactarlo sin necesidad de desplazarse.
+- [ ] «Cómo trabajo» enlaza a evidencia real de este repositorio.
+- [ ] No queda contenido de ejemplo.
+
+## Fase 8: Terminal interactiva (opcional)
+
+**Alcance:** un extra para quien quiera curiosear. Antes de empezar, el autor decide si se hace.
+
+- [ ] Todo lo que ofrece la terminal también está en el menú.
+- [ ] Funciona con teclado y con lector de pantalla.
+- [ ] Su JavaScript solo se carga donde se usa.
+
+## Fase 9: Lanzamiento
+
+**Alcance:** las últimas comprobaciones y el dominio definitivo.
+
+- [ ] Lighthouse da 95 o más en sus cuatro categorías, en móvil y escritorio.
+- [ ] Se revisó la accesibilidad con una herramienta automática y a mano con teclado y lector de pantalla.
+- [ ] Cada página tiene título, descripción, imagen para compartir y enlace a su versión en el otro idioma.
+- [ ] El dominio funciona con HTTPS.
+- [ ] La licencia está definida.
