@@ -14,6 +14,8 @@ Las fases se hacen en orden y de una en una. Al terminar cada una, el trabajo se
 
 **Alcance:** dejar por escrito qué se construye, en qué orden y por qué.
 
+**Issue:** [#1](https://github.com/JhormaMalave/portafolio/issues/1)
+
 - [ ] Existen la visión, la hoja de ruta y el README.
 - [ ] Las propuestas aprobadas están registradas como decisiones; la primera explica por qué Astro.
 - [ ] Hay plantillas de issue y de PR.
@@ -23,6 +25,8 @@ Las fases se hacen en orden y de una en una. Al terminar cada una, el trabajo se
 ## Fase 1: Base técnica
 
 **Alcance:** un proyecto Astro mínimo en el que los errores no puedan llegar a `main`.
+
+**Issue:** [#2](https://github.com/JhormaMalave/portafolio/issues/2)
 
 - [ ] Astro funciona en local con TypeScript estricto.
 - [ ] La versión de Node está fijada en el repositorio.
@@ -35,6 +39,8 @@ Las fases se hacen en orden y de una en una. Al terminar cada una, el trabajo se
 
 **Alcance:** que cualquier sesión de IA trabaje con las mismas reglas, y que cada pieza tenga un motivo escrito.
 
+**Issue:** [#3](https://github.com/JhormaMalave/portafolio/issues/3)
+
 - [ ] `CLAUDE.md` contiene solo lo necesario en cada sesión y enlaza a `docs/`.
 - [ ] Hay reglas de diseño, de contenido bilingüe y de pruebas.
 - [ ] Hay skills para iniciar una fase, agregar un proyecto y hacer una revisión visual.
@@ -45,6 +51,8 @@ Las fases se hacen en orden y de una en una. Al terminar cada una, el trabajo se
 
 **Alcance:** publicar el sitio y poder ver cada PR antes de integrarlo.
 
+**Issue:** [#4](https://github.com/JhormaMalave/portafolio/issues/4)
+
 - [ ] El alojamiento está elegido y registrado como decisión.
 - [ ] `main` se publica automáticamente.
 - [ ] Cada PR tiene su propia vista previa.
@@ -53,6 +61,8 @@ Las fases se hacen en orden y de una en una. Al terminar cada una, el trabajo se
 ## Fase 4: Diseño
 
 **Alcance:** un prototipo de los modos día y noche. No se construye ninguna página hasta que el autor lo apruebe.
+
+**Issue:** [#5](https://github.com/JhormaMalave/portafolio/issues/5)
 
 - [ ] El prototipo muestra los dos modos con el mismo HTML.
 - [ ] Se ve bien en escritorio y en móvil.
@@ -65,6 +75,8 @@ Las fases se hacen en orden y de una en una. Al terminar cada una, el trabajo se
 
 **Alcance:** ventanas, barra de tareas, menú y selectores de idioma y de modo.
 
+**Issue:** [#6](https://github.com/JhormaMalave/portafolio/issues/6)
+
 - [ ] Se navega con un clic o con teclado, con el foco siempre visible.
 - [ ] El CV y el contacto están visibles en todas las páginas. Hasta la fase 6 pueden ser enlaces de ejemplo, marcados como tales.
 - [ ] El selector de idioma lleva a la misma página en el otro idioma.
@@ -76,6 +88,8 @@ Las fases se hacen en orden y de una en una. Al terminar cada una, el trabajo se
 
 **Alcance:** el esquema de los proyectos y los textos en ambos idiomas.
 
+**Issue:** [#7](https://github.com/JhormaMalave/portafolio/issues/7)
+
 - [ ] El esquema define los campos obligatorios de un proyecto.
 - [ ] El build falla si falta un campo o una traducción, y hay una prueba de cada caso.
 - [ ] Hay dos o tres proyectos reales, al menos uno con Rails y React.
@@ -84,6 +98,8 @@ Las fases se hacen en orden y de una en una. Al terminar cada una, el trabajo se
 ## Fase 7: Páginas
 
 **Alcance:** inicio, proyectos, cómo trabajo y contacto.
+
+**Issue:** [#8](https://github.com/JhormaMalave/portafolio/issues/8)
 
 - [ ] Las cuatro páginas existen en ambos idiomas y siguen el prototipo aprobado.
 - [ ] La portada dice quién es el autor, qué hace y cómo contactarlo sin necesidad de desplazarse.
@@ -94,6 +110,8 @@ Las fases se hacen en orden y de una en una. Al terminar cada una, el trabajo se
 
 **Alcance:** un extra para quien quiera curiosear. Antes de empezar, el autor decide si se hace.
 
+**Issue:** [#9](https://github.com/JhormaMalave/portafolio/issues/9)
+
 - [ ] Todo lo que ofrece la terminal también está en el menú.
 - [ ] Funciona con teclado y con lector de pantalla.
 - [ ] Su JavaScript solo se carga donde se usa.
@@ -101,6 +119,8 @@ Las fases se hacen en orden y de una en una. Al terminar cada una, el trabajo se
 ## Fase 9: Lanzamiento
 
 **Alcance:** las últimas comprobaciones y el dominio definitivo.
+
+**Issue:** [#10](https://github.com/JhormaMalave/portafolio/issues/10)
 
 - [ ] Lighthouse da 95 o más en sus cuatro categorías, en móvil y escritorio.
 - [ ] Se revisó la accesibilidad con una herramienta automática y a mano con teclado y lector de pantalla.
