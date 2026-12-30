@@ -11,7 +11,7 @@ La sesión de IA que escribe un cambio tiende a dar por buenas sus propias supos
 
 Cada PR se revisa en una sesión de IA nueva, que no participó en el cambio.
 
-- **Recibe:** el issue de la fase, la visión, las decisiones y el diff.
+- **Recibe:** el issue de la fase, la visión, la hoja de ruta, las decisiones y el diff.
 - **No recibe:** la conversación en la que se escribió el cambio.
 - **Entrega:** un comentario en el PR con los hallazgos ordenados por gravedad. No modifica archivos ni integra.
 - **Después:** el autor decide qué se corrige y qué no, y la respuesta queda en el PR.

@@ -13,7 +13,7 @@ Usar Astro con TypeScript estricto y generar un sitio estático.
 
 - Genera HTML y no envía JavaScript al navegador salvo que se pida.
 - Permite añadir React en un componente concreto sin convertir todo el sitio en una aplicación.
-- Valida el contenido contra un esquema al compilar, que es lo que necesita la fase 6.
+- Valida los campos de cada contenido contra un esquema al compilar. Es la base de la fase 6, aunque detectar una traducción ausente puede exigir una comprobación propia, según cómo se organicen los archivos.
 - Incluye rutas por idioma.
 
 ## Alternativas
@@ -27,4 +27,5 @@ Usar Astro con TypeScript estricto y generar un sitio estático.
 
 - El autor tiene que aprender la sintaxis de Astro.
 - El sitio no demuestra por sí solo experiencia con React; eso corresponde a los proyectos.
-- Si algún día hiciera falta lógica de servidor, habría que revisar esta decisión.
+- Si algún día hiciera falta lógica de servidor, Astro la admite con un adaptador. Habría que revisar la salida estática, no la elección de Astro.
+- El build de Astro no comprueba los tipos, así que la fase 1 debe hacerlo aparte.

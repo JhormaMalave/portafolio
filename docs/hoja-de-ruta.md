@@ -9,6 +9,13 @@ Las fases se hacen en orden y de una en una. Al terminar cada una, el trabajo se
 - El linter y las pruebas pasan. Este criterio se aplica desde la fase 1, que es la que los crea.
 - Las decisiones nuevas están en [`docs/decisiones/`](decisiones/README.md).
 - El autor aprobó el resultado.
+- Las casillas de la fase se marcan en su propio PR, aquí y en el issue, cuando se ha comprobado cada criterio.
+
+El issue de cada fase indica además qué queda fuera de su alcance.
+
+## Tamaños de referencia
+
+Los criterios visuales se comprueban a 1366×768 (escritorio) y a 390×844 (móvil).
 
 ## Fase 0: Documentación
 
@@ -16,11 +23,11 @@ Las fases se hacen en orden y de una en una. Al terminar cada una, el trabajo se
 
 **Issue:** [#1](https://github.com/JhormaMalave/portafolio/issues/1)
 
-- [ ] Existen la visión, la hoja de ruta y el README.
-- [ ] Las propuestas aprobadas están registradas como decisiones; la primera explica por qué Astro.
-- [ ] Hay plantillas de issue y de PR.
-- [ ] Cada fase tiene su issue en GitHub.
-- [ ] `main` solo admite cambios por PR y con squash.
+- [x] Existen la visión, la hoja de ruta y el README.
+- [x] Las propuestas aprobadas están registradas como decisiones; la primera explica por qué Astro.
+- [x] Hay plantillas de issue y de PR.
+- [x] Cada fase tiene su issue en GitHub.
+- [x] `main` solo admite cambios por PR y con squash.
 
 ## Fase 1: Base técnica
 
@@ -43,7 +50,7 @@ Las fases se hacen en orden y de una en una. Al terminar cada una, el trabajo se
 
 - [ ] `CLAUDE.md` contiene solo lo necesario en cada sesión y enlaza a `docs/`.
 - [ ] Hay reglas de diseño, de contenido bilingüe y de pruebas.
-- [ ] Hay skills para iniciar una fase, agregar un proyecto y hacer una revisión visual.
+- [ ] Hay skills para iniciar una fase y hacer una revisión visual.
 - [ ] Un hook aplica el formato y los permisos impiden el push directo a `main`.
 - [ ] Se probó cada hook y cada permiso, también en el caso que deben bloquear.
 
@@ -65,10 +72,11 @@ Las fases se hacen en orden y de una en una. Al terminar cada una, el trabajo se
 **Issue:** [#5](https://github.com/JhormaMalave/portafolio/issues/5)
 
 - [ ] El prototipo muestra los dos modos con el mismo HTML.
-- [ ] Se ve bien en escritorio y en móvil.
+- [ ] En los dos tamaños de referencia no hay desplazamiento horizontal, texto cortado ni elementos superpuestos por error.
 - [ ] Los colores cumplen WCAG AA, con los valores medidos.
 - [ ] Colores, biseles y tipografías están definidos como variables.
-- [ ] Los recursos gráficos son propios y las tipografías tienen licencia compatible.
+- [ ] Los recursos gráficos son propios.
+- [ ] La licencia de cada tipografía permite usarla en la web y redistribuirla en un repositorio público.
 - [ ] El autor aprobó el prototipo.
 
 ## Fase 5: Estructura
@@ -79,9 +87,11 @@ Las fases se hacen en orden y de una en una. Al terminar cada una, el trabajo se
 
 - [ ] Se navega con un clic o con teclado, con el foco siempre visible.
 - [ ] El CV y el contacto están visibles en todas las páginas. Hasta la fase 6 pueden ser enlaces de ejemplo, marcados como tales.
+- [ ] La forma de las direcciones y el idioma por defecto están registrados como decisión.
 - [ ] El selector de idioma lleva a la misma página en el otro idioma.
 - [ ] El modo elegido se recuerda y la página no parpadea al cargar.
 - [ ] En móvil hay una sola columna.
+- [ ] Con `prefers-reduced-motion` activado no hay animaciones, y hay una prueba que lo comprueba.
 - [ ] Hay pruebas de menú, idioma y modo.
 
 ## Fase 6: Contenido
@@ -92,7 +102,9 @@ Las fases se hacen en orden y de una en una. Al terminar cada una, el trabajo se
 
 - [ ] El esquema define los campos obligatorios de un proyecto.
 - [ ] El build falla si falta un campo o una traducción, y hay una prueba de cada caso.
+- [ ] Hay una skill para agregar un proyecto, probada con uno real.
 - [ ] Hay dos o tres proyectos reales, al menos uno con Rails y React.
+- [ ] El CV y los enlaces de contacto son los definitivos y funcionan.
 - [ ] El autor confirmó que todos los datos son ciertos.
 
 ## Fase 7: Páginas
@@ -102,7 +114,7 @@ Las fases se hacen en orden y de una en una. Al terminar cada una, el trabajo se
 **Issue:** [#8](https://github.com/JhormaMalave/portafolio/issues/8)
 
 - [ ] Las cuatro páginas existen en ambos idiomas y siguen el prototipo aprobado.
-- [ ] La portada dice quién es el autor, qué hace y cómo contactarlo sin necesidad de desplazarse.
+- [ ] La portada dice quién es el autor, qué hace y cómo contactarlo sin desplazarse, en los dos tamaños de referencia.
 - [ ] «Cómo trabajo» enlaza a evidencia real de este repositorio.
 - [ ] No queda contenido de ejemplo.
 
@@ -122,7 +134,7 @@ Las fases se hacen en orden y de una en una. Al terminar cada una, el trabajo se
 
 **Issue:** [#10](https://github.com/JhormaMalave/portafolio/issues/10)
 
-- [ ] Lighthouse da 95 o más en sus cuatro categorías, en móvil y escritorio.
+- [ ] Lighthouse da 95 o más en rendimiento, accesibilidad, buenas prácticas y SEO, en todas las páginas, en móvil y escritorio.
 - [ ] Se revisó la accesibilidad con una herramienta automática y a mano con teclado y lector de pantalla.
 - [ ] Cada página tiene título, descripción, imagen para compartir y enlace a su versión en el otro idioma.
 - [ ] El dominio funciona con HTTPS.
