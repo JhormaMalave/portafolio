@@ -1,5 +1,5 @@
 ---
-import { otherLanguage, PAGES, PATHS, TEXTS, type Language, type PageId } from '../i18n/languages';
+import { MENU, otherLanguage, PATHS, TEXTS, type Language, type PageId } from '../i18n/languages';
 import { readProfile } from '../content/queries';
 import ModeButton from './ModeButton.astro';
 
@@ -16,7 +16,7 @@ const { cv } = await readProfile();
 <header class="taskbar">
   <nav aria-label={texts.menu}>
     <ul>
-      {PAGES.map((target) => (
+      {MENU.map((target) => (
         <li>
           <a
             class="button"

@@ -19,6 +19,7 @@ Un archivo por decisión. Si una decisión cambia, no se reescribe: se crea otra
 | [0013](0013-contenido-validado.md)      | Contenido en archivos validados, con los dos idiomas juntos     | Aceptada                     |
 | [0014](0014-reparto-de-paginas.md)      | Cuatro páginas, y nada que todavía no exista                    | Aceptada                     |
 | [0015](0015-codigo-en-ingles.md)        | Nombres del código en inglés                                    | Aceptada                     |
+| [0016](0016-terminal.md)                | Terminal con React, en su propia página                         | Aceptada                     |
 
 ## Formato
 

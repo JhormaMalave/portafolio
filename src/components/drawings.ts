@@ -82,3 +82,15 @@ export const branch = `
 #ppp#.......
 .###........
 `;
+
+export const prompt = `
+############
+#pppppppppp#
+#pttppppppp#
+#ppttpppppp#
+#pppttppppp#
+#ppttpppppp#
+#pttppiiiip#
+#pppppppppp#
+############
+`;

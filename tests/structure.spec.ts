@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { LANGUAGES, otherLanguage, PAGES, PATHS, TEXTS } from '../src/i18n/languages.ts';
+import { LANGUAGES, MENU, otherLanguage, PAGES, PATHS, TEXTS } from '../src/i18n/languages.ts';
 import { CV } from './content.ts';
 
 const ALL = PAGES.flatMap((pageId) =>
@@ -20,8 +20,10 @@ test.describe('menú', () => {
       const { pages, menu, cv } = TEXTS[language];
       const links = taskbar(page).getByRole('navigation', { name: menu }).getByRole('link');
       // El CV solo se ofrece cuando existe.
-      await expect(links).toHaveText([...PAGES.map((p) => pages[p]), ...(CV ? [cv] : [])]);
-      await expect(taskbar(page).locator('[aria-current="page"]')).toHaveText(pages[pageId]);
+      await expect(links).toHaveText([...MENU.map((p) => pages[p]), ...(CV ? [cv] : [])]);
+      await expect(taskbar(page).locator('[aria-current="page"]')).toHaveText(
+        MENU.filter((p) => p === pageId).map((p) => pages[p]),
+      );
       await expect(links.filter({ hasText: pages.contact })).toBeInViewport({ ratio: 1 });
       if (CV) {
         await expect(links.last()).toBeInViewport({ ratio: 1 });
@@ -33,7 +35,7 @@ test.describe('menú', () => {
   for (const language of LANGUAGES) {
     test(`se recorre con un clic en cada enlace (${language})`, async ({ page }) => {
       await page.goto(PATHS.home[language]);
-      for (const pageId of [...PAGES].reverse()) {
+      for (const pageId of [...MENU].reverse()) {
         await taskbar(page)
           .getByRole('link', { name: TEXTS[language].pages[pageId], exact: true })
           .click();
@@ -84,7 +86,7 @@ test.describe('idioma', () => {
     const identical = flat(TEXTS.es)
       .filter(([key, text]) => english[key] === text)
       .map(([key]) => key);
-    expect(identical).toEqual(['cv']); // «CV» se escribe igual en los dos idiomas.
+    expect(identical).toEqual(['cv', 'terminal']); // Se escriben igual en los dos idiomas.
   });
 });
 

@@ -158,7 +158,7 @@ test.describe('portada', () => {
       page,
     }) => {
       await page.goto(PATHS.home[language]);
-      const { pages, seeProjects, seeWork, downloadCv, career } = TEXTS[language];
+      const { pages, seeProjects, seeWork, openTerminal, downloadCv, career } = TEXTS[language];
       const contact = page.getByRole('region', { name: pages.contact });
       await expect(contact.getByRole('link', { name: EMAIL })).toHaveAttribute(
         'href',
@@ -175,6 +175,10 @@ test.describe('portada', () => {
       await expect(main.getByRole('link', { name: seeWork })).toHaveAttribute(
         'href',
         PATHS.work[language],
+      );
+      await expect(main.getByRole('link', { name: openTerminal })).toHaveAttribute(
+        'href',
+        PATHS.terminal[language],
       );
 
       const companies = await page

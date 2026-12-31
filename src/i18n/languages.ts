@@ -3,8 +3,11 @@
 export const LANGUAGES = ['es', 'en'] as const;
 export type Language = (typeof LANGUAGES)[number];
 
-export const PAGES = ['home', 'projects', 'work', 'contact'] as const;
+export const PAGES = ['home', 'projects', 'work', 'contact', 'terminal'] as const;
 export type PageId = (typeof PAGES)[number];
+
+/** La terminal es un extra: se llega desde la portada, no desde el menú. */
+export const MENU = PAGES.filter((page) => page !== 'terminal');
 
 /** El español, idioma por defecto, no lleva prefijo (decisión 0011). */
 export const PATHS: Record<PageId, Record<Language, string>> = {
@@ -12,6 +15,7 @@ export const PATHS: Record<PageId, Record<Language, string>> = {
   projects: { es: '/proyectos/', en: '/en/projects/' },
   work: { es: '/como-trabajo/', en: '/en/how-i-work/' },
   contact: { es: '/contacto/', en: '/en/contact/' },
+  terminal: { es: '/terminal/', en: '/en/terminal/' },
 };
 
 export const otherLanguage = (language: Language): Language => (language === 'es' ? 'en' : 'es');
@@ -43,6 +47,14 @@ interface Texts {
   notFound: string;
   notFoundDetail: string;
   goHome: string;
+  openTerminal: string;
+  terminalIntro: string;
+  terminalNoScript: string;
+  terminalWelcome: string;
+  terminalOutput: string;
+  terminalPrompt: string;
+  terminalRun: string;
+  terminalShortcuts: string;
 }
 
 export const TEXTS: Record<Language, Texts> = {
@@ -55,6 +67,7 @@ export const TEXTS: Record<Language, Texts> = {
       projects: 'Proyectos',
       work: 'Cómo trabajo',
       contact: 'Contacto',
+      terminal: 'Terminal',
     },
     cv: 'CV',
     dayMode: 'Modo día',
@@ -78,12 +91,27 @@ export const TEXTS: Record<Language, Texts> = {
     notFoundDetail:
       'Puede que la dirección esté mal escrita o que la página haya cambiado de sitio.',
     goHome: 'Volver al inicio',
+    openTerminal: 'Abrir la terminal',
+    terminalIntro:
+      'Un extra para curiosear. Todo lo que cuenta está también en las páginas del menú.',
+    terminalNoScript: 'La terminal necesita JavaScript. Sin él, usa el menú: no te pierdes nada.',
+    terminalWelcome: 'Listo. Escribe «ayuda» o pulsa un botón.',
+    terminalOutput: 'Respuestas de la terminal',
+    terminalPrompt: 'Comando',
+    terminalRun: 'Ejecutar',
+    terminalShortcuts: 'Comandos frecuentes',
   },
   en: {
     name: 'English',
     skip: 'Skip to content',
     menu: 'Main',
-    pages: { home: 'Home', projects: 'Projects', work: 'How I work', contact: 'Contact' },
+    pages: {
+      home: 'Home',
+      projects: 'Projects',
+      work: 'How I work',
+      contact: 'Contact',
+      terminal: 'Terminal',
+    },
     cv: 'CV',
     dayMode: 'Day mode',
     nightMode: 'Night mode',
@@ -105,5 +133,15 @@ export const TEXTS: Record<Language, Texts> = {
     notFound: 'This page does not exist',
     notFoundDetail: 'The address may be misspelled, or the page may have moved.',
     goHome: 'Back to the home page',
+    openTerminal: 'Open the terminal',
+    terminalIntro:
+      'An extra for the curious. Everything it tells you is also on the pages in the menu.',
+    terminalNoScript:
+      'The terminal needs JavaScript. Without it, use the menu: you are not missing anything.',
+    terminalWelcome: 'Ready. Type "help" or press a button.',
+    terminalOutput: 'Terminal responses',
+    terminalPrompt: 'Command',
+    terminalRun: 'Run',
+    terminalShortcuts: 'Common commands',
   },
 };
