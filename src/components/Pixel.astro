@@ -1,0 +1,45 @@
+---
+// Dibuja una imagen de píxeles a partir de texto. Cada letra es una variable de color.
+interface Props {
+  dibujo: string;
+  escala?: number;
+  class?: string;
+}
+const { dibujo, escala = 2, class: clase } = Astro.props;
+const COLORES: Record<string, string> = {
+  '#': 'var(--borde)',
+  v: 'var(--ventana)',
+  p: 'var(--papel)',
+  h: 'var(--hundido)',
+  t: 'var(--titulo)',
+  s: 'var(--tinta-suave)',
+  i: 'var(--tinta)',
+};
+const filas = dibujo
+  .trim()
+  .split('\n')
+  .map((fila) => fila.trim());
+const ancho = Math.max(...filas.map((fila) => fila.length));
+// Une los píxeles seguidos del mismo color en un solo rectángulo.
+const tramos = filas.flatMap((fila, y) =>
+  [...fila.matchAll(/([^.])\1*/g)].map(([tramo], i, todos) => ({
+    x: todos[i]?.index ?? 0,
+    y,
+    largo: tramo.length,
+    color: COLORES[tramo.charAt(0)] ?? 'none',
+  })),
+);
+---
+
+<svg
+  class={clase}
+  width={ancho * escala}
+  height={filas.length * escala}
+  viewBox={`0 0 ${ancho} ${filas.length}`}
+  shape-rendering="crispEdges"
+  aria-hidden="true"
+>
+  {tramos.map(({ x, y, largo, color }) => (
+    <rect {x} {y} width={largo} height="1" style={`fill:${color}`} />
+  ))}
+</svg>
