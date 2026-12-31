@@ -13,6 +13,8 @@ Las fases se hacen en orden y de una en una. Al terminar cada una, el trabajo se
 
 El issue de cada fase indica además qué queda fuera de su alcance.
 
+Lo que no se ha podido comprobar está en [verificaciones pendientes](verificaciones-pendientes.md), con los pasos para hacerlo.
+
 ## Tamaños de referencia
 
 Los criterios visuales se comprueban a 1366×768 (escritorio) y a 390×844 (móvil).
@@ -48,11 +50,11 @@ Los criterios visuales se comprueban a 1366×768 (escritorio) y a 390×844 (móv
 
 **Issue:** [#3](https://github.com/JhormaMalave/portafolio/issues/3)
 
-- [ ] `CLAUDE.md` contiene solo lo necesario en cada sesión y enlaza a `docs/`.
-- [ ] Hay reglas de diseño, de contenido bilingüe y de pruebas.
-- [ ] Hay skills para iniciar una fase y hacer una revisión visual.
-- [ ] Un hook aplica el formato y los permisos impiden el push directo a `main`.
-- [ ] Se probó cada hook y cada permiso, también en el caso que deben bloquear.
+- [x] `CLAUDE.md` contiene solo lo necesario en cada sesión y enlaza a `docs/`.
+- [x] Hay reglas de diseño, de contenido bilingüe y de pruebas.
+- [x] Hay skills para iniciar una fase y hacer una revisión visual.
+- [x] Un hook aplica el formato y los permisos impiden el push directo a `main`.
+- [x] Se probó cada hook y cada permiso, también en el caso que deben bloquear.
 
 ## Fase 3: Despliegue
 

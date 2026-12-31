@@ -15,7 +15,8 @@
     "format:check": "prettier --check .",
     "types": "astro check --minimumFailingSeverity warning",
     "check": "npm run format:check && npm run lint && npm run types",
-    "test": "npm run build && playwright test"
+    "test:hooks": "node --test \".claude/hooks/*.test.ts\"",
+    "test": "npm run test:hooks && npm run build && playwright test"
   },
   "dependencies": {
     "astro": "^7.5.5"
