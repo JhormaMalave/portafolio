@@ -1,0 +1,37 @@
+# Despliegue
+
+El sitio se publica en Cloudflare Workers. El motivo está en la [decisión 0009](decisiones/0009-alojamiento.md).
+
+| Cambio                                     | Qué hace Cloudflare                                                    |
+| ------------------------------------------ | ---------------------------------------------------------------------- |
+| Un commit en `main`                        | Compila y publica el sitio                                             |
+| Un commit en otra rama                     | Compila y crea una vista previa, con el enlace en un comentario del PR |
+| Un error de formato, linter, tipos o hooks | Detiene la compilación y no publica                                    |
+
+## Ajustes en Cloudflare
+
+Estos valores viven en el panel de Cloudflare, no en el repositorio (Settings → Build):
+
+| Ajuste             | Valor                                                              |
+| ------------------ | ------------------------------------------------------------------ |
+| Repositorio        | `JhormaMalave/portafolio`, el único al que Cloudflare tiene acceso |
+| Rama de producción | `main`                                                             |
+| Vistas previas     | Activadas                                                          |
+| Build command      | `npm run build:cloudflare`                                         |
+| Deploy command     | `npx wrangler deploy`                                              |
+| Preview command    | `npx wrangler preview`                                             |
+
+El nombre del Worker debe ser `portafolio`, igual que en [`wrangler.jsonc`](../wrangler.jsonc). La versión de Node sale de `.nvmrc`.
+
+## Probarlo en local
+
+```bash
+npm run build
+npx wrangler dev
+```
+
+No hace falta una cuenta para esto. La publicación la hace Cloudflare; no se publica desde un ordenador personal.
+
+## Volver a una versión anterior
+
+En el panel de Cloudflare, en Deployments, se puede activar una versión previa. Después hay que revertir el cambio en `main` con un PR; si no, la siguiente publicación lo traería de vuelta.

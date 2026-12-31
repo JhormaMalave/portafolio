@@ -1,6 +1,7 @@
 dist/
 .astro/
 .claude/worktrees/
+.wrangler/
 package-lock.json
 playwright-report/
 test-results/

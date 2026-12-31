@@ -62,10 +62,10 @@ Los criterios visuales se comprueban a 1366×768 (escritorio) y a 390×844 (móv
 
 **Issue:** [#4](https://github.com/JhormaMalave/portafolio/issues/4)
 
-- [ ] El alojamiento está elegido y registrado como decisión.
+- [x] El alojamiento está elegido y registrado como decisión.
 - [ ] `main` se publica automáticamente.
 - [ ] Cada PR tiene su propia vista previa.
-- [ ] No hay secretos en el repositorio.
+- [x] No hay secretos en el repositorio.
 
 ## Fase 4: Diseño
 

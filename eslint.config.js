@@ -6,7 +6,14 @@ import tseslint from 'typescript-eslint';
 
 export default defineConfig(
   // `.claude/worktrees/` contiene las copias de trabajo de otras sesiones de IA.
-  globalIgnores(['dist/', '.astro/', '.claude/worktrees/', 'playwright-report/', 'test-results/']),
+  globalIgnores([
+    'dist/',
+    '.astro/',
+    '.claude/worktrees/',
+    '.wrangler/',
+    'playwright-report/',
+    'test-results/',
+  ]),
   js.configs.recommended,
   tseslint.configs.strict,
   astro.configs.recommended,
