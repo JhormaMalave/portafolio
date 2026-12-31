@@ -25,4 +25,4 @@ Gran parte del código lo escribe la IA, así que los errores deben detectarse s
 ## Consecuencias
 
 - Las pruebas arrancan la vista previa con `--ignore-lock`. Sin esa opción, Astro la pasa a segundo plano cuando lo ejecuta un agente de IA y Playwright cree que se ha caído.
-- `npm audit` da cinco avisos, todos por `svgo`, que Astro usa para optimizar SVG. Afectan al procesar archivos maliciosos y aquí solo se compilan SVG propios. El arreglo que propone npm es volver a Astro 5, así que se espera a una versión corregida.
+- `npm audit` da cinco avisos, todos por `svgo`, que se instala con Astro. Solo se ejecuta si se activa `experimental.svgOptimizer`, y aquí no lo está. El arreglo que propone npm es volver a Astro 5, así que se espera a una versión corregida. Antes de activar esa opción hay que revisar este punto.
