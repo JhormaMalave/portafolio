@@ -12,18 +12,21 @@ El sitio se publica en Cloudflare Workers. El motivo está en la [decisión 0009
 
 Estos valores viven en el panel de Cloudflare, no en el repositorio (Settings → Build):
 
-| Ajuste             | Valor                                                              |
-| ------------------ | ------------------------------------------------------------------ |
-| Repositorio        | `JhormaMalave/portafolio`, el único al que Cloudflare tiene acceso |
-| Rama de producción | `main`                                                             |
-| Vistas previas     | Activadas                                                          |
-| Build command      | `npm run build:cloudflare`                                         |
-| Deploy command     | `npx wrangler deploy`                                              |
-| Preview command    | `npx wrangler preview`                                             |
+| Ajuste                  | Valor                                                              |
+| ----------------------- | ------------------------------------------------------------------ |
+| Repositorio             | `JhormaMalave/portafolio`, el único al que Cloudflare tiene acceso |
+| Rama de producción      | `main`                                                             |
+| Vistas previas          | Activadas                                                          |
+| Enlaces de vista previa | Activados en Domains → Worker URL → Preview                        |
+| Build command           | `npm run build:cloudflare`                                         |
+| Deploy command          | `npx wrangler deploy`                                              |
+| Preview command         | `npx wrangler preview`                                             |
 
 El nombre del Worker debe ser `portafolio`, igual que en [`wrangler.jsonc`](../wrangler.jsonc). La versión de Node sale de `.nvmrc`.
 
 Al conectar un repositorio, Cloudflare compila enseguida la rama de producción. Si `main` todavía no tiene el script `build:cloudflare`, esa primera compilación falla con «Missing script» y no publica nada. No hay que relanzarla: se publica al integrar el PR que añade la configuración.
+
+Los enlaces de vista previa también están activados en `wrangler.jsonc`, pero Cloudflare solo lee ese valor al publicar `main`. Antes de la primera publicación hay que activarlos en el panel; si no, el comentario del PR dice «No Preview URL».
 
 ## Probarlo en local
 
