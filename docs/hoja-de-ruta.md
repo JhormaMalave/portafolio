@@ -64,7 +64,7 @@ Los criterios visuales se comprueban a 1366×768 (escritorio) y a 390×844 (móv
 
 - [x] El alojamiento está elegido y registrado como decisión.
 - [ ] `main` se publica automáticamente.
-- [ ] Cada PR tiene su propia vista previa.
+- [x] Cada PR tiene su propia vista previa.
 - [x] No hay secretos en el repositorio.
 
 ## Fase 4: Diseño

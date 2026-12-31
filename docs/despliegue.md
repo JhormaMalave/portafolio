@@ -8,6 +8,13 @@ El sitio se publica en Cloudflare Workers. El motivo está en la [decisión 0009
 | Un commit en otra rama                     | Compila y crea una vista previa, con el enlace en un comentario del PR |
 | Un error de formato, linter, tipos o hooks | Detiene la compilación y no publica                                    |
 
+Las direcciones siguen esta forma:
+
+- Sitio: `https://portafolio.jhormamalave.workers.dev`
+- Vista previa: `https://RAMA-portafolio.jhormamalave.workers.dev`
+
+Cloudflare pide a los buscadores que no indexen las vistas previas.
+
 ## Ajustes en Cloudflare
 
 Estos valores viven en el panel de Cloudflare, no en el repositorio (Settings → Build):
