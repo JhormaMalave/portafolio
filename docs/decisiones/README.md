@@ -16,6 +16,7 @@ Un archivo por decisión. Si una decisión cambia, no se reescribe: se crea otra
 | [0010](0010-diseno-visual.md)           | Diseño visual y tipografía propia                               | Sustituida en parte por 0012 |
 | [0011](0011-direcciones-por-idioma.md)  | Español en la raíz e inglés en `/en/`                           | Aceptada                     |
 | [0012](0012-css-propio.md)              | CSS propio, sin Tailwind                                        | Aceptada                     |
+| [0013](0013-contenido-validado.md)      | Contenido en archivos validados, con los dos idiomas juntos     | Aceptada                     |
 
 ## Formato
 

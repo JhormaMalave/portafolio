@@ -25,9 +25,8 @@ interface Textos {
   cv: string;
   modoDia: string;
   modoNoche: string;
-  cargo: string;
-  descripcion: string;
   ejemplo: string;
+  borrador: string;
   enConstruccion: string;
   comoSeConstruye: string;
   descargarCv: string;
@@ -48,9 +47,8 @@ export const TEXTOS: Record<Idioma, Textos> = {
     cv: 'CV',
     modoDia: 'Modo día',
     modoNoche: 'Modo noche',
-    cargo: 'Desarrollador full stack',
-    descripcion: 'Aplicaciones web con Ruby on Rails, JavaScript y React.',
     ejemplo: '[EJEMPLO]',
+    borrador: '[BORRADOR]',
     enConstruccion: 'Esta página está en construcción. El contenido se añadirá más adelante.',
     comoSeConstruye: 'Ver cómo se construye este sitio',
     descargarCv: 'Descargar CV (PDF)',
@@ -64,9 +62,8 @@ export const TEXTOS: Record<Idioma, Textos> = {
     cv: 'CV',
     modoDia: 'Day mode',
     modoNoche: 'Night mode',
-    cargo: 'Full stack developer',
-    descripcion: 'Web applications with Ruby on Rails, JavaScript and React.',
     ejemplo: '[SAMPLE]',
+    borrador: '[DRAFT]',
     enConstruccion: 'This page is under construction. Content will be added later.',
     comoSeConstruye: 'See how this site is built',
     descargarCv: 'Download CV (PDF)',

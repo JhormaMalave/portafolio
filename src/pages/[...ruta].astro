@@ -4,6 +4,7 @@
 import { documento, sobre } from '../components/dibujos';
 import Pixel from '../components/Pixel.astro';
 import Ventana from '../components/Ventana.astro';
+import { leerPerfil } from '../contenido/leer';
 import { IDIOMAS, PAGINAS, RUTAS, TEXTOS, type Idioma, type Pagina } from '../i18n/idiomas';
 import Base from '../layouts/Base.astro';
 
@@ -24,9 +25,11 @@ export function getStaticPaths() {
 const { idioma, pagina } = Astro.props;
 const textos = TEXTOS[idioma];
 const nombre = textos.paginas[pagina];
-const NOMBRE = 'Jhorma Malave';
-const CORREO = 'jhormamalave@gmail.com';
-const titulo = pagina === 'inicio' ? `${NOMBRE} · ${textos.cargo}` : `${nombre} · ${NOMBRE}`;
+const perfil = await leerPerfil();
+const titulo =
+  pagina === 'inicio'
+    ? `${perfil.nombre} · ${perfil.cargo[idioma]}`
+    : `${nombre} · ${perfil.nombre}`;
 ---
 
 <Base {idioma} {pagina} {titulo}>
@@ -37,8 +40,8 @@ const titulo = pagina === 'inicio' ? `${NOMBRE} · ${textos.cargo}` : `${nombre}
           Jhorma <br />
           Malave
         </h1>
-        <p class="cargo">{textos.cargo}</p>
-        <p>{textos.descripcion}</p>
+        <p class="cargo">{perfil.cargo[idioma]}</p>
+        <p>{perfil.descripcion[idioma]}</p>
         <p>{textos.enConstruccion}</p>
         <ul class="enlaces hoja">
           <li>
@@ -51,9 +54,9 @@ const titulo = pagina === 'inicio' ? `${NOMBRE} · ${textos.cargo}` : `${nombre}
     <Ventana id="contacto" titulo={nombre} nivel="h1">
       <ul class="enlaces hoja">
         <li>
-          <a href={`mailto:${CORREO}`}>
+          <a href={`mailto:${perfil.correo}`}>
             <Pixel dibujo={sobre} />
-            {CORREO}
+            {perfil.correo}
           </a>
         </li>
         <li id="cv">

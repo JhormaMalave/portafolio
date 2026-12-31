@@ -6,6 +6,7 @@ paths:
   - 'src/**/*.md'
   - 'src/**/*.mdx'
   - 'src/**/*.json'
+  - 'src/**/*.yaml'
 ---
 
 # Contenido bilingüe
@@ -16,5 +17,6 @@ paths:
 - Escribe para un reclutador que no programa: frases cortas y sin siglas sin explicar.
 - Evita frases hechas como «apasionado por la tecnología» o «soluciones innovadoras».
 - Los datos sobre el autor salen de él. Si falta uno, pregúntaselo; no lo rellenes.
-- Los textos de la interfaz y las direcciones van en `src/i18n/idiomas.ts`, que exige los dos idiomas.
+- Los textos de la interfaz y las direcciones van en `src/i18n/idiomas.ts`; el contenido, en `src/contenido/`. Ambos exigen los dos idiomas.
+- Los casos de empresas no nombran a la empresa ni al cliente.
 - Marca el contenido de ejemplo con «[EJEMPLO]», o «[SAMPLE]» en inglés, para poder buscarlo y retirarlo.

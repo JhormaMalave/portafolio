@@ -48,9 +48,9 @@ El tono es descriptivo: hechos, sin adjetivos. Los casos no nombran a la empresa
 
 ## Pendiente de definir
 
-| Dato                                                        | Se necesita en |
-| ----------------------------------------------------------- | -------------- |
-| Dos o tres proyectos reales, al menos uno con Rails y React | Fase 6         |
-| CV y otros enlaces de contacto, además del correo           | Fase 6         |
-| Licencia del código y del contenido                         | Fase 9         |
-| Dominio                                                     | Fase 9         |
+| Dato                                  | Se necesita en |
+| ------------------------------------- | -------------- |
+| CV en PDF y otros enlaces de contacto | Fase 6         |
+| Cargo en cada empresa                 | Fase 7         |
+| Licencia del código y del contenido   | Fase 9         |
+| Dominio                               | Fase 9         |

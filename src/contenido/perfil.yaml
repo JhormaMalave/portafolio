@@ -1,0 +1,25 @@
+nombre: Jhorma Malave
+cargo:
+  es: Desarrollador full stack
+  en: Full stack developer
+descripcion:
+  es: Aplicaciones web con Ruby on Rails, JavaScript y React.
+  en: Web applications with Ruby on Rails, JavaScript and React.
+presentacion:
+  es: >-
+    Hago aplicaciones web con Ruby on Rails, JavaScript y React; también trabajo con Vue. Con la IA
+    escribo cada vez menos código a mano: defino qué hace falta, delego, compruebo el resultado y decido.
+  en: >-
+    I build web applications with Ruby on Rails, JavaScript and React, and I also work with Vue. With AI
+    I write less and less code by hand: I define what is needed, delegate, check the result and decide.
+experiencia:
+  es: Desde 2021, casi siempre en remoto
+  en: Since 2021, mostly remote
+modalidad:
+  es: Remoto o presencial
+  en: Remote or on-site
+ciudad: Caracas
+zonaHoraria: America/Caracas
+correo: jhormamalave@gmail.com
+github: https://github.com/JhormaMalave
+# cv: /cv-jhorma-malave.pdf  (pendiente: el PDF va en public/)
