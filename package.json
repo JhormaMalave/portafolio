@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "build:cloudflare": "npm run check && npm run test:hooks && npm run build",
+    "build:cloudflare": "npm run check && npm run test:hooks && npm run build && test -s dist/index.html",
     "preview": "astro preview",
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --write .",

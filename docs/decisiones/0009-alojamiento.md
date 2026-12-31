@@ -16,13 +16,13 @@ El sitio es estático. Hace falta publicarlo sin coste, ver cada PR antes de int
 
 ## Alternativas
 
-| Opción              | A favor                                            | Por qué no                                                                                      |
-| ------------------- | -------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| Netlify             | Fácil de configurar, con vistas previas ilimitadas | El plan gratuito da 300 créditos al mes y cada publicación gasta 15; las visitas también gastan |
-| Vercel              | Muy fácil de configurar                            | El plan gratuito solo permite uso personal no comercial, dudoso si el autor ofrece servicios    |
-| GitHub Pages        | Todo queda en GitHub                               | Necesita Actions para compilar Astro y no ofrece vistas previas por PR                          |
-| Cloudflare Pages    | Pensado para sitios estáticos                      | Cloudflare recomienda Workers para proyectos nuevos                                             |
-| La herramienta `cf` | Cloudflare la recomienda para configurar con tipos | Es más nueva y la integración usa `wrangler` por defecto                                        |
+| Opción              | A favor                                               | Por qué no                                                                                      |
+| ------------------- | ----------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Netlify             | Fácil de configurar, con vistas previas ilimitadas    | El plan gratuito da 300 créditos al mes y cada publicación gasta 15; las visitas también gastan |
+| Vercel              | Muy fácil de configurar                               | El plan gratuito solo permite uso personal no comercial, dudoso si el autor ofrece servicios    |
+| GitHub Pages        | Todo queda en GitHub                                  | Necesita Actions para compilar Astro y no ofrece vistas previas por PR                          |
+| Cloudflare Pages    | Pensado para sitios estáticos                         | Cloudflare recomienda Workers para proyectos nuevos                                             |
+| La herramienta `cf` | Cloudflare la recomienda como herramienta por defecto | Es más nueva y la integración usa `wrangler` por defecto                                        |
 
 Los límites se consultaron en la fecha de esta decisión y pueden cambiar.
 
