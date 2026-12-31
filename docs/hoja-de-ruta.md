@@ -13,6 +13,8 @@ Las fases se hacen en orden y de una en una. Al terminar cada una, el trabajo se
 
 El issue de cada fase indica además qué queda fuera de su alcance.
 
+Lo que no se ha podido comprobar está en [verificaciones pendientes](verificaciones-pendientes.md), con los pasos para hacerlo.
+
 ## Tamaños de referencia
 
 Los criterios visuales se comprueban a 1366×768 (escritorio) y a 390×844 (móvil).

@@ -7,6 +7,7 @@ Escribe en español la documentación, los issues, los PR y los commits.
 ## Antes de empezar
 
 - Lee la fase actual en [docs/hoja-de-ruta.md](docs/hoja-de-ruta.md) y su issue. No adelantes trabajo de otras fases.
+- Mira [docs/verificaciones-pendientes.md](docs/verificaciones-pendientes.md): si algo ya se puede comprobar, díselo al autor.
 - Consulta [docs/decisiones/](docs/decisiones/README.md) antes de proponer una herramienta o un cambio de rumbo.
 - El público y los principios de diseño están en [docs/vision.md](docs/vision.md).
 
