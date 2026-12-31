@@ -41,8 +41,8 @@ Los criterios visuales se comprueban a 1366×768 (escritorio) y a 390×844 (móv
 - [x] La versión de Node está fijada en el repositorio.
 - [x] Un solo comando ejecuta linter, formato y tipos.
 - [x] Playwright comprueba que la página inicial carga.
-- [ ] La CI ejecuta todo en cada PR y GitHub impide integrar si algo falla.
-- [ ] Se comprobó con un error intencionado que la CI bloquea.
+- [x] La CI ejecuta todo en cada PR y GitHub impide integrar si algo falla.
+- [x] Se comprobó con un error intencionado que la CI bloquea.
 
 ## Fase 2: Configuración de IA
 
@@ -62,10 +62,10 @@ Los criterios visuales se comprueban a 1366×768 (escritorio) y a 390×844 (móv
 
 **Issue:** [#4](https://github.com/JhormaMalave/portafolio/issues/4)
 
-- [ ] El alojamiento está elegido y registrado como decisión.
+- [x] El alojamiento está elegido y registrado como decisión.
 - [ ] `main` se publica automáticamente.
-- [ ] Cada PR tiene su propia vista previa.
-- [ ] No hay secretos en el repositorio.
+- [x] Cada PR tiene su propia vista previa.
+- [x] No hay secretos en el repositorio.
 
 ## Fase 4: Diseño
 

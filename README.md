@@ -2,7 +2,7 @@
 
 Portafolio de un desarrollador que trabaja con Ruby on Rails, JavaScript y React, construido con IA y con cada paso a la vista. El repositorio forma parte de lo que se muestra: aquí se puede ver qué se definió, qué se delegó, cómo se verificó y quién decidió.
 
-> **Estado:** fase 2, configuración de IA. El sitio solo tiene una página provisional.
+> **Estado:** fase 3, despliegue. El sitio solo tiene una página provisional.
 
 ## Por dónde empezar
 
@@ -12,6 +12,7 @@ Portafolio de un desarrollador que trabaja con Ruby on Rails, JavaScript y React
 | Qué fases hay y cuándo se dan por terminadas | [Hoja de ruta](docs/hoja-de-ruta.md)               |
 | Por qué se eligió cada cosa                  | [Decisiones](docs/decisiones/README.md)            |
 | Cómo está configurada la IA y por qué        | [Configuración de IA](docs/configuracion-de-ia.md) |
+| Cómo se publica                              | [Despliegue](docs/despliegue.md)                   |
 
 ## Cómo ejecutarlo
 

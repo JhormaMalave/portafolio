@@ -41,7 +41,6 @@ Su autor programa en Ruby on Rails y en JavaScript con React, y con la IA escrib
 
 | Dato                                                        | Se necesita en                                  |
 | ----------------------------------------------------------- | ----------------------------------------------- |
-| Alojamiento                                                 | Fase 3                                          |
 | Nombre a mostrar, cargo y tipo de trabajo buscado           | Fase 4, para que el prototipo use textos reales |
 | Dos o tres proyectos reales, al menos uno con Rails y React | Fase 6                                          |
 | CV y enlaces de contacto                                    | Fase 6                                          |
