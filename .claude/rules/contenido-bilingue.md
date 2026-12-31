@@ -1,6 +1,7 @@
 ---
 paths:
   - 'src/**/*.astro'
+  - 'src/**/*.ts'
   - 'src/**/*.tsx'
   - 'src/**/*.md'
   - 'src/**/*.mdx'
@@ -9,7 +10,7 @@ paths:
 
 # Contenido bilingüe
 
-- Todo texto visible existe en español y en inglés en el mismo cambio. Eso incluye títulos de página, textos alternativos y etiquetas para lectores de pantalla.
+- Desde la fase 5, que define las direcciones por idioma, todo texto visible existe en español y en inglés en el mismo cambio. Antes, basta con el español. Eso incluye títulos de página, textos alternativos y etiquetas para lectores de pantalla.
 - No traduzcas palabra por palabra: cada versión debe sonar natural en su idioma.
 - Los nombres de proyectos y tecnologías no se traducen.
 - Escribe para un reclutador que no programa: frases cortas y sin siglas sin explicar.

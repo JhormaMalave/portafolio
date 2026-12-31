@@ -20,6 +20,7 @@ Varias sesiones de IA trabajan en el repositorio y ninguna recuerda a las demás
 - **Hooks en Bash:** no dependen de Node, pero cuesta analizar comandos con comillas y no pasan por el linter.
 - **Solo reglas de permisos para proteger `main`:** no reconocen variantes como `git -C . push`.
 - **Hooks de Git (Husky o similar):** actuarían también sobre las personas, pero hay que instalarlos en cada copia y la regla de GitHub ya cubre ese caso.
+- **Bloquear si el hook falla (`"onFailure": "block"`):** protegería también cuando falte Node, pero entonces se bloquearía cualquier comando, incluido el que instala Node.
 
 ## Consecuencias
 

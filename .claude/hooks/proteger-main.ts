@@ -1,144 +1,187 @@
 // PreToolUse: impide que la IA haga push directo a `main`.
+// Si no puede saber a qué rama va el push, también lo bloquea y pide escribirla.
 // Es un primer aviso, no una barrera: un comando ofuscado puede evitarlo.
 // Quien protege de verdad es la regla de GitHub (decisión 0004).
 import { execFileSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { resolve } from 'node:path';
 import { json } from 'node:stream/consumers';
+import { leer } from './shell.ts';
 
 const PROTEGIDA = 'main';
 
-/** Divide un comando de shell en órdenes simples y cada orden en palabras. */
-export function dividir(comando: string): string[][] {
-  const ordenes: string[][] = [];
-  let orden: string[] = [];
-  let palabra: string | null = null;
-  let comilla = '';
+/** `main`: el push actualiza main. `duda`: no se puede saber. `null`: se permite. */
+export type Resultado = 'main' | 'duda' | null;
+/** Devuelve la rama de una carpeta, o `null` si no se puede leer. */
+export type LeerRama = (carpeta: string) => string | null;
 
-  const cerrarPalabra = () => {
-    if (palabra !== null) orden.push(palabra);
-    palabra = null;
-  };
-  const cerrarOrden = () => {
-    cerrarPalabra();
-    if (orden.length > 0) ordenes.push(orden);
-    orden = [];
-  };
-
-  for (let i = 0; i < comando.length; i++) {
-    const c = comando.charAt(i);
-    if (comilla) {
-      if (c === comilla) comilla = '';
-      else if (c === '\\' && comilla === '"') palabra = (palabra ?? '') + comando.charAt(++i);
-      else palabra = (palabra ?? '') + c;
-    } else if (c === "'" || c === '"') {
-      comilla = c;
-      palabra ??= '';
-    } else if (c === '\\') {
-      i++;
-      if (comando.charAt(i) !== '\n') palabra = (palabra ?? '') + comando.charAt(i);
-    } else if (/[;&|\n(){}`]/.test(c)) {
-      cerrarOrden();
-    } else if (/\s/.test(c)) {
-      cerrarPalabra();
-    } else {
-      palabra = (palabra ?? '') + c;
-    }
-  }
-  cerrarOrden();
-  return ordenes;
-}
-
-const CON_VALOR = new Set(['-C', '-c', '--git-dir', '--work-tree', '--namespace', '--exec-path']);
+const PREFIJOS = new Set(
+  '! { if then elif else while until do env command builtin exec sudo time nohup nice stdbuf timeout noglob'.split(
+    ' ',
+  ),
+);
+const GIT_CON_VALOR = new Set([
+  '-C',
+  '-c',
+  '--git-dir',
+  '--work-tree',
+  '--namespace',
+  '--exec-path',
+]);
 const PUSH_CON_VALOR = new Set(['-o', '--push-option', '--receive-pack', '--exec']);
 
-function analizarPush(args: string[], ramaActual: () => string): boolean {
-  const posicionales: string[] = [];
+const esVariable = (texto: string) => /[$`]/.test(texto);
+const posicionales = (args: string[]) => args.filter((arg) => !arg.startsWith('-'));
+
+/** Quita variables de entorno y envoltorios como `timeout 60` delante del programa. */
+function quitarPrefijos(orden: string[]): string[] {
+  let i = 0;
+  let trasPrefijo = false;
+  for (; i < orden.length; i++) {
+    const palabra = orden[i] ?? '';
+    if (PREFIJOS.has(palabra)) trasPrefijo = true;
+    else if (/^\w+=/.test(palabra)) continue;
+    else if (!(trasPrefijo && /^(-.*|\d+(\.\d+)?[smhd]?)$/.test(palabra))) break;
+  }
+  return orden.slice(i);
+}
+
+function analizarPush(args: string[], ramaActual: () => string | null): Resultado {
+  const palabras: string[] = [];
+  let soloEtiquetas = false;
   for (let i = 0; i < args.length; i++) {
     const arg = args[i] ?? '';
-    if (arg === '--all' || arg === '--branches' || arg === '--mirror') return true;
+    if (['--all', '--branches', '--mirror'].includes(arg)) return 'main';
+    if (arg === '--tags') soloEtiquetas = true;
     if (PUSH_CON_VALOR.has(arg)) i++;
-    else if (!arg.startsWith('-') && !/^\d*[<>]/.test(arg)) posicionales.push(arg);
+    else if (!arg.startsWith('-')) palabras.push(arg);
   }
-  const referencias = posicionales.slice(1);
-  if (referencias.length === 0) return ramaActual() === PROTEGIDA;
-  return referencias.some((referencia) => {
+
+  const segunRama = (): Resultado => {
+    const rama = ramaActual();
+    if (rama === null) return 'duda';
+    return rama === PROTEGIDA ? 'main' : null;
+  };
+  const referencias = palabras.slice(1);
+  if (referencias.length === 0) return soloEtiquetas ? null : segunRama();
+
+  const resultados = referencias.map((referencia): Resultado => {
     const limpia = referencia.replace(/^\+/, '');
-    const destino = limpia.includes(':') ? limpia.slice(limpia.lastIndexOf(':') + 1) : limpia;
-    if (destino === 'HEAD' || destino === '@') return ramaActual() === PROTEGIDA;
-    return destino.replace(/^refs\/heads\//, '') === PROTEGIDA;
+    const destino = limpia.slice(limpia.lastIndexOf(':') + 1).replace(/^refs\/heads\//, '');
+    if (destino === 'HEAD' || destino === '@') return segunRama();
+    if (destino === PROTEGIDA || destino.includes('*')) return 'main';
+    return destino === '' || esVariable(destino) ? 'duda' : null;
   });
+  return resultados.find((r) => r === 'main') ?? resultados.find((r) => r === 'duda') ?? null;
 }
 
-/** Indica si el comando intenta actualizar `main` en el remoto. */
-export function subeAMain(
-  comando: string,
-  carpeta: string,
-  ramaEn: (carpeta: string) => string,
-): boolean {
-  let actual = carpeta;
-  let ramaCambiada: string | null = null;
+/** Rama tras un `switch` o `checkout`; `undefined` si el comando no cambia de rama. */
+function ramaTras(
+  subcomando: string,
+  args: string[],
+  carpeta: string | null,
+): string | null | undefined {
+  const nueva = args.findIndex((arg) => /^(-[bBcC]|--(force-)?create|--orphan)$/.test(arg));
+  if (nueva !== -1) return args[nueva + 1] ?? null;
+  const separador = args.indexOf('--');
+  if (separador !== -1 && separador < args.length - 1) return undefined; // Recupera archivos.
+  const [destino, ...mas] = posicionales(args);
+  if (destino === undefined) return args.includes('-') ? null : undefined;
+  if (subcomando === 'checkout') {
+    if (mas.length > 0) return undefined; // `git checkout main archivo` recupera un archivo.
+    if (destino !== PROTEGIDA && carpeta && existsSync(resolve(carpeta, destino))) return undefined;
+  }
+  if (esVariable(destino)) return null;
+  const sigueRemota = args.some((arg) => arg === '-t' || arg.startsWith('--track'));
+  return sigueRemota ? destino.slice(destino.indexOf('/') + 1) : destino;
+}
 
-  for (const orden of dividir(comando)) {
-    let i = 0;
-    while (
-      /^\w+=/.test(orden[i] ?? '') ||
-      ['env', 'command', 'exec', 'sudo', 'time'].includes(orden[i] ?? '')
-    )
-      i++;
-    const programa = (orden[i] ?? '').split('/').pop() ?? '';
-    const resto = orden.slice(i + 1);
+export function analizar(comando: string, carpeta: string | null, leerRama: LeerRama): Resultado {
+  const { ordenes, internos } = leer(comando);
+  let actual = carpeta;
+  let ramaCambiada: string | null | undefined;
+  let duda = false;
+
+  for (const interno of internos) {
+    const resultado = analizar(interno, carpeta, leerRama);
+    if (resultado === 'main') return 'main';
+    duda ||= resultado === 'duda';
+  }
+
+  const mover = (desde: string | null, hacia: string) => {
+    const ruta = hacia.replace(/^(~|\$HOME|\$\{HOME\})(?=\/|$)/, homedir());
+    if (esVariable(ruta) || ruta === '-') return null;
+    return resolve(desde ?? '/', ruta);
+  };
+
+  for (const orden of ordenes) {
+    const [ruta = '', ...resto] = quitarPrefijos(orden);
+    const programa = ruta.split('/').pop() ?? '';
+    let resultado: Resultado = null;
 
     if (programa === 'cd') {
-      const destino = (resto[0] ?? '~').replace(/^(~|\$HOME|\$\{HOME\})(?=\/|$)/, homedir());
-      actual = resolve(actual, destino);
-    } else if (['bash', 'sh', 'zsh', 'eval'].includes(programa)) {
-      const interno =
-        programa === 'eval'
-          ? resto.join(' ')
-          : resto[resto.findIndex((a) => /^-\w*c$/.test(a)) + 1];
-      if (interno && subeAMain(interno, actual, ramaEn)) return true;
+      actual = mover(actual, posicionales(resto)[0] ?? (resto.includes('-') ? '-' : '~'));
+    } else if (programa === 'eval') {
+      resultado = analizar(resto.join(' '), actual, leerRama);
+    } else if (['bash', 'sh', 'zsh'].includes(programa)) {
+      const opcion = resto.findIndex((arg) => /^-\w*c$/.test(arg));
+      if (opcion !== -1) resultado = analizar(resto[opcion + 1] ?? '', actual, leerRama);
     } else if (programa === 'git') {
       let donde = actual;
-      let j = 0;
-      while ((resto[j] ?? '').startsWith('-')) {
-        const opcion = resto[j] ?? '';
-        if (opcion === '-C') donde = resolve(donde, resto[j + 1] ?? '.');
-        j += CON_VALOR.has(opcion) ? 2 : 1;
+      let i = 0;
+      while ((resto[i] ?? '').startsWith('-')) {
+        const opcion = resto[i] ?? '';
+        if (opcion === '-C') donde = mover(donde, resto[i + 1] ?? '.');
+        if (opcion.startsWith('--git-dir')) donde = null;
+        i += GIT_CON_VALOR.has(opcion) ? 2 : 1;
       }
-      const subcomando = resto[j];
-      const args = resto.slice(j + 1);
+      const subcomando = resto[i] ?? '';
+      const args = resto.slice(i + 1);
       if (subcomando === 'switch' || subcomando === 'checkout') {
-        ramaCambiada = args.filter((a) => !a.startsWith('-'))[0] ?? ramaCambiada;
+        const rama = ramaTras(subcomando, args, donde);
+        if (rama !== undefined) ramaCambiada = rama;
       } else if (subcomando === 'push') {
-        const rama = ramaCambiada;
-        if (analizarPush(args, () => rama ?? ramaEn(donde))) return true;
+        resultado = analizarPush(args, () => {
+          if (ramaCambiada !== undefined) return ramaCambiada;
+          return donde === null ? null : leerRama(donde);
+        });
       }
     }
+    if (resultado === 'main') return 'main';
+    duda ||= resultado === 'duda';
   }
-  return false;
+  return duda ? 'duda' : null;
 }
 
-function ramaDeGit(carpeta: string): string {
+function ramaDeGit(carpeta: string): string | null {
   try {
     return execFileSync('git', ['-C', carpeta, 'branch', '--show-current'], {
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'ignore'],
     }).trim();
   } catch {
-    return '';
+    return null;
   }
 }
+
+const MENSAJES = {
+  main: 'Bloqueado: los cambios llegan a main solo por PR. Sube tu rama y abre un PR (docs/decisiones/0004).',
+  duda: 'Bloqueado: no se puede saber a qué rama va este push. Escribe la rama sin variables, por ejemplo: git push origin fase-N-tema.',
+};
 
 if (import.meta.main) {
   const entrada = (await json(process.stdin)) as {
     cwd?: string;
     tool_input?: { command?: string };
   };
-  if (subeAMain(entrada.tool_input?.command ?? '', entrada.cwd ?? process.cwd(), ramaDeGit)) {
-    console.error(
-      'Bloqueado: los cambios llegan a main solo por PR. Sube tu rama y abre un PR (docs/decisiones/0004).',
-    );
+  const resultado = analizar(
+    entrada.tool_input?.command ?? '',
+    entrada.cwd ?? process.cwd(),
+    ramaDeGit,
+  );
+  if (resultado) {
+    console.error(MENSAJES[resultado]);
     process.exitCode = 2; // El código 2 cancela la acción y muestra el mensaje a Claude.
   }
 }

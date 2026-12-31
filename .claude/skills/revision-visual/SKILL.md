@@ -10,13 +10,16 @@ Página: $ARGUMENTS (si está vacío, usa `/`).
 
 ## 1. Capturar
 
-Arranca el sitio con `npm run dev` y haz una captura por cada tamaño y modo:
+Arranca el sitio con `npm run dev` **desde la carpeta que has cambiado** y anota la dirección que muestra. No des por hecho que es el puerto 4321: si está ocupado por otra copia del sitio, Astro usa otro.
+
+Haz una captura por cada tamaño y modo, con esa dirección y la ruta de la página en la primera línea. Ejecuta el bloque completo en una sola llamada:
 
 ```bash
-npx playwright screenshot --full-page --viewport-size=1366,768 --color-scheme=light http://localhost:4321/ test-results/visual/escritorio-dia.png
-npx playwright screenshot --full-page --viewport-size=390,844 --color-scheme=light http://localhost:4321/ test-results/visual/movil-dia.png
-npx playwright screenshot --full-page --viewport-size=1366,768 --color-scheme=dark http://localhost:4321/ test-results/visual/escritorio-noche.png
-npx playwright screenshot --full-page --viewport-size=390,844 --color-scheme=dark http://localhost:4321/ test-results/visual/movil-noche.png
+PAGINA="http://localhost:PUERTO/RUTA"
+npx playwright screenshot --full-page --viewport-size=1366,768 --color-scheme=light "$PAGINA" test-results/visual/escritorio-dia.png
+npx playwright screenshot --full-page --viewport-size=390,844 --color-scheme=light "$PAGINA" test-results/visual/movil-dia.png
+npx playwright screenshot --full-page --viewport-size=1366,768 --color-scheme=dark "$PAGINA" test-results/visual/escritorio-noche.png
+npx playwright screenshot --full-page --viewport-size=390,844 --color-scheme=dark "$PAGINA" test-results/visual/movil-noche.png
 ```
 
 Cuando la página exista en los dos idiomas, repite con el otro: los textos cambian de longitud.

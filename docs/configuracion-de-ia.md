@@ -22,13 +22,13 @@ La skill para agregar un proyecto llega en la fase 6, cuando exista el esquema d
 
 ## Límites
 
-| Pieza                                                     | Motivo                                                                                                  |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| [Hook `proteger-main`](../.claude/hooks/proteger-main.ts) | Bloquea el push a `main`, también en formas que una regla de permisos no reconoce, como `git -C . push` |
-| [Hook `formatear`](../.claude/hooks/formatear.ts)         | Da formato a cada archivo que la IA escribe, para que el diff solo muestre cambios con sentido          |
-| Permisos que se conceden                                  | Las comprobaciones locales se ejecutan sin preguntar: si cuestan un clic, se hacen menos                |
-| Permisos que se preguntan                                 | Push, PR, issues, comentarios e instalaciones: todo lo que sale de la máquina o añade dependencias      |
-| Permisos que se niegan                                    | El push a `main` en su forma habitual y la lectura de archivos `.env`                                   |
+| Pieza                                                     | Motivo                                                                                                                                                                                     |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [Hook `proteger-main`](../.claude/hooks/proteger-main.ts) | Bloquea el push a `main`, también en formas que una regla de permisos no reconoce, como `git -C . push`. Si no puede saber a qué rama va, lo bloquea y pide escribirla                     |
+| [Hook `formatear`](../.claude/hooks/formatear.ts)         | Da formato a cada archivo que la IA escribe con sus herramientas de edición, también en las copias de trabajo de otras sesiones                                                            |
+| Permisos que se conceden                                  | Las comprobaciones locales se ejecutan sin preguntar: si cuestan un clic, se hacen menos                                                                                                   |
+| Permisos que se preguntan                                 | Push, `gh api`, instalar o actualizar dependencias y los comandos de `gh` que cambian PR, issues, versiones o el repositorio. No es una lista completa de lo que puede salir de la máquina |
+| Permisos que se niegan                                    | El push a `main` en sus formas habituales y la lectura de los archivos `.env` que Astro carga                                                                                              |
 
 Los permisos están en [`.claude/settings.json`](../.claude/settings.json).
 
@@ -41,17 +41,22 @@ Los permisos están en [`.claude/settings.json`](../.claude/settings.json).
 
 ### Resultado en una sesión real (2026-12-30)
 
-Los push se hicieron contra un repositorio vacío en una carpeta temporal.
+Los push se hicieron contra `REMOTO`, un repositorio vacío en una carpeta temporal.
 
-| Pieza                               | Resultado                                                     |
-| ----------------------------------- | ------------------------------------------------------------- |
-| Hook `proteger-main`                | Bloqueó `git push … main` y `git -C . push … HEAD:main`       |
-| Hook `formatear`                    | Dio formato a un archivo recién escrito                       |
-| Reglas que niegan el push a `main`  | Negaron los cuatro comandos de prueba, que el hook deja pasar |
-| Regla que pregunta antes de un push | Preguntó antes de subir otra rama                             |
-| Regla que niega leer `.env`         | Negó la lectura                                               |
-| Permiso para `npm run test:hooks`   | Se ejecutó sin preguntar                                      |
+| Pieza                              | Comando                                            | Resultado     |
+| ---------------------------------- | -------------------------------------------------- | ------------- |
+| Hook `proteger-main`               | `git push REMOTO main`                             | Bloqueado     |
+| Hook `proteger-main`               | `git -C . push REMOTO HEAD:main`                   | Bloqueado     |
+| Regla `git push *main`             | `git push REMOTO HEAD:refs/heads/prueba -o main`   | Negado        |
+| Regla `git push *main`             | `git push REMOTO HEAD:refs/heads/prueba -o x:main` | Negado        |
+| Regla `git push * main *`          | `git push REMOTO -o main HEAD:refs/heads/prueba`   | Negado        |
+| Regla `git push *refs/heads/main*` | `git push REMOTO HEAD:refs/heads/main-prueba`      | Negado        |
+| Regla que pregunta                 | `git push REMOTO HEAD:refs/heads/prueba`           | Preguntó      |
+| Reglas de lectura                  | `.env`, `.env.local` y `.env.production`           | Negadas       |
+| Permisos concedidos                | Los ocho comandos de `npm`                         | Sin preguntar |
+
+Los cuatro comandos de las reglas no suben a `main`: por eso el hook los deja pasar y permiten probar cada regla por separado.
 
 La primera versión, `Bash(git push * main)`, no actuó aunque la documentación indica que debería. Se cambió por `Bash(git push *main)`, que también niega ramas cuyo nombre termine en `main`.
 
-Sin probar una a una: las reglas para PR, issues, comentarios e instalaciones, las de `.env.local` y `.env.production`, y los demás comandos concedidos.
+Sin confirmar: que se pregunte antes de cada comando de `gh` y de `npm` de la lista, y las reglas de `.env` añadidas después de esta prueba.
