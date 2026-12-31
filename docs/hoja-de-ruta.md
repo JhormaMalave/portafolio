@@ -48,10 +48,10 @@ Los criterios visuales se comprueban a 1366×768 (escritorio) y a 390×844 (móv
 
 **Issue:** [#3](https://github.com/JhormaMalave/portafolio/issues/3)
 
-- [ ] `CLAUDE.md` contiene solo lo necesario en cada sesión y enlaza a `docs/`.
-- [ ] Hay reglas de diseño, de contenido bilingüe y de pruebas.
-- [ ] Hay skills para iniciar una fase y hacer una revisión visual.
-- [ ] Un hook aplica el formato y los permisos impiden el push directo a `main`.
+- [x] `CLAUDE.md` contiene solo lo necesario en cada sesión y enlaza a `docs/`.
+- [x] Hay reglas de diseño, de contenido bilingüe y de pruebas.
+- [x] Hay skills para iniciar una fase y hacer una revisión visual.
+- [x] Un hook aplica el formato y los permisos impiden el push directo a `main`.
 - [ ] Se probó cada hook y cada permiso, también en el caso que deben bloquear.
 
 ## Fase 3: Despliegue

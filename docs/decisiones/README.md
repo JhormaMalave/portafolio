@@ -11,6 +11,7 @@ Un archivo por decisión. Si una decisión cambia, no se reescribe: se crea otra
 | [0005](0005-dia-y-noche.md)             | Dos aspectos con el mismo HTML                                  | Aceptada |
 | [0006](0006-revision-en-otra-sesion.md) | Revisión de cada PR en otra sesión                              | Aceptada |
 | [0007](0007-herramientas-de-calidad.md) | Herramientas de calidad y bloqueo en CI                         | Aceptada |
+| [0008](0008-configuracion-de-ia.md)     | Configuración de IA pequeña, justificada y probada              | Aceptada |
 
 ## Formato
 
