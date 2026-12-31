@@ -17,7 +17,9 @@ WCAG AA pide 4,5 para el texto y 3 para los bordes y el foco. Los valores salen 
 | Título de ventana         | 9,6  | 11,4  |
 | Borde sobre ventana       | 10,0 | 4,4   |
 | Foco sobre ventana        | 6,9  | 18,1  |
-| Foco sobre el escritorio  | 3,6  | 18,1  |
+| Foco sobre el escritorio  | 3,2  | 16,9  |
+
+El escritorio tiene una trama de dos colores: la tabla recoge el menos favorable.
 
 La tabla no incluye las líneas de barrido de la noche, que oscurecen una de cada tres filas de píxeles. Las pruebas miden el contraste de cada texto visible en los dos modos.
 

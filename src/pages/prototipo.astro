@@ -43,7 +43,7 @@ const proyectos = [
     estado: '[BORRADOR]',
     texto:
       'El sistema trataba a todos los clientes como usuarios, aunque un cliente podía no tener cuenta, y eso frenaba el desarrollo. Detecté que faltaba esa distinción: sin ella no se podía seguir la actividad de esos clientes. También propuse y programé mejoras en la gestión de solicitudes.',
-    tecnica: 'Vue, NestJS, modelado de datos, experiencia de uso',
+    tecnica: 'Modelado de datos, experiencia de uso',
   },
 ];
 
@@ -64,7 +64,7 @@ const pasos = [
   {
     titulo: 'Verificar',
     texto:
-      'Pedí meter un error a propósito para comprobar que las pruebas lo frenaban antes de publicarlo. Lo frenaron.',
+      'Pedí meter un error a propósito para ver si las comprobaciones automáticas lo frenaban antes de publicarlo. Lo frenaron.',
     enlace: `${REPO}/pull/15`,
     prueba: 'El cambio que quedó bloqueado',
   },
@@ -130,13 +130,11 @@ const pasos = [
       <a class="boton siempre idioma" href="#inicio" lang="en" hreflang="en">
         English
       </a>
-      <button class="boton siempre" type="button" data-cambiar-modo>
-        <span data-etiqueta>Cambiar modo</span>
-      </button>
+      <button class="boton siempre" type="button" data-cambiar-modo hidden></button>
     </header>
 
     <main id="contenido" class="escritorio">
-      <Ventana id="inicio" titulo="Inicio" class="inicio">
+      <Ventana id="inicio" titulo="Inicio" conH1 class="inicio">
         <div class="presentacion">
           <div>
             <h1>
@@ -176,7 +174,11 @@ const pasos = [
           <li>
             <a href="mailto:jhormamalave@gmail.com">
               <Pixel dibujo={sobre} />
-              jhormamalave@gmail.com
+              <span>
+                jhormamalave
+                <wbr />
+                @gmail.com
+              </span>
             </a>
           </li>
           <li>
@@ -246,13 +248,11 @@ const pasos = [
     <script>
       const raiz = document.documentElement;
       const boton = document.querySelector<HTMLButtonElement>('[data-cambiar-modo]');
-      const etiqueta = boton?.querySelector('[data-etiqueta]');
+      const sistema = matchMedia('(prefers-color-scheme: dark)');
       const esNoche = () =>
-        raiz.dataset['modo']
-          ? raiz.dataset['modo'] === 'noche'
-          : matchMedia('(prefers-color-scheme: dark)').matches;
+        raiz.dataset['modo'] ? raiz.dataset['modo'] === 'noche' : sistema.matches;
       const rotular = () => {
-        if (etiqueta) etiqueta.textContent = esNoche() ? 'Modo día' : 'Modo noche';
+        if (boton) boton.textContent = esNoche() ? 'Modo día' : 'Modo noche';
       };
       boton?.addEventListener('click', () => {
         const modo = esNoche() ? 'dia' : 'noche';
@@ -264,7 +264,10 @@ const pasos = [
         }
         rotular();
       });
+      sistema.addEventListener('change', rotular);
       rotular();
+      // El botón solo aparece si puede cambiar algo: necesita este script y light-dark().
+      if (boton) boton.hidden = !CSS.supports('color', 'light-dark(red, blue)');
 
       // La hora local ayuda a quien contrata a distancia a ver la diferencia horaria.
       const hora = document.querySelector('[data-hora]');

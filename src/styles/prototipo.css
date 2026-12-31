@@ -4,7 +4,7 @@
   box-sizing: border-box;
 }
 html {
-  scroll-padding-block: 7rem 2rem;
+  scroll-padding-block: 1rem;
 }
 body {
   margin: 0;
@@ -70,9 +70,7 @@ a:hover {
 
 /* Barra de tareas: arriba en móvil, abajo en escritorio. */
 .barra {
-  position: sticky;
   z-index: 5;
-  top: 0;
   display: flex;
   flex-wrap: wrap;
   gap: 0.375rem;
@@ -84,6 +82,7 @@ a:hover {
 }
 .barra ul {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.375rem;
 }
 .barra nav,
@@ -111,6 +110,9 @@ a:hover {
   border: 1px solid var(--borde);
   border-radius: 0;
   box-shadow: var(--bisel-alto);
+}
+.boton[hidden] {
+  display: none;
 }
 .boton:hover {
   text-decoration: underline;
@@ -154,8 +156,8 @@ a:hover {
   content: '';
   background: repeating-linear-gradient(var(--titulo-raya) 0 1px, transparent 1px 3px);
 }
-.barra-titulo h2 {
-  font: 700 1.5rem/1.5rem var(--letra-pixel);
+.barra-titulo :is(h2, p) {
+  font: 700 min(1.5rem, 8vw) / 1 var(--letra-pixel);
 }
 .contenido {
   padding: 1.25rem 1rem;
@@ -172,12 +174,13 @@ a:hover {
   gap: 1.25rem;
 }
 .presentacion h1 {
-  font: 700 3.75rem/1 var(--letra-pixel);
+  /* El límite evita que se desborde en móvil con la letra ampliada. */
+  font: 700 min(3.75rem, 19vw) / 1 var(--letra-pixel);
   text-shadow: 0 0 0.25em var(--brillo);
 }
 .presentacion .cargo {
   margin-top: 0.5rem;
-  font: 700 1.5rem/1.75rem var(--letra-pixel);
+  font: 700 min(1.5rem, 8vw) / 1.17 var(--letra-pixel);
 }
 .presentacion .maquina {
   display: none;
@@ -185,15 +188,7 @@ a:hover {
 .lema {
   max-width: 34em;
 }
-.datos {
-  display: grid;
-  grid-template-columns: auto 1fr;
-}
 .datos > div {
-  display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: subgrid;
-  gap: 1rem;
   padding: 0.5rem 0.75rem;
 }
 .datos > div + div {
@@ -294,6 +289,32 @@ a:hover {
 .entrada {
   margin-bottom: 1rem;
   max-width: 44em;
+}
+
+/*
+ * La barra solo queda fija si deja sitio para leer. Las medidas en `em` tienen en cuenta el
+ * tamaño de letra del navegador: con la letra ampliada, una pantalla pequeña cuenta como menor.
+ */
+@media (min-width: 23em) and (min-height: 30em) {
+  html {
+    scroll-padding-block: 7rem 2rem;
+  }
+  .barra {
+    position: sticky;
+    top: 0;
+  }
+}
+@media (min-width: 23em) {
+  .datos {
+    display: grid;
+    grid-template-columns: auto 1fr;
+  }
+  .datos > div {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    gap: 1rem;
+  }
 }
 
 @media (min-width: 64rem) {
