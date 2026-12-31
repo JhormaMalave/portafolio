@@ -26,13 +26,15 @@ Crea `src/contenido/proyectos/nombre-corto.yaml` con los campos de `src/contenid
 - La extensión es `.yaml`, sin subcarpetas. Con otra, la compilación falla.
 - `orden`: el siguiente número libre.
 - `tecnica`: los nombres de tecnologías no se traducen; lo demás, sí. El esquema no detecta si falta esa traducción.
-- `estado: borrador` hasta que el autor confirme los textos.
+- `estado: borrador` hasta que el autor confirme los textos. Un borrador se puede ver en local, pero `npm test` lo rechaza a propósito: no se publica nada sin confirmar.
+- `enlace`, si lo hay, lleva su dirección y un texto propio que diga adónde lleva.
 - Sigue `.claude/rules/contenido-bilingue.md`. El inglés no es una traducción literal.
 
 ## 3. Comprobar
 
 1. `npm run build`: falla si falta un campo o una traducción.
-2. `npm run check` y `npm test`.
+2. `npm run check`.
+3. `npm test`, cuando el autor haya confirmado los textos. Antes falla por la etiqueta de borrador.
 
 ## 4. Confirmar
 

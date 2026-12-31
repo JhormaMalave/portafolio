@@ -26,4 +26,8 @@ resultado:
 tecnica:
   es: Astro, TypeScript, Playwright, Claude Code
   en: Astro, TypeScript, Playwright, Claude Code
-enlace: https://github.com/JhormaMalave/portafolio
+enlace:
+  url: https://github.com/JhormaMalave/portafolio
+  texto:
+    es: Ver el código y todo el proceso
+    en: See the code and the whole process

@@ -1,5 +1,6 @@
 ---
 import { otroIdioma, PAGINAS, RUTAS, TEXTOS, type Idioma, type Pagina } from '../i18n/idiomas';
+import { leerPerfil } from '../contenido/leer';
 import BotonModo from './BotonModo.astro';
 
 interface Props {
@@ -9,6 +10,7 @@ interface Props {
 const { idioma, pagina } = Astro.props;
 const textos = TEXTOS[idioma];
 const otro = otroIdioma(idioma);
+const { cv } = await leerPerfil();
 ---
 
 <header class="barra">
@@ -25,11 +27,13 @@ const otro = otroIdioma(idioma);
           </a>
         </li>
       ))}
-      <li>
-        <a class="boton" href={`${RUTAS.contacto[idioma]}#cv`}>
-          {textos.cv}
-        </a>
-      </li>
+      {cv && (
+        <li>
+          <a class="boton" href={cv}>
+            {textos.cv}
+          </a>
+        </li>
+      )}
     </ul>
   </nav>
   <a class="boton idioma" href={RUTAS[pagina ?? 'inicio'][otro]} lang={otro} hreflang={otro}>
@@ -37,3 +41,13 @@ const otro = otroIdioma(idioma);
   </a>
   <BotonModo {idioma} />
 </header>
+
+<script>
+  // Los casos tienen el mismo identificador en los dos idiomas: al cambiar, se sigue en el mismo.
+  const enlace = document.querySelector<HTMLAnchorElement>('.barra .idioma');
+  const conservarCaso = () => {
+    if (enlace) enlace.hash = location.hash;
+  };
+  addEventListener('hashchange', conservarCaso);
+  conservarCaso();
+</script>

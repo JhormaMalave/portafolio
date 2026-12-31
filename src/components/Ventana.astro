@@ -5,12 +5,14 @@ interface Props {
   titulo: string;
   /** `p` para la ventana que ya contiene el `h1`: así no hay otro encabezado delante de él. */
   nivel?: 'h1' | 'h2' | 'p';
+  /** Idioma, si no es el de la página. */
+  lang?: string;
   class?: string;
 }
-const { id, titulo, nivel: Titulo = 'h2', class: clase } = Astro.props;
+const { id, titulo, nivel: Titulo = 'h2', lang, class: clase } = Astro.props;
 ---
 
-<section {id} class:list={['ventana', clase]} aria-labelledby={`${id}-titulo`}>
+<section {id} {lang} class:list={['ventana', clase]} aria-labelledby={`${id}-titulo`}>
   <div class="barra-titulo">
     <Titulo id={`${id}-titulo`}>{titulo}</Titulo>
   </div>

@@ -13,6 +13,7 @@ body {
   min-height: 100vh;
   color: var(--tinta);
   font: 1rem / var(--interlineado) var(--letra-texto);
+  overflow-wrap: anywhere; /* Con la letra ampliada, una palabra larga no cabe en un móvil. */
   background-color: var(--fondo);
   /* Trama de puntos propia, como la de un monitor de pocos colores. */
   background-image:
@@ -210,11 +211,6 @@ h1 {
 .cargo {
   font: 700 min(1.5rem, 8vw) / 1.17 var(--letra-pixel);
 }
-.presentacion-corta {
-  display: grid;
-  gap: 1rem;
-}
-
 /*
  * La barra solo queda fija si deja sitio para leer. Las medidas en `em` tienen en cuenta el
  * tamaño de letra del navegador: con la letra ampliada, una pantalla pequeña cuenta como menor.

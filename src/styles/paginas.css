@@ -1,4 +1,4 @@
-/* Contenido del prototipo. Las páginas de la fase 7 lo sustituyen. */
+/* Contenido de cada página. Lo común está en estructura.css. */
 /* Presentación */
 .presentacion {
   display: grid;
@@ -51,15 +51,28 @@
   border-top: 1px dotted var(--borde);
 }
 .archivos svg {
-  grid-row: 1 / span 3;
+  grid-row: 1 / span 2;
   margin-top: 0.25rem;
 }
-.archivos h3 {
+.archivos .archivo {
   font: 700 1rem/1.5 var(--letra-texto);
 }
-.archivos .tecnica {
+
+/* Un caso: cada parte con su nombre. */
+.ficha > div {
+  padding: 0.75rem;
+}
+.ficha > div + div {
+  border-top: 1px dotted var(--borde);
+}
+.ficha dt {
   color: var(--tinta-suave);
-  font-size: 0.875rem;
+}
+.ficha dd {
+  max-width: 44em;
+}
+.pie {
+  margin-top: 1rem;
 }
 
 /* Cómo trabajo: un registro con pruebas. */
@@ -75,7 +88,7 @@
 .registro li + li {
   border-top: 1px dotted var(--borde);
 }
-.registro h3 {
+.registro h2 {
   font: 700 1.5rem/1.5rem var(--letra-pixel);
 }
 .entrada {
@@ -99,11 +112,16 @@
 @media (min-width: 64rem) {
   /* Ventanas escalonadas, como se dejaban en un escritorio de verdad. */
   .inicio {
+    grid-row: 1 / span 2;
     grid-column: 1 / 9;
+    align-self: start;
   }
-  .contacto {
+  .contacto,
+  .explorar {
     grid-column: 9 / -1;
     align-self: start;
+  }
+  .contacto {
     margin-top: 3rem;
   }
   .trayectoria {
@@ -115,11 +133,20 @@
     gap: 1rem;
     align-items: baseline;
   }
-  .proyectos {
+  .indice,
+  .trabajo {
     grid-column: 1 / 11;
   }
-  .trabajo {
+  .caso:nth-child(even) {
     grid-column: 3 / -1;
+  }
+  .caso:nth-child(odd) {
+    grid-column: 1 / 11;
+  }
+  .ficha > div {
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    gap: 1rem;
   }
   .presentacion {
     grid-template-columns: 1fr auto;
@@ -144,17 +171,5 @@
   }
   .registro li:nth-child(even) {
     border-left: 1px dotted var(--borde);
-  }
-  .archivos li {
-    grid-template-columns: auto 2fr 1fr;
-    align-items: baseline;
-  }
-  .archivos svg {
-    grid-row: 1 / span 2;
-    align-self: start;
-  }
-  .archivos .tecnica {
-    grid-row: 1 / span 2;
-    grid-column: 3;
   }
 }

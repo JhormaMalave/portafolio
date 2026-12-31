@@ -17,6 +17,7 @@ import { empleo, perfil, proyecto, trabajo } from './esquema.ts';
 
 const raiz = resolve(import.meta.dirname, '../..');
 const REPORTES = 'src/contenido/proyectos/reportes.yaml';
+const RUTA_PERFIL = 'src/contenido/perfil.yaml';
 
 const completo = () => {
   const frase = { es: 'Hola', en: 'Hello' };
@@ -37,7 +38,7 @@ describe('esquema de un proyecto', () => {
 
   test('acepta un proyecto completo, con o sin enlace', () => {
     assert.ok(valido({}));
-    assert.ok(valido({ enlace: 'https://example.com' }));
+    assert.ok(valido({ enlace: { url: 'https://example.com', texto: { es: 'Ver', en: 'See' } } }));
   });
 
   for (const campo of Object.keys(completo())) {
@@ -56,7 +57,8 @@ describe('esquema de un proyecto', () => {
   test('rechaza campos mal escritos y enlaces sin https', () => {
     assert.ok(!valido({ resultados: 'x' }));
     assert.ok(!valido({ estado: 'listo' }));
-    assert.ok(!valido({ enlace: 'http://example.com' }));
+    assert.ok(!valido({ enlace: { url: 'http://example.com', texto: { es: 'Ver', en: 'See' } } }));
+    assert.ok(!valido({ enlace: { url: 'https://example.com' } }));
   });
 });
 
@@ -141,6 +143,8 @@ describe('la compilación', () => {
     return { status, salida: stdout + stderr };
   };
   const leer = (archivo: string) => readFileSync(join(raiz, archivo), 'utf8');
+  /** El perfil con otro CV, tenga ya uno o no. */
+  const conCv = (cv: string) => `${leer(RUTA_PERFIL).replace(/^cv: .*\n/m, '')}\ncv: ${cv}\n`;
   const debeFallar = (archivo: string, texto: string, motivo: RegExp) => {
     const { status, salida } = compilar(archivo, texto);
     assert.notEqual(status, 0, 'la compilación debía fallar');
@@ -152,6 +156,8 @@ describe('la compilación', () => {
     for (const nombre of ['src', 'fuente', 'astro.config.ts', 'package.json', 'tsconfig.json']) {
       cpSync(join(raiz, nombre), join(copia, nombre), { recursive: true });
     }
+    if (existsSync(join(raiz, 'public')))
+      cpSync(join(raiz, 'public'), join(copia, 'public'), { recursive: true });
     symlinkSync(join(raiz, 'node_modules'), join(copia, 'node_modules'));
     // Astro guarda una caché en node_modules, que aquí es el del proyecto: la copia usa la suya.
     const config = join(copia, 'astro.config.ts');
@@ -167,6 +173,10 @@ describe('la compilación', () => {
   test('termina bien con el contenido actual', () => {
     const { status, salida } = compilar(REPORTES, leer(REPORTES));
     assert.equal(status, 0, salida);
+    // Mientras no haya CV, no se ofrece.
+    if (!/^cv:/m.test(leer(RUTA_PERFIL))) {
+      assert.doesNotMatch(readFileSync(join(copia, 'dist/contacto/index.html'), 'utf8'), /CV/);
+    }
   });
   test('falla si a un proyecto le falta un campo', () => {
     debeFallar(REPORTES, leer(REPORTES).replace(/^orden: .*\n/m, ''), /reportes[\s\S]*orden/);
@@ -189,24 +199,18 @@ describe('la compilación', () => {
     const ks2 = 'src/contenido/trayectoria/ks2.yaml';
     debeFallar(ks2, leer(ks2).replace(/^hasta: .*\n/m, ''), /más de un empleo sin fecha de fin/);
   });
-  test('enlaza el CV en Contacto cuando existe', () => {
-    const ruta = 'src/contenido/perfil.yaml';
+  test('enlaza el CV en el menú y en Contacto cuando existe', () => {
     mkdirSync(join(copia, 'public'), { recursive: true });
     writeFileSync(join(copia, 'public/cv-prueba.pdf'), '%PDF-1.4');
-    const { status, salida } = compilar(ruta, `${leer(ruta)}\ncv: /cv-prueba.pdf\n`);
+    const { status, salida } = compilar(RUTA_PERFIL, conCv('/cv-prueba.pdf'));
     assert.equal(status, 0, salida);
     for (const pagina of ['contacto', 'en/contact']) {
       const html = readFileSync(join(copia, `dist/${pagina}/index.html`), 'utf8');
       assert.match(html, /href="\/cv-prueba\.pdf"/);
-      assert.doesNotMatch(html, /class="ejemplo"/);
+      assert.equal(html.match(/href="\/cv-prueba\.pdf"/g)?.length, 2, 'en el menú y en Contacto');
     }
   });
   test('falla si el CV no existe', () => {
-    const ruta = 'src/contenido/perfil.yaml';
-    debeFallar(
-      ruta,
-      `${leer(ruta)}\ncv: /no-existe.pdf\n`,
-      /El CV no existe: public\/no-existe\.pdf/,
-    );
+    debeFallar(RUTA_PERFIL, conCv('/no-existe.pdf'), /El CV no existe: public\/no-existe\.pdf/);
   });
 });

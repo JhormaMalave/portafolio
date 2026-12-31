@@ -35,7 +35,7 @@ Cuando la página exista en los dos idiomas, repite con el otro: los textos camb
 Abre cada imagen y comprueba:
 
 - que no haya texto cortado, elementos superpuestos ni desplazamiento horizontal;
-- que el CV y el contacto estén a la vista, desde la fase 5;
+- que el contacto esté a la vista, y el CV si ya existe;
 - que el día y la noche tengan el mismo contenido;
 - lo que indica `.claude/rules/diseno.md`.
 

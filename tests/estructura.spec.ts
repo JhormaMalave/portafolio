@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { IDIOMAS, otroIdioma, PAGINAS, RUTAS, TEXTOS } from '../src/i18n/idiomas.ts';
+import { CV } from './contenido.ts';
 
 const TODAS = PAGINAS.flatMap((pagina) =>
   IDIOMAS.map((idioma) => ({ pagina, idioma, ruta: RUTAS[pagina][idioma] })),
@@ -16,12 +17,15 @@ test.describe('menú', () => {
     test(`${ruta} muestra el menú completo y marca la página actual`, async ({ page }) => {
       const respuesta = await page.goto(ruta);
       expect(respuesta?.status()).toBe(200);
-      const { paginas, cv, menu } = TEXTOS[idioma];
+      const { paginas, menu, cv } = TEXTOS[idioma];
       const enlaces = barra(page).getByRole('navigation', { name: menu }).getByRole('link');
-      await expect(enlaces).toHaveText([...PAGINAS.map((p) => paginas[p]), cv]);
+      // El CV solo se ofrece cuando existe.
+      await expect(enlaces).toHaveText([...PAGINAS.map((p) => paginas[p]), ...(CV ? [cv] : [])]);
       await expect(barra(page).locator('[aria-current="page"]')).toHaveText(paginas[pagina]);
-      for (const nombre of [paginas.contacto, cv]) {
-        await expect(enlaces.filter({ hasText: nombre })).toBeInViewport({ ratio: 1 });
+      await expect(enlaces.filter({ hasText: paginas.contacto })).toBeInViewport({ ratio: 1 });
+      if (CV) {
+        await expect(enlaces.last()).toBeInViewport({ ratio: 1 });
+        await expect(enlaces.last()).toHaveAttribute('href', CV);
       }
     });
   }
@@ -36,9 +40,6 @@ test.describe('menú', () => {
         await expect(page).toHaveURL(RUTAS[pagina][idioma]);
         await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
       }
-      await barra(page).getByRole('link', { name: TEXTOS[idioma].cv, exact: true }).click();
-      await expect(page).toHaveURL(`${RUTAS.contacto[idioma]}#cv`);
-      await expect(page.locator('#cv')).toBeInViewport();
     });
   }
 });
@@ -157,13 +158,16 @@ test.describe('teclado', () => {
               luz(outlineColor),
               luz(getComputedStyle(detras ?? document.body).backgroundColor),
             ];
-            const { left, top, width, height } = e.getBoundingClientRect();
-            const encima = document.elementFromPoint(left + width / 2, top + height / 2);
+            // Un enlace puede ocupar varias líneas: ninguna debe quedar tapada.
+            const lineas = [...e.getClientRects()];
+            const visible = lineas.every((l) =>
+              e.contains(document.elementFromPoint(l.left + l.width / 2, l.top + l.height / 2)),
+            );
             return {
-              nombre: e.textContent.trim(),
+              nombre: `${e.textContent.trim()} ${e.getAttribute('href') ?? ''}`,
               contorno: outlineStyle === 'solid' && parseFloat(outlineWidth) >= 2,
               contrasta: (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) >= 3,
-              visible: e.contains(encima),
+              visible,
             };
           });
           expect(parada, `${ruta}, parada ${i + 1}`).toMatchObject({
@@ -190,13 +194,13 @@ test.describe('teclado', () => {
 
 test('con movimiento reducido no hay animaciones', async ({ page }) => {
   const animar =
-    '@keyframes prueba { to { opacity: 0 } } .ventana { animation: prueba 9s; transition: color 9s; }';
+    '@keyframes prueba { to { opacity: 0 } } .inicio { animation: prueba 9s; transition: color 9s; }';
   const animaciones = async (reducedMotion: 'reduce' | 'no-preference') => {
     await page.emulateMedia({ reducedMotion });
     await page.goto(RUTAS.inicio.es);
     const propias = await page.evaluate(() => document.getAnimations().length);
     await page.addStyleTag({ content: animar });
-    const anadidas = await page.locator('.ventana').evaluate((ventana: HTMLElement) => {
+    const anadidas = await page.locator('.inicio').evaluate((ventana: HTMLElement) => {
       void getComputedStyle(ventana).color; // Fija el color de partida para que la transición empiece.
       ventana.style.color = 'red';
       return document
@@ -213,7 +217,7 @@ test('con movimiento reducido no hay animaciones', async ({ page }) => {
 
 test('en móvil hay una sola columna', async ({ page, isMobile }) => {
   test.skip(!isMobile);
-  for (const ruta of [...TODAS.map((t) => t.ruta), '/prototipo/']) {
+  for (const { ruta } of TODAS) {
     await page.goto(ruta);
     expect(
       await page.locator('.escritorio').evaluate((e) => getComputedStyle(e).gridTemplateColumns),
@@ -246,42 +250,64 @@ test('el correo se escribe sin espacios y abre un mensaje', async ({ page }) => 
 });
 
 test('el menú sigue a la vista al bajar por una página larga', async ({ page }) => {
-  await page.goto('/prototipo/');
+  await page.goto(RUTAS.proyectos.es);
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight / 2));
   expect(await page.evaluate(() => scrollY)).toBeGreaterThan(300);
-  for (const nombre of [TEXTOS.es.paginas.contacto, TEXTOS.es.cv]) {
-    await expect(barra(page).getByRole('link', { name: nombre, exact: true })).toBeInViewport({
-      ratio: 1,
-    });
-  }
+  const contacto = barra(page).getByRole('link', { name: TEXTOS.es.paginas.contacto, exact: true });
+  await expect(contacto).toBeInViewport({ ratio: 1 });
 });
 
 test('los estilos de una página ganan a los comunes', async ({ page, isMobile }) => {
   test.skip(isMobile, 'En móvil todas las ventanas van en una columna.');
-  await page.goto('/prototipo/');
+  await page.goto(RUTAS.inicio.es);
   const caja = (id: string) =>
     page.locator(`#${id}`).evaluate((e) => {
-      const { left, right, top } = e.getBoundingClientRect();
-      return { left, right, top };
+      const { left, right, top, bottom } = e.getBoundingClientRect();
+      return { left, right, top, bottom };
     });
   const inicio = await caja('inicio');
-  const contacto = await caja('contacto');
-  expect(contacto.left, 'Contacto va a la derecha de Inicio').toBeGreaterThan(inicio.right);
-  expect(contacto.top, 'y a su altura').toBeLessThan(inicio.top + 100);
-  const [trayectoria, proyectos] = [await caja('trayectoria'), await caja('proyectos')];
-  expect(trayectoria.left, 'Trayectoria y Proyectos van escalonadas').toBeGreaterThan(
-    proyectos.left + 100,
+  for (const id of ['contacto', 'explorar']) {
+    const { left, bottom } = await caja(id);
+    expect(left, `${id} va a la derecha de Inicio`).toBeGreaterThan(inicio.right);
+    expect(bottom, `${id} no baja más que Inicio`).toBeLessThan(inicio.bottom);
+  }
+  expect((await caja('trayectoria')).left, 'Trayectoria va escalonada').toBeGreaterThan(
+    inicio.left + 100,
   );
 });
 
 test('una página sin traducción no se presenta como otra', async ({ page }) => {
-  await page.goto('/prototipo/');
+  await page.goto('/no-existe/');
   await expect(page.locator('[aria-current]')).toHaveCount(0);
   await expect(page.locator('link[rel="alternate"]')).toHaveCount(0);
-  await expect(barra(page).getByRole('link', { name: TEXTOS.en.nombre })).toHaveAttribute(
-    'href',
+  await expect(barra(page).getByRole('link', { name: TEXTOS.en.nombre })).toHaveJSProperty(
+    'pathname',
     RUTAS.inicio.en,
   );
+});
+
+test('con el sistema en oscuro se puede elegir el día, y el botón sigue al sistema', async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto(RUTAS.inicio.es);
+  const dia = await colorDeFondo(page);
+  await expect(page.getByRole('button', { name: TEXTOS.es.modoNoche })).toBeVisible();
+  await page.emulateMedia({ colorScheme: 'dark' }); // Cambia con la página abierta.
+  await page.getByRole('button', { name: TEXTOS.es.modoDia }).click();
+  expect(await colorDeFondo(page)).toBe(dia);
+  await page.reload();
+  expect(await colorDeFondo(page)).toBe(dia);
+});
+
+test('al cambiar de idioma dentro de un caso se sigue en el mismo', async ({ page }) => {
+  await page.goto(RUTAS.proyectos.es);
+  const enlace = page.locator('#proyectos').getByRole('link').last();
+  const caso = (await enlace.getAttribute('href')) ?? '';
+  await enlace.click();
+  await barra(page).getByRole('link', { name: TEXTOS.en.nombre }).click();
+  await expect(page).toHaveURL(`${RUTAS.proyectos.en}${caso}`);
+  await expect(page.locator(caso).getByRole('heading')).toBeInViewport({ ratio: 1 });
 });
 
 test('el modo se actualiza en las demás pestañas abiertas', async ({ context, page }) => {
