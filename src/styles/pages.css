@@ -1,0 +1,175 @@
+/* Contenido de cada página. Lo común está en layout.css. */
+/* Presentación */
+.hero {
+  display: grid;
+  gap: 1.25rem;
+}
+.hero .role {
+  margin-top: 0.5rem;
+}
+.hero .computer {
+  display: none;
+}
+.bio {
+  max-width: 34em;
+}
+.facts > div {
+  padding: 0.5rem 0.75rem;
+}
+.facts > div + div {
+  border-top: 1px dotted var(--border);
+}
+.facts dt {
+  color: var(--ink-soft);
+}
+.facts dd {
+  font-weight: 700;
+}
+
+/* Trayectoria */
+.jobs li {
+  padding: 0.625rem 0.75rem;
+}
+.jobs li + li {
+  border-top: 1px dotted var(--border);
+}
+.jobs h3 {
+  font: 700 1rem/1.5 var(--font-text);
+}
+.jobs p {
+  font-size: 0.875rem;
+}
+
+/* Proyectos: una lista de archivos, no una rejilla de tarjetas. */
+.file-list li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 0.875rem;
+  padding: 0.875rem 0.75rem;
+}
+.file-list li + li {
+  border-top: 1px dotted var(--border);
+}
+.file-list svg {
+  grid-row: 1 / span 2;
+  margin-top: 0.25rem;
+}
+.file-list .file-name {
+  font: 700 1rem/1.5 var(--font-text);
+}
+
+/* Un caso: cada parte con su nombre. */
+.case-facts > div {
+  padding: 0.75rem;
+}
+.case-facts > div + div {
+  border-top: 1px dotted var(--border);
+}
+.case-facts dt {
+  color: var(--ink-soft);
+}
+.case-facts dd {
+  max-width: 44em;
+}
+.footer-link {
+  margin-top: 1rem;
+}
+
+/* Cómo trabajo: un registro con pruebas. */
+.steps {
+  display: grid;
+}
+.steps li {
+  display: grid;
+  gap: 0.25rem;
+  align-content: start;
+  padding: 0.875rem 0.75rem;
+}
+.steps li + li {
+  border-top: 1px dotted var(--border);
+}
+.steps h2 {
+  font: 700 1.5rem/1.5rem var(--font-pixel);
+}
+.intro {
+  margin-bottom: 1rem;
+  max-width: 44em;
+}
+
+@media (min-width: 23em) {
+  .facts {
+    display: grid;
+    grid-template-columns: auto 1fr;
+  }
+  .facts > div {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    gap: 1rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  /* Ventanas escalonadas, como se dejaban en un escritorio de verdad. */
+  .home {
+    grid-row: 1 / span 2;
+    grid-column: 1 / 9;
+    align-self: start;
+  }
+  .contact,
+  .explore {
+    grid-column: 9 / -1;
+    align-self: start;
+  }
+  .contact {
+    margin-top: 3rem;
+  }
+  .career {
+    grid-column: 3 / -1;
+  }
+  .jobs li {
+    display: grid;
+    grid-template-columns: 2fr 3fr 4fr;
+    gap: 1rem;
+    align-items: baseline;
+  }
+  .index,
+  .work {
+    grid-column: 1 / 11;
+  }
+  .case:nth-child(even) {
+    grid-column: 3 / -1;
+  }
+  .case:nth-child(odd) {
+    grid-column: 1 / 11;
+  }
+  .case-facts > div {
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    gap: 1rem;
+  }
+  .hero {
+    grid-template-columns: 1fr auto;
+    gap: 1.25rem 2rem;
+  }
+  .hero h1 {
+    font-size: 5.25rem;
+  }
+  .hero .computer {
+    display: block;
+    align-self: center;
+  }
+  .bio,
+  .hero .facts {
+    grid-column: 1 / -1;
+  }
+  .steps {
+    grid-template-columns: 1fr 1fr;
+  }
+  .steps li:nth-child(2) {
+    border-top: 0;
+  }
+  .steps li:nth-child(even) {
+    border-left: 1px dotted var(--border);
+  }
+}

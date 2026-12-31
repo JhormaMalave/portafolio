@@ -1,159 +1,159 @@
 // Lectura básica de comandos de shell. No es un intérprete: solo separa las órdenes
 // y sus palabras, sin confundir comentarios, textos citados ni heredocs con órdenes.
 
-export interface Lectura {
+export interface Reading {
   /** Órdenes simples, cada una dividida en palabras. */
-  ordenes: string[][];
+  commands: string[][];
   /** Contenido de `$(…)` y de las comillas invertidas, que también se ejecuta. */
-  internos: string[];
+  substitutions: string[];
 }
 
 interface Heredoc {
-  fin: string;
-  conTabuladores: boolean;
+  end: string;
+  withTabs: boolean;
 }
 
 const HEREDOC = /<<(-?)[ \t]*(?:'([^']+)'|"([^"]+)"|\\?([\w.-]+))/y;
 
-function leerHeredoc(texto: string, i: number): { heredoc: Heredoc; siguiente: number } | null {
+function readHeredoc(text: string, i: number): { heredoc: Heredoc; following: number } | null {
   HEREDOC.lastIndex = i;
-  const partes = HEREDOC.exec(texto);
-  if (!partes) return null;
-  const fin = partes[2] ?? partes[3] ?? partes[4] ?? '';
-  return { heredoc: { fin, conTabuladores: partes[1] === '-' }, siguiente: HEREDOC.lastIndex };
+  const parts = HEREDOC.exec(text);
+  if (!parts) return null;
+  const end = parts[2] ?? parts[3] ?? parts[4] ?? '';
+  return { heredoc: { end, withTabs: parts[1] === '-' }, following: HEREDOC.lastIndex };
 }
 
 /** Recibe la posición de un salto de línea y devuelve la del último carácter de los heredocs. */
-function saltarHeredocs(texto: string, i: number, pendientes: Heredoc[]): number {
-  let inicio = i + 1;
-  for (const { fin, conTabuladores } of pendientes.splice(0)) {
-    while (inicio < texto.length) {
-      const salto = texto.indexOf('\n', inicio);
-      const final = salto === -1 ? texto.length : salto;
-      const linea = texto.slice(inicio, final);
-      inicio = final + 1;
-      if ((conTabuladores ? linea.replace(/^\t+/, '') : linea) === fin) break;
+function skipHeredocs(text: string, i: number, pending: Heredoc[]): number {
+  let start = i + 1;
+  for (const { end, withTabs } of pending.splice(0)) {
+    while (start < text.length) {
+      const newline = text.indexOf('\n', start);
+      const final = newline === -1 ? text.length : newline;
+      const line = text.slice(start, final);
+      start = final + 1;
+      if ((withTabs ? line.replace(/^\t+/, '') : line) === end) break;
     }
   }
-  return inicio - 1;
+  return start - 1;
 }
 
-function finDeComillas(texto: string, i: number): number {
-  for (let j = i; j < texto.length; j++) {
-    const c = texto.charAt(j);
+function endOfDoubleQuotes(text: string, i: number): number {
+  for (let j = i; j < text.length; j++) {
+    const c = text.charAt(j);
     if (c === '\\') j++;
     else if (c === '"') return j;
-    else if (texto.startsWith('$(', j)) j = finDeSustitucion(texto, j + 2);
+    else if (text.startsWith('$(', j)) j = endOfSubstitution(text, j + 2);
   }
-  return texto.length;
+  return text.length;
 }
 
 /** Devuelve la posición del paréntesis que cierra `$(`, a partir del carácter siguiente. */
-function finDeSustitucion(texto: string, i: number): number {
+function endOfSubstitution(text: string, i: number): number {
   const heredocs: Heredoc[] = [];
-  let nivel = 1;
-  for (let j = i; j < texto.length; j++) {
-    const c = texto.charAt(j);
+  let level = 1;
+  for (let j = i; j < text.length; j++) {
+    const c = text.charAt(j);
     if (c === '\\') j++;
-    else if (c === "'") j = finDeSimples(texto, j + 1);
-    else if (c === '"') j = finDeComillas(texto, j + 1);
-    else if (c === '\n' && heredocs.length > 0) j = saltarHeredocs(texto, j, heredocs);
-    else if (c === '(') nivel++;
-    else if (c === ')' && --nivel === 0) return j;
+    else if (c === "'") j = endOfSingleQuotes(text, j + 1);
+    else if (c === '"') j = endOfDoubleQuotes(text, j + 1);
+    else if (c === '\n' && heredocs.length > 0) j = skipHeredocs(text, j, heredocs);
+    else if (c === '(') level++;
+    else if (c === ')' && --level === 0) return j;
     else if (c === '<') {
-      const leido = leerHeredoc(texto, j);
-      if (leido) {
-        heredocs.push(leido.heredoc);
-        j = leido.siguiente - 1;
+      const parsed = readHeredoc(text, j);
+      if (parsed) {
+        heredocs.push(parsed.heredoc);
+        j = parsed.following - 1;
       }
     }
   }
-  return texto.length;
+  return text.length;
 }
 
-function finDeSimples(texto: string, i: number): number {
-  const fin = texto.indexOf("'", i);
-  return fin === -1 ? texto.length : fin;
+function endOfSingleQuotes(text: string, i: number): number {
+  const end = text.indexOf("'", i);
+  return end === -1 ? text.length : end;
 }
 
-export function leer(texto: string): Lectura {
-  const ordenes: string[][] = [];
-  const internos: string[] = [];
+export function read(text: string): Reading {
+  const commands: string[][] = [];
+  const substitutions: string[] = [];
   const heredocs: Heredoc[] = [];
-  let orden: string[] = [];
-  let palabra: string | null = null;
-  let esDestino = false; // La palabra siguiente es el destino de una redirección.
+  let command: string[] = [];
+  let word: string | null = null;
+  let isTarget = false; // La palabra siguiente es el destino de una redirección.
 
-  const agregar = (parte: string) => {
-    palabra = (palabra ?? '') + parte;
+  const add = (part: string) => {
+    word = (word ?? '') + part;
   };
-  const cerrarPalabra = () => {
-    if (palabra === null) return;
-    if (!esDestino) orden.push(palabra);
-    esDestino = false;
-    palabra = null;
+  const closeWord = () => {
+    if (word === null) return;
+    if (!isTarget) command.push(word);
+    isTarget = false;
+    word = null;
   };
-  const cerrarOrden = () => {
-    cerrarPalabra();
-    esDestino = false;
-    if (orden.length > 0) ordenes.push(orden);
-    orden = [];
+  const closeCommand = () => {
+    closeWord();
+    isTarget = false;
+    if (command.length > 0) commands.push(command);
+    command = [];
   };
   /** Añade a la palabra una sustitución completa y guarda su contenido aparte. */
-  const sustituir = (inicio: number, contenido: number, fin: number) => {
-    internos.push(texto.slice(contenido, fin));
-    agregar(texto.slice(inicio, fin + 1));
-    return fin;
+  const substitute = (start: number, content: number, end: number) => {
+    substitutions.push(text.slice(content, end));
+    add(text.slice(start, end + 1));
+    return end;
   };
 
-  for (let i = 0; i < texto.length; i++) {
-    const c = texto.charAt(i);
+  for (let i = 0; i < text.length; i++) {
+    const c = text.charAt(i);
     if (c === '\\') {
       i++;
-      if (texto.charAt(i) !== '\n') agregar(texto.charAt(i));
+      if (text.charAt(i) !== '\n') add(text.charAt(i));
     } else if (c === "'") {
-      const fin = finDeSimples(texto, i + 1);
-      agregar(texto.slice(i + 1, fin));
-      i = fin;
+      const end = endOfSingleQuotes(text, i + 1);
+      add(text.slice(i + 1, end));
+      i = end;
     } else if (c === '"') {
-      const fin = finDeComillas(texto, i + 1);
-      agregar('');
-      for (let j = i + 1; j < fin; j++) {
-        if (texto.charAt(j) === '\\') agregar(texto.charAt(++j));
-        else if (texto.startsWith('$(', j)) j = sustituir(j, j + 2, finDeSustitucion(texto, j + 2));
-        else agregar(texto.charAt(j));
+      const end = endOfDoubleQuotes(text, i + 1);
+      add('');
+      for (let j = i + 1; j < end; j++) {
+        if (text.charAt(j) === '\\') add(text.charAt(++j));
+        else if (text.startsWith('$(', j)) j = substitute(j, j + 2, endOfSubstitution(text, j + 2));
+        else add(text.charAt(j));
       }
-      i = fin;
-    } else if (texto.startsWith('$(', i)) {
-      i = sustituir(i, i + 2, finDeSustitucion(texto, i + 2));
+      i = end;
+    } else if (text.startsWith('$(', i)) {
+      i = substitute(i, i + 2, endOfSubstitution(text, i + 2));
     } else if (c === '`') {
-      const fin = texto.indexOf('`', i + 1);
-      i = sustituir(i, i + 1, fin === -1 ? texto.length : fin);
-    } else if (c === '#' && palabra === null) {
-      const salto = texto.indexOf('\n', i);
-      i = (salto === -1 ? texto.length : salto) - 1;
+      const end = text.indexOf('`', i + 1);
+      i = substitute(i, i + 1, end === -1 ? text.length : end);
+    } else if (c === '#' && word === null) {
+      const newline = text.indexOf('\n', i);
+      i = (newline === -1 ? text.length : newline) - 1;
     } else if (c === '\n') {
-      cerrarOrden();
-      if (heredocs.length > 0) i = saltarHeredocs(texto, i, heredocs);
-    } else if (c === '<' || c === '>' || texto.startsWith('&>', i)) {
-      const leido = c === '<' ? leerHeredoc(texto, i) : null;
-      if (/^\d+$/.test(palabra ?? '')) palabra = null; // El `2` de `2>` no es un argumento.
-      cerrarPalabra();
-      if (leido) {
-        heredocs.push(leido.heredoc);
-        i = leido.siguiente - 1;
+      closeCommand();
+      if (heredocs.length > 0) i = skipHeredocs(text, i, heredocs);
+    } else if (c === '<' || c === '>' || text.startsWith('&>', i)) {
+      const parsed = c === '<' ? readHeredoc(text, i) : null;
+      if (/^\d+$/.test(word ?? '')) word = null; // El `2` de `2>` no es un argumento.
+      closeWord();
+      if (parsed) {
+        heredocs.push(parsed.heredoc);
+        i = parsed.following - 1;
       } else {
-        while (/[<>&|]/.test(texto.charAt(i + 1))) i++;
-        esDestino = true;
+        while (/[<>&|]/.test(text.charAt(i + 1))) i++;
+        isTarget = true;
       }
     } else if (/[;&|()]/.test(c)) {
-      cerrarOrden();
+      closeCommand();
     } else if (/\s/.test(c)) {
-      cerrarPalabra();
+      closeWord();
     } else {
-      agregar(c);
+      add(c);
     }
   }
-  cerrarOrden();
-  return { ordenes, internos };
+  closeCommand();
+  return { commands, substitutions };
 }

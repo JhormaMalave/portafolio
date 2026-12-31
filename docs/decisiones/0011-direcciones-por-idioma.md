@@ -13,7 +13,7 @@ La [decisión 0003](0003-idiomas.md) dejó pendientes la forma de las direccione
 - El inglés vive en `/en/`, con las direcciones traducidas: `/en/projects/`.
 - El selector es un enlace a la misma página en el otro idioma.
 - No se redirige según el idioma del navegador.
-- Direcciones y textos de la interfaz están en [`src/i18n/idiomas.ts`](../../src/i18n/idiomas.ts). Los tipos exigen los dos idiomas.
+- Direcciones y textos de la interfaz están en [`src/i18n/languages.ts`](../../src/i18n/languages.ts). Los tipos exigen los dos idiomas.
 
 ## Alternativas
 

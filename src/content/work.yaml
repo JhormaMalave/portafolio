@@ -1,0 +1,48 @@
+intro:
+  es: Este sitio está hecho así, y todo el proceso es público. Cada paso enlaza a su prueba.
+  en: This site was built this way, and the whole process is public. Each step links to its evidence.
+steps:
+  - title:
+      es: Definir
+      en: Define
+    text:
+      es: Escribo qué se va a construir y cómo sabré que está terminado antes de pedir una línea de código.
+      en: I write down what will be built and how I will know it is done before asking for a single line of code.
+    evidence:
+      es: Hoja de ruta de este sitio
+      en: This site's roadmap (in Spanish)
+    link: https://github.com/JhormaMalave/portafolio/blob/main/docs/hoja-de-ruta.md
+  - title:
+      es: Delegar
+      en: Delegate
+    text:
+      es: La IA trabaja con reglas y límites escritos. Cada uno existe por un motivo concreto.
+      en: AI works within written rules and limits. Each one exists for a specific reason.
+    evidence:
+      es: Reglas que sigue la IA
+      en: The rules AI follows (in Spanish)
+    link: https://github.com/JhormaMalave/portafolio/blob/main/docs/configuracion-de-ia.md
+  - title:
+      es: Verificar
+      en: Verify
+    text:
+      es: >-
+        Pedí meter un error a propósito para ver si las comprobaciones automáticas lo frenaban antes de
+        publicarlo. Lo frenaron.
+      en: >-
+        I asked for a deliberate mistake to see whether the automatic checks would stop it before it was
+        published. They did.
+    evidence:
+      es: El cambio que quedó bloqueado
+      en: The change that was blocked (in Spanish)
+    link: https://github.com/JhormaMalave/portafolio/pull/15
+  - title:
+      es: Decidir
+      en: Decide
+    text:
+      es: La IA propone; yo elijo. Aquí está qué se descartó y por qué.
+      en: AI suggests; I choose. Here is what was ruled out, and why.
+    evidence:
+      es: Registro de decisiones
+      en: Decision log (in Spanish)
+    link: https://github.com/JhormaMalave/portafolio/tree/main/docs/decisiones

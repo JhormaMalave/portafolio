@@ -1,0 +1,34 @@
+---
+// Genera cada página en cada idioma a partir de PATHS, así que ninguna puede existir en uno solo.
+import { readProfile } from '../content/queries';
+import { LANGUAGES, PAGES, PATHS, TEXTS, type Language, type PageId } from '../i18n/languages';
+import Base from '../layouts/Base.astro';
+import Contact from '../views/Contact.astro';
+import Home from '../views/Home.astro';
+import Projects from '../views/Projects.astro';
+import Work from '../views/Work.astro';
+
+interface Props {
+  language: Language;
+  pageId: PageId;
+}
+
+export function getStaticPaths() {
+  return PAGES.flatMap((pageId) =>
+    LANGUAGES.map((language) => ({
+      params: { path: PATHS[pageId][language].replace(/^\/|\/$/g, '') || undefined },
+      props: { language, pageId },
+    })),
+  );
+}
+
+const { language, pageId } = Astro.props;
+const { name, role } = await readProfile();
+const title =
+  pageId === 'home' ? `${name} · ${role[language]}` : `${TEXTS[language].pages[pageId]} · ${name}`;
+const Content = { home: Home, projects: Projects, work: Work, contact: Contact }[pageId];
+---
+
+<Base {language} {pageId} {title}>
+  <Content {language} />
+</Base>

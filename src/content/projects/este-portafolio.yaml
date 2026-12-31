@@ -1,0 +1,33 @@
+order: 3
+status: confirmed
+title:
+  es: Este portafolio, hecho con IA y comprobado paso a paso
+  en: This portfolio, built with AI and checked step by step
+summary:
+  es: La IA escribe casi todo el código. Yo decido qué se hace, pongo los límites y apruebo cada cambio.
+  en: AI writes almost all of the code. I decide what gets done, set the limits and approve every change.
+problem:
+  es: Con la IA escribo cada vez menos código a mano. Quería mostrar qué parte del trabajo sigue siendo mía.
+  en: With AI I write less and less code by hand. I wanted to show which part of the work is still mine.
+contribution:
+  es: >-
+    Definí el alcance de cada fase, aprobé las decisiones y exigí que otra sesión de IA, que no escribió el
+    código, revisara cada cambio antes de integrarlo.
+  en: >-
+    I defined the scope of each phase, approved the decisions and required a separate AI session, one that had
+    not written the code, to review every change before it was merged.
+result:
+  es: >-
+    Las revisiones encontraron fallos antes de publicarlos, como una página que solo se descolocaba en la
+    versión final. Todo el proceso se puede consultar.
+  en: >-
+    The reviews caught problems before they were published, such as a page whose layout only broke in the final
+    build. The whole process is open to read.
+stack:
+  es: Astro, TypeScript, Playwright, Claude Code
+  en: Astro, TypeScript, Playwright, Claude Code
+link:
+  url: https://github.com/JhormaMalave/portafolio
+  text:
+    es: Ver el código y todo el proceso
+    en: See the code and the whole process

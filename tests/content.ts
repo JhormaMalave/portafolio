@@ -1,0 +1,32 @@
+// Lo que las páginas deben mostrar, leído directamente de los archivos de contenido.
+import { readdirSync, readFileSync } from 'node:fs';
+import type { Language } from '../src/i18n/languages.ts';
+
+const FOLDER = 'src/content';
+const read = (file: string) => readFileSync(`${FOLDER}/${file}`, 'utf8');
+export const singleLine = (text: string) => text.replace(/\s+/g, ' ').trim();
+
+const profile = read('profile.yaml');
+/** Ruta del CV, o `undefined` mientras no haya. */
+export const CV = /^cv: (\S+)/m.exec(profile)?.[1];
+export const EMAIL = /^email: (\S+)/m.exec(profile)?.[1] ?? '';
+
+export const COMPANIES = readdirSync(`${FOLDER}/career`).map((file) => {
+  return /^company: (.+)/m.exec(read(`career/${file}`))?.[1] ?? file;
+});
+
+/** Texto de un campo de un proyecto, sin comillas ni saltos. No es un lector de YAML completo. */
+export function readField(project: string, name: string, language: Language): string {
+  const block =
+    new RegExp(`^${name}:\\n((?: .*\\n?)+)`, 'm').exec(read(`projects/${project}.yaml`))?.[1] ?? '';
+  const value =
+    new RegExp(`^ {2}${language}: ((?:.*\\n?)(?: {4}.*\\n?)*)`, 'm').exec(block)?.[1] ?? '';
+  return singleLine(value.replace(/^>-/, '')).replace(/^'(.*)'$/, '$1');
+}
+
+/** Rutas de este repositorio a las que enlaza «Cómo trabajo». */
+export const EVIDENCE = [
+  ...read('work.yaml').matchAll(
+    /link: https:\/\/github\.com\/[^/]+\/[^/]+\/(?:blob|tree)\/main\/(\S+)/g,
+  ),
+].map(([, path = '']) => path);

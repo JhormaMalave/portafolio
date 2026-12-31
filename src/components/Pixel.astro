@@ -1,45 +1,45 @@
 ---
 // Dibuja una imagen de píxeles a partir de texto. Cada letra es una variable de color.
 interface Props {
-  dibujo: string;
-  escala?: number;
+  drawing: string;
+  scale?: number;
   class?: string;
 }
-const { dibujo, escala = 2, class: clase } = Astro.props;
-const COLORES: Record<string, string> = {
-  '#': 'var(--borde)',
-  v: 'var(--ventana)',
-  p: 'var(--papel)',
-  h: 'var(--hundido)',
-  t: 'var(--titulo)',
-  s: 'var(--tinta-suave)',
-  i: 'var(--tinta)',
+const { drawing, scale = 2, class: className } = Astro.props;
+const COLORS: Record<string, string> = {
+  '#': 'var(--border)',
+  v: 'var(--window)',
+  p: 'var(--paper)',
+  h: 'var(--sunken)',
+  t: 'var(--title)',
+  s: 'var(--ink-soft)',
+  i: 'var(--ink)',
 };
-const filas = dibujo
+const rows = drawing
   .trim()
   .split('\n')
-  .map((fila) => fila.trim());
-const ancho = Math.max(...filas.map((fila) => fila.length));
+  .map((row) => row.trim());
+const width = Math.max(...rows.map((row) => row.length));
 // Une los píxeles seguidos del mismo color en un solo rectángulo.
-const tramos = filas.flatMap((fila, y) =>
-  [...fila.matchAll(/([^.])\1*/g)].map(([tramo], i, todos) => ({
-    x: todos[i]?.index ?? 0,
+const runs = rows.flatMap((row, y) =>
+  [...row.matchAll(/([^.])\1*/g)].map(([run], i, all) => ({
+    x: all[i]?.index ?? 0,
     y,
-    largo: tramo.length,
-    color: COLORES[tramo.charAt(0)] ?? 'none',
+    length: run.length,
+    color: COLORS[run.charAt(0)] ?? 'none',
   })),
 );
 ---
 
 <svg
-  class={clase}
-  width={ancho * escala}
-  height={filas.length * escala}
-  viewBox={`0 0 ${ancho} ${filas.length}`}
+  class={className}
+  width={width * scale}
+  height={rows.length * scale}
+  viewBox={`0 0 ${width} ${rows.length}`}
   shape-rendering="crispEdges"
   aria-hidden="true"
 >
-  {tramos.map(({ x, y, largo, color }) => (
-    <rect {x} {y} width={largo} height="1" style={`fill:${color}`} />
+  {runs.map(({ x, y, length, color }) => (
+    <rect {x} {y} width={length} height="1" style={`fill:${color}`} />
   ))}
 </svg>

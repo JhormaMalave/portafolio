@@ -1,0 +1,109 @@
+// Idiomas, direcciones y textos de la interfaz. Los tipos obligan a que cada texto y cada
+// dirección existan en los dos idiomas: si falta uno, `npm run check` falla.
+export const LANGUAGES = ['es', 'en'] as const;
+export type Language = (typeof LANGUAGES)[number];
+
+export const PAGES = ['home', 'projects', 'work', 'contact'] as const;
+export type PageId = (typeof PAGES)[number];
+
+/** El español, idioma por defecto, no lleva prefijo (decisión 0011). */
+export const PATHS: Record<PageId, Record<Language, string>> = {
+  home: { es: '/', en: '/en/' },
+  projects: { es: '/proyectos/', en: '/en/projects/' },
+  work: { es: '/como-trabajo/', en: '/en/how-i-work/' },
+  contact: { es: '/contacto/', en: '/en/contact/' },
+};
+
+export const otherLanguage = (language: Language): Language => (language === 'es' ? 'en' : 'es');
+
+interface Texts {
+  /** Nombre del idioma, escrito en ese mismo idioma. */
+  name: string;
+  skip: string;
+  menu: string;
+  pages: Record<PageId, string>;
+  cv: string;
+  dayMode: string;
+  nightMode: string;
+  draft: string;
+  experience: string;
+  workMode: string;
+  city: string;
+  explore: string;
+  seeProjects: string;
+  seeWork: string;
+  career: string;
+  projectsIntro: string;
+  problem: string;
+  contribution: string;
+  result: string;
+  stack: string;
+  contactIntro: string;
+  downloadCv: string;
+  notFound: string;
+  notFoundDetail: string;
+  goHome: string;
+}
+
+export const TEXTS: Record<Language, Texts> = {
+  es: {
+    name: 'Español',
+    skip: 'Saltar al contenido',
+    menu: 'Principal',
+    pages: {
+      home: 'Inicio',
+      projects: 'Proyectos',
+      work: 'Cómo trabajo',
+      contact: 'Contacto',
+    },
+    cv: 'CV',
+    dayMode: 'Modo día',
+    nightMode: 'Modo noche',
+    draft: '[BORRADOR]',
+    experience: 'Experiencia',
+    workMode: 'Modalidad',
+    city: 'Estoy en',
+    explore: 'Sigue por aquí',
+    seeProjects: 'Ver los proyectos',
+    seeWork: 'Ver cómo trabajo',
+    career: 'Trayectoria',
+    projectsIntro: 'Casos reales, con el problema, lo que hice y el resultado.',
+    problem: 'Problema',
+    contribution: 'Qué hice',
+    result: 'Resultado',
+    stack: 'Con qué',
+    contactIntro: '¿Quieres comentarme algo? Escríbeme.',
+    downloadCv: 'Descargar CV (PDF)',
+    notFound: 'Esta página no existe',
+    notFoundDetail:
+      'Puede que la dirección esté mal escrita o que la página haya cambiado de sitio.',
+    goHome: 'Volver al inicio',
+  },
+  en: {
+    name: 'English',
+    skip: 'Skip to content',
+    menu: 'Main',
+    pages: { home: 'Home', projects: 'Projects', work: 'How I work', contact: 'Contact' },
+    cv: 'CV',
+    dayMode: 'Day mode',
+    nightMode: 'Night mode',
+    draft: '[DRAFT]',
+    experience: 'Experience',
+    workMode: 'Work mode',
+    city: 'Based in',
+    explore: 'Where to next?',
+    seeProjects: 'See the projects',
+    seeWork: 'See how I work',
+    career: 'Career',
+    projectsIntro: 'Real cases, with the problem, what I did and the result.',
+    problem: 'Problem',
+    contribution: 'What I did',
+    result: 'Result',
+    stack: 'Built with',
+    contactIntro: 'Want to get in touch? Write to me.',
+    downloadCv: 'Download CV (PDF)',
+    notFound: 'This page does not exist',
+    notFoundDetail: 'The address may be misspelled, or the page may have moved.',
+    goHome: 'Back to the home page',
+  },
+};

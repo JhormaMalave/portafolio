@@ -1,0 +1,29 @@
+# No nombra a la empresa ni al cliente, por confidencialidad.
+order: 2
+status: confirmed
+title:
+  es: Un cliente no siempre es un usuario
+  en: A customer is not always a user
+summary:
+  es: Encontré el origen de un problema que frenaba el desarrollo. No estaba en el código, sino en la planificación.
+  en: I found the root of a problem that was slowing development down. It was not in the code, but in the planning.
+problem:
+  es: >-
+    El sistema trataba a todos los clientes como usuarios. Pero un cliente podía no tener cuenta, y entonces
+    no había forma de seguir su actividad.
+  en: >-
+    The system treated every customer as a user. But a customer might not have an account, and then there was
+    no way to track their activity.
+contribution:
+  es: >-
+    Detecté que la planificación había olvidado la figura del cliente, distinta de la del usuario. También
+    propuse y programé cambios en la experiencia de uso para gestionar solicitudes.
+  en: >-
+    I noticed that the planning had overlooked the customer as something separate from a user. I also proposed
+    and built changes to the user experience for managing requests.
+result:
+  es: El problema quedó identificado, y los cambios en la gestión de solicitudes, implementados.
+  en: The problem was identified, and the changes to request management were implemented.
+stack:
+  es: Modelado de datos, experiencia de uso
+  en: Data modelling, user experience

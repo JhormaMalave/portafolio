@@ -1,0 +1,34 @@
+---
+import { readProfile } from '../content/queries';
+import { TEXTS, type Language } from '../i18n/languages';
+import { paper, branch, envelope } from './drawings';
+import Pixel from './Pixel.astro';
+
+interface Props {
+  language: Language;
+}
+const { email, cv, github } = await readProfile();
+---
+
+<ul class="links sheet">
+  <li>
+    <a href={`mailto:${email}`}>
+      <Pixel drawing={envelope} />
+      {email}
+    </a>
+  </li>
+  {cv && (
+    <li>
+      <a href={cv}>
+        <Pixel drawing={paper} />
+        {TEXTS[Astro.props.language].downloadCv}
+      </a>
+    </li>
+  )}
+  <li>
+    <a href={github}>
+      <Pixel drawing={branch} />
+      GitHub
+    </a>
+  </li>
+</ul>

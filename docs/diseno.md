@@ -25,5 +25,5 @@ La tabla no incluye las líneas de barrido de la noche, que oscurecen una de cad
 
 ## Recursos propios
 
-- **Tipografía Fósforo:** [`fuente/glifos.txt`](../fuente/glifos.txt) contiene los dibujos y `npm run fuente` genera los archivos. Es obra propia de este proyecto; la licencia para otros usos se define en la fase 9.
-- **Dibujos:** [`src/components/dibujos.ts`](../src/components/dibujos.ts). Cada letra es un píxel con un color de las variables, así que cambian con el modo.
+- **Tipografía Fósforo:** [`font/glyphs.txt`](../font/glyphs.txt) contiene los dibujos y `npm run font` genera los archivos. Es obra propia de este proyecto; la licencia para otros usos se define en la fase 9.
+- **Dibujos:** [`src/components/drawings.ts`](../src/components/drawings.ts). Cada letra es un píxel con un color de las variables, así que cambian con el modo.

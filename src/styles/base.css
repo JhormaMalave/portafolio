@@ -3,4 +3,4 @@
  * los cargue Astro, que no es el mismo al desarrollar que al compilar.
  */
 @import './tokens.css';
-@import './estructura.css' layer(estructura);
+@import './layout.css' layer(layout);

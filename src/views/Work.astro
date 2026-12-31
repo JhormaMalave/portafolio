@@ -1,0 +1,26 @@
+---
+import Window from '../components/Window.astro';
+import { readWork } from '../content/queries';
+import { TEXTS, type Language } from '../i18n/languages';
+
+interface Props {
+  language: Language;
+}
+const { language } = Astro.props;
+const { intro, steps } = await readWork();
+---
+
+<Window id="work" title={TEXTS[language].pages.work} level="h1" class="work">
+  <p class="intro">{intro[language]}</p>
+  <ol class="steps sheet">
+    {steps.map(({ title, text, evidence, link }) => (
+      <li>
+        <h2>{title[language]}</h2>
+        <p>{text[language]}</p>
+        <p>
+          <a href={link}>{evidence[language]}</a>
+        </p>
+      </li>
+    ))}
+  </ol>
+</Window>
