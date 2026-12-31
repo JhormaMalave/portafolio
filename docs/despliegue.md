@@ -23,6 +23,8 @@ Estos valores viven en el panel de Cloudflare, no en el repositorio (Settings 鈫
 
 El nombre del Worker debe ser `portafolio`, igual que en [`wrangler.jsonc`](../wrangler.jsonc). La versi贸n de Node sale de `.nvmrc`.
 
+Al conectar un repositorio, Cloudflare compila enseguida la rama de producci贸n. Si `main` todav铆a no tiene el script `build:cloudflare`, esa primera compilaci贸n falla con 芦Missing script禄 y no publica nada. No hay que relanzarla: se publica al integrar el PR que a帽ade la configuraci贸n.
+
 ## Probarlo en local
 
 ```bash
