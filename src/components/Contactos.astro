@@ -7,7 +7,6 @@ import Pixel from './Pixel.astro';
 interface Props {
   idioma: Idioma;
 }
-const textos = TEXTOS[Astro.props.idioma];
 const { correo, cv, github } = await leerPerfil();
 ---
 
@@ -18,12 +17,14 @@ const { correo, cv, github } = await leerPerfil();
       {correo}
     </a>
   </li>
-  <li id="cv">
-    <a href={cv ?? '#cv'}>
-      <Pixel dibujo={documento} />
-      {textos.descargarCv}
-    </a>
-  </li>
+  {cv && (
+    <li>
+      <a href={cv}>
+        <Pixel dibujo={documento} />
+        {TEXTOS[Astro.props.idioma].descargarCv}
+      </a>
+    </li>
+  )}
   <li>
     <a href={github}>
       <Pixel dibujo={rama} />
@@ -31,8 +32,3 @@ const { correo, cv, github } = await leerPerfil();
     </a>
   </li>
 </ul>
-{!cv && (
-  <p class="nota">
-    <span class="ejemplo">{textos.ejemplo}</span> {textos.cvPendiente}
-  </p>
-)}

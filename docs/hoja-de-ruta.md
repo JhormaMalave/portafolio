@@ -115,10 +115,10 @@ Los criterios visuales se comprueban a 1366×768 (escritorio) y a 390×844 (móv
 
 **Issue:** [#8](https://github.com/JhormaMalave/portafolio/issues/8)
 
-- [ ] Las cuatro páginas existen en ambos idiomas y siguen el prototipo aprobado.
-- [ ] La portada dice quién es el autor, qué hace y cómo contactarlo sin desplazarse, en los dos tamaños de referencia.
-- [ ] «Cómo trabajo» enlaza a evidencia real de este repositorio.
-- [ ] No queda contenido de ejemplo.
+- [x] Las cuatro páginas existen en ambos idiomas y siguen el prototipo aprobado.
+- [x] La portada dice quién es el autor, qué hace y cómo contactarlo sin desplazarse, en los dos tamaños de referencia.
+- [x] «Cómo trabajo» enlaza a evidencia real de este repositorio.
+- [x] No queda contenido de ejemplo.
 
 ## Fase 8: Terminal interactiva (opcional)
 

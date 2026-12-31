@@ -1,0 +1,31 @@
+---
+// Cloudflare sirve esta página para cualquier dirección que no exista, sin saber el idioma de
+// quien la visita. Por eso lleva los dos.
+import Ventana from '../components/Ventana.astro';
+import { leerPerfil } from '../contenido/leer';
+import { IDIOMAS, RUTAS, TEXTOS } from '../i18n/idiomas';
+import Base from '../layouts/Base.astro';
+
+const { nombre } = await leerPerfil();
+---
+
+<Base idioma="es" titulo={`404 · ${nombre}`}>
+  {IDIOMAS.map((idioma, i) => (
+    <Ventana
+      id={`error-${idioma}`}
+      titulo={TEXTOS[idioma].noExiste}
+      nivel={i === 0 ? 'h1' : 'h2'}
+      lang={idioma}
+    >
+      <p>{TEXTOS[idioma].noExisteDetalle}</p>
+      <ul class="enlaces hoja">
+        <li>
+          <a href={RUTAS.inicio[idioma]}>{TEXTOS[idioma].volver}</a>
+        </li>
+        <li>
+          <a href={RUTAS.proyectos[idioma]}>{TEXTOS[idioma].verProyectos}</a>
+        </li>
+      </ul>
+    </Ventana>
+  ))}
+</Base>

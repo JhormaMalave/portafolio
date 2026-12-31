@@ -167,6 +167,10 @@ describe('la compilación', () => {
   test('termina bien con el contenido actual', () => {
     const { status, salida } = compilar(REPORTES, leer(REPORTES));
     assert.equal(status, 0, salida);
+    // Mientras no haya CV, no se ofrece.
+    if (!leer('src/contenido/perfil.yaml').match(/^cv:/m)) {
+      assert.doesNotMatch(readFileSync(join(copia, 'dist/contacto/index.html'), 'utf8'), /CV/);
+    }
   });
   test('falla si a un proyecto le falta un campo', () => {
     debeFallar(REPORTES, leer(REPORTES).replace(/^orden: .*\n/m, ''), /reportes[\s\S]*orden/);
@@ -189,7 +193,7 @@ describe('la compilación', () => {
     const ks2 = 'src/contenido/trayectoria/ks2.yaml';
     debeFallar(ks2, leer(ks2).replace(/^hasta: .*\n/m, ''), /más de un empleo sin fecha de fin/);
   });
-  test('enlaza el CV en Contacto cuando existe', () => {
+  test('enlaza el CV en el menú y en Contacto cuando existe', () => {
     const ruta = 'src/contenido/perfil.yaml';
     mkdirSync(join(copia, 'public'), { recursive: true });
     writeFileSync(join(copia, 'public/cv-prueba.pdf'), '%PDF-1.4');
@@ -198,7 +202,7 @@ describe('la compilación', () => {
     for (const pagina of ['contacto', 'en/contact']) {
       const html = readFileSync(join(copia, `dist/${pagina}/index.html`), 'utf8');
       assert.match(html, /href="\/cv-prueba\.pdf"/);
-      assert.doesNotMatch(html, /class="ejemplo"/);
+      assert.equal(html.match(/href="\/cv-prueba\.pdf"/g)?.length, 2, 'en el menú y en Contacto');
     }
   });
   test('falla si el CV no existe', () => {

@@ -32,4 +32,4 @@ Los límites se consultaron en la fecha de esta decisión y pueden cambiar.
 - La clave que usa Cloudflare para publicar se genera y se guarda en Cloudflare. El repositorio no contiene secretos.
 - Las vistas previas son públicas para quien tenga el enlace.
 - `wrangler` suma tres avisos a `npm audit`, todos por `ws`. Lo usa su servidor de pruebas local; el sitio publicado no lo incluye.
-- Una dirección que no existe devuelve un error 404 sin diseño. La página de error propia llega con las demás, en la fase 7.
+- La página de error 404 se configura en `wrangler.jsonc` y llegó con las demás, en la fase 7 ([decisión 0014](0014-reparto-de-paginas.md)).

@@ -2,7 +2,9 @@
 
 Portafolio de un desarrollador que trabaja con Ruby on Rails, JavaScript y React, construido con IA y con cada paso a la vista. El repositorio forma parte de lo que se muestra: aquí se puede ver qué se definió, qué se delegó, cómo se verificó y quién decidió.
 
-> **Estado:** fase 6, contenido. Los textos están escritos en los dos idiomas; las páginas que los muestran llegan en la fase 7.
+> **Estado:** fase 7, páginas. El sitio está completo en español e inglés, a falta del CV y del lanzamiento.
+
+**[Ver el sitio](https://portafolio.jhormamalave.workers.dev)**
 
 ## Por dónde empezar
 

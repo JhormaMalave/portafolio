@@ -1,6 +1,6 @@
 # Diseño
 
-El motivo de cada elección está en la [decisión 0010](decisiones/0010-diseno-visual.md). El prototipo se ve en `/prototipo`.
+El motivo de cada elección está en la [decisión 0010](decisiones/0010-diseno-visual.md).
 
 ## Contraste medido
 

@@ -8,6 +8,7 @@ El sitio se publica en Cloudflare Workers. El motivo está en la [decisión 0009
 | Un commit en otra rama                     | Compila y crea una vista previa, con el enlace en un comentario del PR |
 | Un error de formato, linter, tipos o hooks | Detiene la compilación y no publica                                    |
 | Un sitio sin portada                       | Detiene la compilación y no publica                                    |
+| Una dirección que no existe                | Responde 404 con la página de error del sitio                          |
 
 Las direcciones siguen esta forma:
 

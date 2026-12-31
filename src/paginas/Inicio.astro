@@ -1,0 +1,87 @@
+---
+import Contactos from '../components/Contactos.astro';
+import { carpeta, documento, maquina } from '../components/dibujos';
+import HoraLocal from '../components/HoraLocal.astro';
+import Pixel from '../components/Pixel.astro';
+import Ventana from '../components/Ventana.astro';
+import { periodo } from '../contenido/comprobar';
+import { leerPerfil, leerTrayectoria } from '../contenido/leer';
+import { RUTAS, TEXTOS, type Idioma } from '../i18n/idiomas';
+
+interface Props {
+  idioma: Idioma;
+}
+const { idioma } = Astro.props;
+const textos = TEXTOS[idioma];
+const perfil = await leerPerfil();
+const empleos = await leerTrayectoria();
+// Cada palabra del nombre va en su línea.
+const nombre = perfil.nombre.split(' ');
+---
+
+<Ventana id="inicio" titulo={textos.paginas.inicio} nivel="p" class="inicio">
+  <div class="presentacion">
+    <div>
+      <h1>
+        {nombre.map((palabra, i) => (
+          <Fragment>
+            {i > 0 && <br />}
+            {palabra}{' '}
+          </Fragment>
+        ))}
+      </h1>
+      <p class="cargo">{perfil.cargo[idioma]}</p>
+    </div>
+    <Pixel dibujo={maquina} escala={6} class="maquina" />
+    <p class="lema">{perfil.presentacion[idioma]}</p>
+    <dl class="datos hoja">
+      <div>
+        <dt>{textos.experiencia}</dt>
+        <dd>{perfil.experiencia[idioma]}</dd>
+      </div>
+      <div>
+        <dt>{textos.modalidad}</dt>
+        <dd>{perfil.modalidad[idioma]}</dd>
+      </div>
+      <div>
+        <dt>{textos.ciudad}</dt>
+        <dd>
+          {perfil.ciudad} <HoraLocal zona={perfil.zonaHoraria} />
+        </dd>
+      </div>
+    </dl>
+  </div>
+</Ventana>
+
+<Ventana id="contacto" titulo={textos.paginas.contacto} class="contacto">
+  <Contactos {idioma} />
+</Ventana>
+
+<Ventana id="explorar" titulo={textos.explorar} class="explorar">
+  <ul class="enlaces hoja">
+    <li>
+      <a href={RUTAS.proyectos[idioma]}>
+        <Pixel dibujo={carpeta} />
+        {textos.verProyectos}
+      </a>
+    </li>
+    <li>
+      <a href={RUTAS.trabajo[idioma]}>
+        <Pixel dibujo={documento} />
+        {textos.verTrabajo}
+      </a>
+    </li>
+  </ul>
+</Ventana>
+
+<Ventana id="trayectoria" titulo={textos.trayectoria} class="trayectoria">
+  <ol class="empleos hoja">
+    {empleos.map(({ empresa, lugar, desde, hasta }) => (
+      <li>
+        <h3>{empresa}</h3>
+        <p>{lugar[idioma]}</p>
+        <p class="nota">{periodo(idioma, desde, hasta)}</p>
+      </li>
+    ))}
+  </ol>
+</Ventana>

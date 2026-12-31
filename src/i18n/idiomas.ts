@@ -25,12 +25,25 @@ interface Textos {
   cv: string;
   modoDia: string;
   modoNoche: string;
-  ejemplo: string;
   borrador: string;
-  enConstruccion: string;
-  comoSeConstruye: string;
+  experiencia: string;
+  modalidad: string;
+  ciudad: string;
+  explorar: string;
+  verProyectos: string;
+  verTrabajo: string;
+  trayectoria: string;
+  entradaProyectos: string;
+  problema: string;
+  aporte: string;
+  resultado: string;
+  tecnica: string;
+  verCodigo: string;
+  entradaContacto: string;
   descargarCv: string;
-  cvPendiente: string;
+  noExiste: string;
+  noExisteDetalle: string;
+  volver: string;
 }
 
 export const TEXTOS: Record<Idioma, Textos> = {
@@ -47,12 +60,26 @@ export const TEXTOS: Record<Idioma, Textos> = {
     cv: 'CV',
     modoDia: 'Modo día',
     modoNoche: 'Modo noche',
-    ejemplo: '[EJEMPLO]',
     borrador: '[BORRADOR]',
-    enConstruccion: 'Esta página está en construcción. El contenido se añadirá más adelante.',
-    comoSeConstruye: 'Ver cómo se construye este sitio',
+    experiencia: 'Experiencia',
+    modalidad: 'Modalidad',
+    ciudad: 'Estoy en',
+    explorar: 'Sigue por aquí',
+    verProyectos: 'Ver los proyectos',
+    verTrabajo: 'Ver cómo trabajo',
+    trayectoria: 'Trayectoria',
+    entradaProyectos: 'Casos reales, con el problema, lo que hice y el resultado.',
+    problema: 'Problema',
+    aporte: 'Qué hice',
+    resultado: 'Resultado',
+    tecnica: 'Con qué',
+    verCodigo: 'Ver el código y todo el proceso',
+    entradaContacto: '¿Quieres comentarme algo? Escríbeme.',
     descargarCv: 'Descargar CV (PDF)',
-    cvPendiente: 'El CV se añadirá más adelante.',
+    noExiste: 'Esta página no existe',
+    noExisteDetalle:
+      'Puede que la dirección esté mal escrita o que la página haya cambiado de sitio.',
+    volver: 'Volver al inicio',
   },
   en: {
     nombre: 'English',
@@ -62,11 +89,24 @@ export const TEXTOS: Record<Idioma, Textos> = {
     cv: 'CV',
     modoDia: 'Day mode',
     modoNoche: 'Night mode',
-    ejemplo: '[SAMPLE]',
     borrador: '[DRAFT]',
-    enConstruccion: 'This page is under construction. Content will be added later.',
-    comoSeConstruye: 'See how this site is built',
+    experiencia: 'Experience',
+    modalidad: 'Work mode',
+    ciudad: 'Based in',
+    explorar: 'Where to next',
+    verProyectos: 'See the projects',
+    verTrabajo: 'See how I work',
+    trayectoria: 'Career',
+    entradaProyectos: 'Real cases, with the problem, what I did and the result.',
+    problema: 'Problem',
+    aporte: 'What I did',
+    resultado: 'Result',
+    tecnica: 'Built with',
+    verCodigo: 'See the code and the whole process',
+    entradaContacto: 'Want to get in touch? Write to me.',
     descargarCv: 'Download CV (PDF)',
-    cvPendiente: 'The CV will be added later.',
+    noExiste: 'This page does not exist',
+    noExisteDetalle: 'The address may be misspelled, or the page may have moved.',
+    volver: 'Back to the home page',
   },
 };

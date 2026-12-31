@@ -1,11 +1,12 @@
 ---
 // Genera cada página en cada idioma a partir de RUTAS, así que ninguna puede existir en uno solo.
-// La fase 7 sustituye el contenido provisional.
-import Contactos from '../components/Contactos.astro';
-import Ventana from '../components/Ventana.astro';
 import { leerPerfil } from '../contenido/leer';
 import { IDIOMAS, PAGINAS, RUTAS, TEXTOS, type Idioma, type Pagina } from '../i18n/idiomas';
 import Base from '../layouts/Base.astro';
+import Contacto from '../paginas/Contacto.astro';
+import Inicio from '../paginas/Inicio.astro';
+import Proyectos from '../paginas/Proyectos.astro';
+import Trabajo from '../paginas/Trabajo.astro';
 
 interface Props {
   idioma: Idioma;
@@ -22,40 +23,16 @@ export function getStaticPaths() {
 }
 
 const { idioma, pagina } = Astro.props;
-const textos = TEXTOS[idioma];
-const nombre = textos.paginas[pagina];
-const perfil = await leerPerfil();
+const { nombre, cargo } = await leerPerfil();
 const titulo =
   pagina === 'inicio'
-    ? `${perfil.nombre} · ${perfil.cargo[idioma]}`
-    : `${nombre} · ${perfil.nombre}`;
+    ? `${nombre} · ${cargo[idioma]}`
+    : `${TEXTOS[idioma].paginas[pagina]} · ${nombre}`;
+const Contenido = { inicio: Inicio, proyectos: Proyectos, trabajo: Trabajo, contacto: Contacto }[
+  pagina
+];
 ---
 
 <Base {idioma} {pagina} {titulo}>
-  {pagina === 'inicio' ? (
-    <Ventana id="inicio" titulo={nombre} nivel="p">
-      <div class="presentacion-corta">
-        <h1>
-          Jhorma <br />
-          Malave
-        </h1>
-        <p class="cargo">{perfil.cargo[idioma]}</p>
-        <p>{perfil.descripcion[idioma]}</p>
-        <p>{textos.enConstruccion}</p>
-        <ul class="enlaces hoja">
-          <li>
-            <a href="https://github.com/JhormaMalave/portafolio">{textos.comoSeConstruye}</a>
-          </li>
-        </ul>
-      </div>
-    </Ventana>
-  ) : pagina === 'contacto' ? (
-    <Ventana id="contacto" titulo={nombre} nivel="h1">
-      <Contactos {idioma} />
-    </Ventana>
-  ) : (
-    <Ventana id={pagina} titulo={nombre} nivel="h1">
-      <p>{textos.enConstruccion}</p>
-    </Ventana>
-  )}
+  <Contenido {idioma} />
 </Base>

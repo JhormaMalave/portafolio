@@ -210,11 +210,6 @@ h1 {
 .cargo {
   font: 700 min(1.5rem, 8vw) / 1.17 var(--letra-pixel);
 }
-.presentacion-corta {
-  display: grid;
-  gap: 1rem;
-}
-
 /*
  * La barra solo queda fija si deja sitio para leer. Las medidas en `em` tienen en cuenta el
  * tamaño de letra del navegador: con la letra ampliada, una pantalla pequeña cuenta como menor.

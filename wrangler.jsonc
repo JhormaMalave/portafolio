@@ -3,7 +3,7 @@
   "name": "portafolio",
   "compatibility_date": "2026-12-17",
   // Solo archivos estáticos: no hay código que se ejecute en el servidor.
-  "assets": { "directory": "./dist" },
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" },
   // Direcciones públicas en workers.dev, del sitio y de las vistas previas.
   "workers_dev": true,
   "preview_urls": true,

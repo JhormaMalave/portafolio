@@ -17,6 +17,7 @@ Un archivo por decisión. Si una decisión cambia, no se reescribe: se crea otra
 | [0011](0011-direcciones-por-idioma.md)  | Español en la raíz e inglés en `/en/`                           | Aceptada                     |
 | [0012](0012-css-propio.md)              | CSS propio, sin Tailwind                                        | Aceptada                     |
 | [0013](0013-contenido-validado.md)      | Contenido en archivos validados, con los dos idiomas juntos     | Aceptada                     |
+| [0014](0014-reparto-de-paginas.md)      | Cuatro páginas, y nada que todavía no exista                    | Aceptada                     |
 
 ## Formato
 
