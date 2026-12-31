@@ -1,8 +1,7 @@
 ---
 // Genera cada página en cada idioma a partir de RUTAS, así que ninguna puede existir en uno solo.
 // La fase 7 sustituye el contenido provisional.
-import { documento, sobre } from '../components/dibujos';
-import Pixel from '../components/Pixel.astro';
+import Contactos from '../components/Contactos.astro';
 import Ventana from '../components/Ventana.astro';
 import { leerPerfil } from '../contenido/leer';
 import { IDIOMAS, PAGINAS, RUTAS, TEXTOS, type Idioma, type Pagina } from '../i18n/idiomas';
@@ -52,23 +51,7 @@ const titulo =
     </Ventana>
   ) : pagina === 'contacto' ? (
     <Ventana id="contacto" titulo={nombre} nivel="h1">
-      <ul class="enlaces hoja">
-        <li>
-          <a href={`mailto:${perfil.correo}`}>
-            <Pixel dibujo={sobre} />
-            {perfil.correo}
-          </a>
-        </li>
-        <li id="cv">
-          <a href="#cv">
-            <Pixel dibujo={documento} />
-            {textos.descargarCv}
-          </a>
-        </li>
-      </ul>
-      <p class="nota">
-        <span class="ejemplo">{textos.ejemplo}</span> {textos.cvPendiente}
-      </p>
+      <Contactos {idioma} />
     </Ventana>
   ) : (
     <Ventana id={pagina} titulo={nombre} nivel="h1">

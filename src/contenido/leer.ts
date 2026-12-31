@@ -1,9 +1,13 @@
+import { join } from 'node:path';
 import { getCollection, getEntry } from 'astro:content';
-import type { Idioma } from '../i18n/idiomas';
+import { comprobarArchivos, comprobarCv, comprobarEmpleos, comprobarOrden } from './comprobar';
 
+/** Todas las páginas leen el perfil, así que aquí se comprueba también lo que Astro ignoraría. */
 export async function leerPerfil() {
+  comprobarArchivos(join(process.cwd(), 'src/contenido'));
   const entrada = await getEntry('perfil', 'perfil');
   if (!entrada) throw new Error('Falta src/contenido/perfil.yaml');
+  comprobarCv(join(process.cwd(), 'public'), entrada.data.cv);
   return entrada.data;
 }
 
@@ -14,34 +18,14 @@ export async function leerTrabajo() {
 }
 
 export async function leerProyectos() {
-  const proyectos = (await getCollection('proyectos')).sort((a, b) => a.data.orden - b.data.orden);
-  if (proyectos.length === 0) throw new Error('No hay ningún proyecto en src/contenido/proyectos');
-  const ordenes = proyectos.map(({ data }) => data.orden);
-  if (new Set(ordenes).size < ordenes.length)
-    throw new Error('Hay dos proyectos con el mismo «orden»');
-  return proyectos.map(({ id, data }) => ({ id, ...data }));
+  const proyectos = (await getCollection('proyectos')).map(({ id, data }) => ({ id, ...data }));
+  comprobarOrden(proyectos);
+  return proyectos.sort((a, b) => a.orden - b.orden);
 }
 
 /** Del empleo más reciente al más antiguo. */
 export async function leerTrayectoria() {
-  const empleos = await getCollection('trayectoria');
-  if (empleos.length === 0) throw new Error('No hay ningún empleo en src/contenido/trayectoria');
-  return empleos.map(({ data }) => data).sort((a, b) => b.desde.localeCompare(a.desde));
+  const empleos = (await getCollection('trayectoria')).map(({ data }) => data);
+  comprobarEmpleos(empleos);
+  return empleos.sort((a, b) => b.desde.localeCompare(a.desde));
 }
-
-/** «Abril de 2023 – hoy» o «April 2023 – present». */
-export function periodo(idioma: Idioma, desde: string, hasta?: string): string {
-  const formato = new Intl.DateTimeFormat(idioma, {
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'UTC',
-  });
-  const mes = (valor: string) => formato.format(new Date(`${valor}-01T00:00:00Z`));
-  const actual = { es: 'hoy', en: 'present' }[idioma];
-  const completo = `${mes(desde)} – ${hasta ? mes(hasta) : actual}`;
-  return completo.charAt(0).toLocaleUpperCase(idioma) + completo.slice(1);
-}
-
-/** «Ruby y React» o «Ruby and React». */
-export const enumerar = (idioma: Idioma, elementos: string[]) =>
-  new Intl.ListFormat(idioma, { type: 'conjunction' }).format(elementos);

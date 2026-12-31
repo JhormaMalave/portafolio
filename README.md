@@ -26,11 +26,11 @@ npm run dev
 
 El sitio queda en `http://localhost:4321`.
 
-| Comando          | Qué hace                                                       |
-| ---------------- | -------------------------------------------------------------- |
-| `npm run check`  | Comprueba formato, linter y tipos                              |
-| `npm test`       | Prueba los hooks, compila el sitio y lo prueba en un navegador |
-| `npm run format` | Corrige el formato                                             |
+| Comando          | Qué hace                                                                                     |
+| ---------------- | -------------------------------------------------------------------------------------------- |
+| `npm run check`  | Comprueba formato, linter y tipos                                                            |
+| `npm test`       | Prueba los hooks, la tipografía y el contenido, compila el sitio y lo prueba en un navegador |
+| `npm run format` | Corrige el formato                                                                           |
 
 La primera vez que ejecutes las pruebas, instala antes el navegador con `npx playwright install --only-shell chromium`.
 

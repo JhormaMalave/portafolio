@@ -13,6 +13,14 @@ const frase = bilingue.refine(
   'Los dos idiomas tienen el mismo texto: falta traducirlo',
 );
 
+const zona = z.string().refine((valor) => {
+  try {
+    return Boolean(new Intl.DateTimeFormat('es', { timeZone: valor }));
+  } catch {
+    return false;
+  }
+}, 'No es una zona horaria conocida');
+
 const mes = z.string().regex(/^20\d{2}-(0[1-9]|1[0-2])$/, 'Usa el formato AAAA-MM');
 
 export const proyecto = z.strictObject({
@@ -24,6 +32,7 @@ export const proyecto = z.strictObject({
   problema: frase,
   aporte: frase,
   resultado: frase,
+  /** Puede ser igual en los dos idiomas, porque los nombres de tecnologías no se traducen. */
   tecnica: bilingue,
   enlace: z.url({ protocol: /^https$/ }).optional(),
 });
@@ -35,7 +44,6 @@ export const empleo = z
     desde: mes,
     /** Sin fecha de fin, es el empleo actual. */
     hasta: mes.optional(),
-    tecnologias: z.array(texto).min(1),
   })
   .refine(
     ({ desde, hasta }) => !hasta || desde <= hasta,
@@ -50,10 +58,10 @@ export const perfil = z.strictObject({
   experiencia: frase,
   modalidad: frase,
   ciudad: texto,
-  zonaHoraria: texto,
+  zonaHoraria: zona,
   correo: z.email(),
   github: z.url({ protocol: /^https$/ }),
-  /** Ruta del PDF dentro de `public/`. Mientras falte, el sitio dice que está pendiente. */
+  /** Ruta del PDF dentro de `public/`. Mientras falte, Contacto dice que está pendiente. */
   cv: z
     .string()
     .regex(/^\/[\w-]+\.pdf$/)

@@ -1,16 +1,11 @@
 ---
 // Prototipo de la fase 4. Sirve para aprobar el diseño; las páginas definitivas llegan en la fase 7.
+import Contactos from '../components/Contactos.astro';
 import Pixel from '../components/Pixel.astro';
-import { carpeta, documento, maquina, rama, sobre } from '../components/dibujos';
+import { carpeta, maquina } from '../components/dibujos';
 import Ventana from '../components/Ventana.astro';
-import {
-  enumerar,
-  leerPerfil,
-  leerProyectos,
-  leerTrabajo,
-  leerTrayectoria,
-  periodo,
-} from '../contenido/leer';
+import { periodo } from '../contenido/comprobar';
+import { leerPerfil, leerProyectos, leerTrabajo, leerTrayectoria } from '../contenido/leer';
 import { TEXTOS } from '../i18n/idiomas';
 import Base from '../layouts/Base.astro';
 import '../styles/prototipo.css';
@@ -25,7 +20,7 @@ const [perfil, trabajo, proyectos, empleos] = [
 ];
 ---
 
-<Base idioma="es" titulo="Prototipo · Jhorma Malave, desarrollador full stack">
+<Base {idioma} titulo={`Prototipo · ${perfil.nombre}`}>
   <Ventana id="inicio" titulo="Inicio" nivel="p" class="inicio">
     <div class="presentacion">
       <div>
@@ -58,39 +53,16 @@ const [perfil, trabajo, proyectos, empleos] = [
 
   <Ventana id="contacto" titulo="Contacto" class="contacto">
     <p>¿Quieres comentarme algo? Escríbeme.</p>
-    <ul class="enlaces hoja">
-      <li>
-        <a href={`mailto:${perfil.correo}`}>
-          <Pixel dibujo={sobre} />
-          {perfil.correo}
-        </a>
-      </li>
-      <li>
-        <a href="#contacto">
-          <Pixel dibujo={documento} />
-          Descargar CV (PDF)
-        </a>
-      </li>
-      <li>
-        <a href={perfil.github}>
-          <Pixel dibujo={rama} />
-          GitHub
-        </a>
-      </li>
-    </ul>
-    <p class="nota">
-      <span class="ejemplo">[EJEMPLO]</span> El CV se añadirá más adelante.
-    </p>
+    <Contactos {idioma} />
   </Ventana>
 
   <Ventana id="trayectoria" titulo="Trayectoria" class="trayectoria">
     <ol class="empleos hoja">
-      {empleos.map(({ empresa, lugar, desde, hasta, tecnologias }) => (
+      {empleos.map(({ empresa, lugar, desde, hasta }) => (
         <li>
           <h3>{empresa}</h3>
           <p>{lugar[idioma]}</p>
           <p class="nota">{periodo(idioma, desde, hasta)}</p>
-          <p class="nota">{enumerar(idioma, tecnologias)}</p>
         </li>
       ))}
     </ol>
@@ -127,14 +99,20 @@ const [perfil, trabajo, proyectos, empleos] = [
     </ol>
   </Ventana>
   <script>
-    // La hora local ayuda a quien contrata a distancia a ver la diferencia horaria.
+    // La hora local ayuda a quien trabaja a distancia a ver la diferencia horaria.
     const hora = document.querySelector<HTMLElement>('[data-hora]');
-    const formato = new Intl.DateTimeFormat('es', {
-      timeStyle: 'short',
+    const opciones = {
+      hour: 'numeric',
+      minute: '2-digit',
+      timeZoneName: 'shortOffset',
       timeZone: hora?.dataset['hora'],
-    });
+    } as const;
+    const formato = new Intl.DateTimeFormat('es', opciones);
     const actualizar = () => {
-      if (hora) hora.textContent = `(${formato.format(new Date())}, UTC−4)`;
+      const partes = formato.formatToParts(new Date());
+      const parte = (tipo: string) => partes.find(({ type }) => type === tipo)?.value ?? '';
+      const desfase = parte('timeZoneName').replace('GMT', 'UTC').replace('-', '−');
+      if (hora) hora.textContent = `(${parte('hour')}:${parte('minute')}, ${desfase})`;
     };
     actualizar();
     setInterval(actualizar, 30_000);

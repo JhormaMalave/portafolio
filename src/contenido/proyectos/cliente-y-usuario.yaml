@@ -16,11 +16,11 @@ problema:
     no way to track their activity.
 aporte:
   es: >-
-    Detecté que faltaba la figura del cliente, distinta de la del usuario. También propuse y programé cambios
-    en la experiencia de uso para gestionar solicitudes.
+    Detecté que la planificación había olvidado la figura del cliente, distinta de la del usuario. También
+    propuse y programé cambios en la experiencia de uso para gestionar solicitudes.
   en: >-
-    I spotted that the customer was missing as a role separate from the user. I also proposed and built
-    changes to the user experience for managing requests.
+    I noticed that the planning had overlooked the customer as something separate from a user. I also proposed
+    and built changes to the user experience for managing requests.
 resultado:
   es: El problema quedó identificado, y los cambios en la gestión de solicitudes, implementados.
   en: The problem was identified, and the changes to request management were implemented.

@@ -25,5 +25,7 @@ La [decisión 0003](0003-idiomas.md) exige que el sitio no se publique si falta 
 ## Consecuencias
 
 - El esquema comprueba que haya traducción, no que sea buena. Eso lo revisa una persona.
+- El campo `tecnica` puede ser igual en los dos idiomas, porque «Ruby» no se traduce. Ahí no se detecta una traducción olvidada.
+- Lo que un esquema no ve, porque mira cada archivo por separado, está en `src/contenido/comprobar.ts`: archivos que Astro ignoraría, proyectos con el mismo orden, dos empleos actuales, fechas futuras y un CV que no existe. También detienen la compilación.
 - Si un nombre o un título se escribiera igual en los dos idiomas, habría que permitirlo en el esquema.
 - El historial de los textos es público, también el de los que se retiren.
