@@ -52,7 +52,7 @@ Los criterios visuales se comprueban a 1366×768 (escritorio) y a 390×844 (móv
 - [x] Hay reglas de diseño, de contenido bilingüe y de pruebas.
 - [x] Hay skills para iniciar una fase y hacer una revisión visual.
 - [x] Un hook aplica el formato y los permisos impiden el push directo a `main`.
-- [ ] Se probó cada hook y cada permiso, también en el caso que deben bloquear.
+- [x] Se probó cada hook y cada permiso, también en el caso que deben bloquear.
 
 ## Fase 3: Despliegue
 

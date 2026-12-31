@@ -43,20 +43,24 @@ Los permisos están en [`.claude/settings.json`](../.claude/settings.json).
 
 Los push se hicieron contra `REMOTO`, un repositorio vacío en una carpeta temporal.
 
-| Pieza                              | Comando                                            | Resultado     |
-| ---------------------------------- | -------------------------------------------------- | ------------- |
-| Hook `proteger-main`               | `git push REMOTO main`                             | Bloqueado     |
-| Hook `proteger-main`               | `git -C . push REMOTO HEAD:main`                   | Bloqueado     |
-| Regla `git push *main`             | `git push REMOTO HEAD:refs/heads/prueba -o main`   | Negado        |
-| Regla `git push *main`             | `git push REMOTO HEAD:refs/heads/prueba -o x:main` | Negado        |
-| Regla `git push * main *`          | `git push REMOTO -o main HEAD:refs/heads/prueba`   | Negado        |
-| Regla `git push *refs/heads/main*` | `git push REMOTO HEAD:refs/heads/main-prueba`      | Negado        |
-| Regla que pregunta                 | `git push REMOTO HEAD:refs/heads/prueba`           | Preguntó      |
-| Reglas de lectura                  | `.env`, `.env.local` y `.env.production`           | Negadas       |
-| Permisos concedidos                | Los ocho comandos de `npm`                         | Sin preguntar |
+| Pieza                              | Comando                                             | Resultado                     |
+| ---------------------------------- | --------------------------------------------------- | ----------------------------- |
+| Hook `proteger-main`               | `git push REMOTO main`                              | Bloqueado                     |
+| Hook `proteger-main`               | `git -C . push REMOTO HEAD:main`                    | Bloqueado                     |
+| Regla `git push *main`             | `git push REMOTO HEAD:refs/heads/prueba -o main`    | Negado                        |
+| Regla `git push *main`             | `git push REMOTO HEAD:refs/heads/prueba -o x:main`  | Negado                        |
+| Regla `git push * main *`          | `git push REMOTO -o main HEAD:refs/heads/prueba`    | Negado                        |
+| Regla `git push *refs/heads/main*` | `git push REMOTO HEAD:refs/heads/main-prueba`       | Negado                        |
+| Hook `proteger-main`               | `git push REMOTO $(git branch --show-current)`      | Bloqueado: no se sabe la rama |
+| Hook `proteger-main`               | `echo "git push origin main"`                       | Permitido: solo es un texto   |
+| Hook `formatear`                   | Archivo escrito en una copia de trabajo             | Con formato                   |
+| Regla que pregunta                 | `git push REMOTO HEAD:refs/heads/prueba`            | Preguntó                      |
+| Reglas que preguntan               | Los otros 18 comandos de `gh` y `npm`, con `--help` | Preguntaron                   |
+| Reglas de lectura                  | Los seis archivos `.env` de la lista                | Negadas                       |
+| Permisos concedidos                | Los ocho comandos de `npm`                          | Sin preguntar                 |
 
 Los cuatro comandos de las reglas no suben a `main`: por eso el hook los deja pasar y permiten probar cada regla por separado.
 
 La primera versión, `Bash(git push * main)`, no actuó aunque la documentación indica que debería. Se cambió por `Bash(git push *main)`, que también niega ramas cuyo nombre termine en `main`.
 
-Sin confirmar: que se pregunte antes de cada comando de `gh` y de `npm` de la lista, y las reglas de `.env` añadidas después de esta prueba.
+Claude no ve las preguntas de permiso, así que esos resultados los confirmó el autor.
