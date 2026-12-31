@@ -3,12 +3,11 @@
 interface Props {
   id: string;
   titulo: string;
-  /** La ventana que ya contiene el `h1` no añade otro encabezado delante de él. */
-  conH1?: boolean;
+  /** `p` para la ventana que ya contiene el `h1`: así no hay otro encabezado delante de él. */
+  nivel?: 'h1' | 'h2' | 'p';
   class?: string;
 }
-const { id, titulo, conH1 = false, class: clase } = Astro.props;
-const Titulo = conH1 ? 'p' : 'h2';
+const { id, titulo, nivel: Titulo = 'h2', class: clase } = Astro.props;
 ---
 
 <section {id} class:list={['ventana', clase]} aria-labelledby={`${id}-titulo`}>

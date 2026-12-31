@@ -1,0 +1,42 @@
+---
+import Barra from '../components/Barra.astro';
+import ModoInicial from '../components/ModoInicial.astro';
+import { IDIOMAS, RUTAS, TEXTOS, type Idioma, type Pagina } from '../i18n/idiomas';
+import '../styles/tokens.css';
+import '../styles/estructura.css';
+
+interface Props {
+  idioma: Idioma;
+  pagina: Pagina;
+  titulo: string;
+}
+const { idioma, pagina, titulo } = Astro.props;
+const direccion = (destino: Idioma) => new URL(RUTAS[pagina][destino], Astro.site).href;
+---
+
+<!doctype html>
+<html lang={idioma}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Se quita en la fase 9, al lanzar el sitio. -->
+    <meta name="robots" content="noindex" />
+    <title>{titulo}</title>
+    <meta name="description" content={TEXTOS[idioma].descripcion} />
+    {IDIOMAS.map((destino) => (
+      <link rel="alternate" hreflang={destino} href={direccion(destino)} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={direccion('es')} />
+    <link rel="icon" href="data:," />
+    <ModoInicial />
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">
+      {TEXTOS[idioma].saltar}
+    </a>
+    <Barra {idioma} {pagina} />
+    <main id="contenido" class="escritorio" tabindex="-1">
+      <slot />
+    </main>
+  </body>
+</html>

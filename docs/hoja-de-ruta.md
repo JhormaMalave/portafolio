@@ -87,14 +87,14 @@ Los criterios visuales se comprueban a 1366×768 (escritorio) y a 390×844 (móv
 
 **Issue:** [#6](https://github.com/JhormaMalave/portafolio/issues/6)
 
-- [ ] Se navega con un clic o con teclado, con el foco siempre visible.
-- [ ] El CV y el contacto están visibles en todas las páginas. Hasta la fase 6 pueden ser enlaces de ejemplo, marcados como tales.
-- [ ] La forma de las direcciones y el idioma por defecto están registrados como decisión.
-- [ ] El selector de idioma lleva a la misma página en el otro idioma.
-- [ ] El modo elegido se recuerda y la página no parpadea al cargar.
-- [ ] En móvil hay una sola columna.
-- [ ] Con `prefers-reduced-motion` activado no hay animaciones, y hay una prueba que lo comprueba.
-- [ ] Hay pruebas de menú, idioma y modo.
+- [x] Se navega con un clic o con teclado, con el foco siempre visible.
+- [x] El CV y el contacto están visibles en todas las páginas. Hasta la fase 6 pueden ser enlaces de ejemplo, marcados como tales.
+- [x] La forma de las direcciones y el idioma por defecto están registrados como decisión.
+- [x] El selector de idioma lleva a la misma página en el otro idioma.
+- [x] El modo elegido se recuerda y la página no parpadea al cargar.
+- [x] En móvil hay una sola columna.
+- [x] Con `prefers-reduced-motion` activado no hay animaciones, y hay una prueba que lo comprueba.
+- [x] Hay pruebas de menú, idioma y modo.
 
 ## Fase 6: Contenido
 

@@ -2,7 +2,7 @@
 
 Portafolio de un desarrollador que trabaja con Ruby on Rails, JavaScript y React, construido con IA y con cada paso a la vista. El repositorio forma parte de lo que se muestra: aquí se puede ver qué se definió, qué se delegó, cómo se verificó y quién decidió.
 
-> **Estado:** fase 4, diseño. El sitio tiene una página provisional y un prototipo aprobado en `/prototipo`.
+> **Estado:** fase 5, estructura. El menú, los idiomas y los modos funcionan; el contenido de las páginas es provisional.
 
 ## Por dónde empezar
 

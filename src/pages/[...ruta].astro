@@ -1,0 +1,84 @@
+---
+// Genera cada página en cada idioma a partir de RUTAS, así que ninguna puede existir en uno solo.
+// La fase 7 sustituye el contenido provisional.
+import { documento, sobre } from '../components/dibujos';
+import Pixel from '../components/Pixel.astro';
+import Ventana from '../components/Ventana.astro';
+import { IDIOMAS, PAGINAS, RUTAS, TEXTOS, type Idioma, type Pagina } from '../i18n/idiomas';
+import Base from '../layouts/Base.astro';
+
+interface Props {
+  idioma: Idioma;
+  pagina: Pagina;
+}
+
+export function getStaticPaths() {
+  return PAGINAS.flatMap((pagina) =>
+    IDIOMAS.map((idioma) => ({
+      params: { ruta: RUTAS[pagina][idioma].replace(/^\/|\/$/g, '') || undefined },
+      props: { idioma, pagina },
+    })),
+  );
+}
+
+const { idioma, pagina } = Astro.props;
+const textos = TEXTOS[idioma];
+const nombre = textos.paginas[pagina];
+const NOMBRE = 'Jhorma Malave';
+const CORREO = 'jhormamalave@gmail.com';
+const titulo = pagina === 'inicio' ? `${NOMBRE} · ${textos.cargo}` : `${nombre} · ${NOMBRE}`;
+---
+
+<Base {idioma} {pagina} {titulo}>
+  {pagina === 'inicio' ? (
+    <Ventana id="inicio" titulo={nombre} nivel="p">
+      <div class="presentacion-corta">
+        <h1>
+          Jhorma <br />
+          Malave
+        </h1>
+        <p class="cargo">{textos.cargo}</p>
+        <p>{textos.descripcion}</p>
+        <p>{textos.enConstruccion}</p>
+        <ul class="enlaces hoja">
+          <li>
+            <a href="/prototipo/" hreflang="es">
+              {textos.verPrototipo}
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/JhormaMalave/portafolio">{textos.comoSeConstruye}</a>
+          </li>
+        </ul>
+      </div>
+    </Ventana>
+  ) : pagina === 'contacto' ? (
+    <Ventana id="contacto" titulo={nombre} nivel="h1">
+      <ul class="enlaces hoja">
+        <li>
+          <a href={`mailto:${CORREO}`}>
+            <Pixel dibujo={sobre} />
+            <span>
+              jhormamalave
+              <wbr />
+              @gmail.com
+            </span>
+          </a>
+        </li>
+        <li id="cv">
+          <a href="#cv">
+            <Pixel dibujo={documento} />
+            {textos.descargarCv}
+          </a>
+        </li>
+      </ul>
+      <p class="nota">
+        <span class="ejemplo">{textos.ejemplo}</span> {textos.cvPendiente}
+      </p>
+    </Ventana>
+  ) : (
+    <Ventana id={pagina} titulo={nombre} nivel="h1">
+      <p>{textos.enConstruccion}</p>
+    </Ventana>
+  )}
+</Base>

@@ -1,6 +1,6 @@
 # 0010. Diseño visual y tipografía propia
 
-- **Estado:** Aceptada
+- **Estado:** Aceptada. La [0012](0012-css-propio.md) sustituye lo relativo a Tailwind
 - **Fecha:** 2026-12-31
 
 ## Contexto
