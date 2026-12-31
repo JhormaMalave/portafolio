@@ -1,6 +1,7 @@
 ---
 import Barra from '../components/Barra.astro';
 import ModoInicial from '../components/ModoInicial.astro';
+import { leerPerfil } from '../contenido/leer';
 import { IDIOMAS, RUTAS, TEXTOS, type Idioma, type Pagina } from '../i18n/idiomas';
 import '../styles/base.css';
 
@@ -11,6 +12,7 @@ interface Props {
   titulo: string;
 }
 const { idioma, pagina, titulo } = Astro.props;
+const { descripcion } = await leerPerfil();
 const direccion = (destino: Idioma) => new URL(RUTAS[pagina ?? 'inicio'][destino], Astro.site).href;
 const alternativas = pagina
   ? [...IDIOMAS.map((i) => [i, direccion(i)]), ['x-default', direccion('es')]]
@@ -25,7 +27,7 @@ const alternativas = pagina
     <!-- Se quita en la fase 9, al lanzar el sitio. -->
     <meta name="robots" content="noindex" />
     <title>{titulo}</title>
-    <meta name="description" content={TEXTOS[idioma].descripcion} />
+    <meta name="description" content={descripcion[idioma]} />
     {alternativas.map(([hreflang, href]) => (
       <link rel="alternate" {hreflang} {href} />
     ))}

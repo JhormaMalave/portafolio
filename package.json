@@ -19,7 +19,8 @@
     "check": "npm run format:check && npm run lint && npm run types",
     "test:hooks": "node --test \".claude/hooks/*.test.ts\"",
     "test:fuente": "node --test \"fuente/*.test.ts\"",
-    "test": "npm run test:hooks && npm run test:fuente && npm run build && playwright test"
+    "test:contenido": "node --test \"src/contenido/*.test.ts\"",
+    "test": "npm run test:hooks && npm run test:fuente && npm run test:contenido && npm run build && playwright test"
   },
   "dependencies": {
     "astro": "^7.5.5"

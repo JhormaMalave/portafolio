@@ -14,7 +14,7 @@ Escribe en español la documentación, los issues, los PR y los commits.
 ## Comandos
 
 - `npm run check`: formato, linter y tipos.
-- `npm test`: hooks, compilación y pruebas en el navegador.
+- `npm test`: hooks, tipografía, contenido, compilación y pruebas en el navegador.
 
 Ejecuta los dos antes de dar un cambio por terminado y di qué resultado dieron.
 

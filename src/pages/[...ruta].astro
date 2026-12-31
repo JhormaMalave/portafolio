@@ -1,9 +1,9 @@
 ---
 // Genera cada página en cada idioma a partir de RUTAS, así que ninguna puede existir en uno solo.
 // La fase 7 sustituye el contenido provisional.
-import { documento, sobre } from '../components/dibujos';
-import Pixel from '../components/Pixel.astro';
+import Contactos from '../components/Contactos.astro';
 import Ventana from '../components/Ventana.astro';
+import { leerPerfil } from '../contenido/leer';
 import { IDIOMAS, PAGINAS, RUTAS, TEXTOS, type Idioma, type Pagina } from '../i18n/idiomas';
 import Base from '../layouts/Base.astro';
 
@@ -24,9 +24,11 @@ export function getStaticPaths() {
 const { idioma, pagina } = Astro.props;
 const textos = TEXTOS[idioma];
 const nombre = textos.paginas[pagina];
-const NOMBRE = 'Jhorma Malave';
-const CORREO = 'jhormamalave@gmail.com';
-const titulo = pagina === 'inicio' ? `${NOMBRE} · ${textos.cargo}` : `${nombre} · ${NOMBRE}`;
+const perfil = await leerPerfil();
+const titulo =
+  pagina === 'inicio'
+    ? `${perfil.nombre} · ${perfil.cargo[idioma]}`
+    : `${nombre} · ${perfil.nombre}`;
 ---
 
 <Base {idioma} {pagina} {titulo}>
@@ -37,8 +39,8 @@ const titulo = pagina === 'inicio' ? `${NOMBRE} · ${textos.cargo}` : `${nombre}
           Jhorma <br />
           Malave
         </h1>
-        <p class="cargo">{textos.cargo}</p>
-        <p>{textos.descripcion}</p>
+        <p class="cargo">{perfil.cargo[idioma]}</p>
+        <p>{perfil.descripcion[idioma]}</p>
         <p>{textos.enConstruccion}</p>
         <ul class="enlaces hoja">
           <li>
@@ -49,23 +51,7 @@ const titulo = pagina === 'inicio' ? `${NOMBRE} · ${textos.cargo}` : `${nombre}
     </Ventana>
   ) : pagina === 'contacto' ? (
     <Ventana id="contacto" titulo={nombre} nivel="h1">
-      <ul class="enlaces hoja">
-        <li>
-          <a href={`mailto:${CORREO}`}>
-            <Pixel dibujo={sobre} />
-            {CORREO}
-          </a>
-        </li>
-        <li id="cv">
-          <a href="#cv">
-            <Pixel dibujo={documento} />
-            {textos.descargarCv}
-          </a>
-        </li>
-      </ul>
-      <p class="nota">
-        <span class="ejemplo">{textos.ejemplo}</span> {textos.cvPendiente}
-      </p>
+      <Contactos {idioma} />
     </Ventana>
   ) : (
     <Ventana id={pagina} titulo={nombre} nivel="h1">

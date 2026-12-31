@@ -1,0 +1,25 @@
+# No nombra a la empresa ni al cliente, por confidencialidad.
+orden: 1
+estado: confirmado
+titulo:
+  es: 'Reportes: de horas a un par de minutos'
+  en: 'Reports: from hours to a couple of minutes'
+resumen:
+  es: Cruzaban millones de registros y tardaban horas en generarse. Los rediseñé y ahora tardan un par de minutos.
+  en: They combined millions of records and took hours to generate. I redesigned them, and now they take a couple of minutes.
+problema:
+  es: Cada reporte relacionaba millones de registros entre sí. Generar uno tardaba horas.
+  en: Each report had to relate millions of records to one another. Generating one took hours.
+aporte:
+  es: >-
+    Rediseñé el proceso para hacer muchas menos consultas a la base de datos. Las relaciones se resuelven
+    en memoria, con grafos y tablas hash, y el trabajo se reparte en lotes.
+  en: >-
+    I redesigned the process to make far fewer database queries. Relationships are resolved in memory,
+    using graphs and hash tables, and the work is split into batches.
+resultado:
+  es: Los reportes se generan en un par de minutos.
+  en: Reports are generated in a couple of minutes.
+tecnica:
+  es: Ruby, grafos, tablas hash, procesamiento por lotes
+  en: Ruby, graphs, hash tables, batch processing

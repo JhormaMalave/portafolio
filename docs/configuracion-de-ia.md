@@ -13,12 +13,11 @@ Qué hace cada pieza, por qué existe y cómo se comprueba. Si una pieza deja de
 
 ## Tareas repetidas
 
-| Skill                                                            | Quién la inicia  | Motivo                                                                                             |
-| ---------------------------------------------------------------- | ---------------- | -------------------------------------------------------------------------------------------------- |
-| [`/iniciar-fase`](../.claude/skills/iniciar-fase/SKILL.md)       | Solo el autor    | Empezar una fase es una decisión suya. Asegura que se confirme el alcance antes de escribir código |
-| [`/revision-visual`](../.claude/skills/revision-visual/SKILL.md) | El autor o la IA | Obliga a mirar el resultado en los dos tamaños y los dos modos, no solo a leer el código           |
-
-La skill para agregar un proyecto llega en la fase 6, cuando exista el esquema de contenido.
+| Skill                                                              | Quién la inicia  | Motivo                                                                                                      |
+| ------------------------------------------------------------------ | ---------------- | ----------------------------------------------------------------------------------------------------------- |
+| [`/iniciar-fase`](../.claude/skills/iniciar-fase/SKILL.md)         | Solo el autor    | Empezar una fase es una decisión suya. Asegura que se confirme el alcance antes de escribir código          |
+| [`/revision-visual`](../.claude/skills/revision-visual/SKILL.md)   | El autor o la IA | Obliga a mirar el resultado en los dos tamaños y los dos modos, no solo a leer el código                    |
+| [`/agregar-proyecto`](../.claude/skills/agregar-proyecto/SKILL.md) | El autor o la IA | Obliga a preguntar los hechos y la confidencialidad antes de escribir, y a que el autor confirme los textos |
 
 ## Límites
 

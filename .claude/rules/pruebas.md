@@ -1,6 +1,7 @@
 ---
 paths:
   - 'tests/**'
+  - '**/*.test.ts'
   - 'playwright.config.ts'
   - '.claude/hooks/**'
 ---
@@ -12,4 +13,4 @@ paths:
 - Comprueba que la prueba falla cuando rompes lo que cubre. Si no falla, no sirve.
 - No uses esperas fijas ni reintentos para ocultar una prueba inestable.
 - No borres ni relajes una prueba para que pase. Si está mal, explica por qué en el PR.
-- Las pruebas de navegador van en `tests/`; las de los hooks, junto a cada hook.
+- Las pruebas de navegador van en `tests/`; las demás (hooks, tipografía y contenido), junto a lo que prueban.

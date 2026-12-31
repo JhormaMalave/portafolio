@@ -102,12 +102,12 @@ Los criterios visuales se comprueban a 1366×768 (escritorio) y a 390×844 (móv
 
 **Issue:** [#7](https://github.com/JhormaMalave/portafolio/issues/7)
 
-- [ ] El esquema define los campos obligatorios de un proyecto.
-- [ ] El build falla si falta un campo o una traducción, y hay una prueba de cada caso.
-- [ ] Hay una skill para agregar un proyecto, probada con uno real.
+- [x] El esquema define los campos obligatorios de un proyecto.
+- [x] El build falla si falta un campo o una traducción, y hay una prueba de cada caso.
+- [x] Hay una skill para agregar un proyecto, probada con uno real.
 - [ ] Hay dos o tres proyectos reales, al menos uno con Rails y React.
 - [ ] El CV y los enlaces de contacto son los definitivos y funcionan.
-- [ ] El autor confirmó que todos los datos son ciertos.
+- [x] El autor confirmó que todos los datos son ciertos.
 
 ## Fase 7: Páginas
 
