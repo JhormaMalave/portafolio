@@ -5,7 +5,7 @@
 
 ## Contexto
 
-El sitio es estático. Hace falta publicarlo sin coste, ver cada PR antes de integrarlo y, más adelante, usar un dominio propio. GitHub Actions no está disponible por ahora ([verificaciones pendientes](../verificaciones-pendientes.md)), así que el alojamiento debe compilar por su cuenta.
+El sitio es estático. Hace falta publicarlo sin coste, ver cada PR antes de integrarlo y, más adelante, usar un dominio propio. Cuando se tomó esta decisión, GitHub Actions no se ejecutaba por un bloqueo de la cuenta, ya resuelto ([issue #2](https://github.com/JhormaMalave/portafolio/issues/2)). Por eso se buscó un alojamiento que compilara por su cuenta.
 
 ## Decisión
 

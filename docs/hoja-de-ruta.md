@@ -41,8 +41,8 @@ Los criterios visuales se comprueban a 1366×768 (escritorio) y a 390×844 (móv
 - [x] La versión de Node está fijada en el repositorio.
 - [x] Un solo comando ejecuta linter, formato y tipos.
 - [x] Playwright comprueba que la página inicial carga.
-- [ ] La CI ejecuta todo en cada PR y GitHub impide integrar si algo falla.
-- [ ] Se comprobó con un error intencionado que la CI bloquea.
+- [x] La CI ejecuta todo en cada PR y GitHub impide integrar si algo falla.
+- [x] Se comprobó con un error intencionado que la CI bloquea.
 
 ## Fase 2: Configuración de IA
 
