@@ -1,0 +1,36 @@
+{
+  "name": "portafolio",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^26.15.1"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "types": "astro check --minimumFailingSeverity warning",
+    "check": "npm run format:check && npm run lint && npm run types",
+    "test": "npm run build && playwright test"
+  },
+  "dependencies": {
+    "astro": "^7.5.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.79.0"
+  }
+}

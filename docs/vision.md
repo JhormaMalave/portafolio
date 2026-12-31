@@ -8,12 +8,12 @@ Un portafolio web en español e inglés, con aspecto de ordenador antiguo y nave
 
 Su autor programa en Ruby on Rails y en JavaScript con React, y con la IA escribe cada vez menos código a mano. Un portafolio que solo enseñe código ya no refleja ese trabajo. Este debe mostrar cuatro capacidades:
 
-| Capacidad | Dónde se ve |
-|---|---|
-| Definir | Issues con alcance y criterios de aceptación |
-| Delegar | Configuración de IA del repositorio, con un motivo por pieza |
-| Verificar | Pruebas, CI y revisión de cada PR en otra sesión |
-| Decidir | Registro de decisiones y correcciones anotadas en cada PR |
+| Capacidad | Dónde se ve                                                  |
+| --------- | ------------------------------------------------------------ |
+| Definir   | Issues con alcance y criterios de aceptación                 |
+| Delegar   | Configuración de IA del repositorio, con un motivo por pieza |
+| Verificar | Pruebas, CI y revisión de cada PR en otra sesión             |
+| Decidir   | Registro de decisiones y correcciones anotadas en cada PR    |
 
 ## Para quién
 
@@ -39,11 +39,11 @@ Su autor programa en Ruby on Rails y en JavaScript con React, y con la IA escrib
 
 ## Pendiente de definir
 
-| Dato | Se necesita en |
-|---|---|
-| Alojamiento | Fase 3 |
-| Nombre a mostrar, cargo y tipo de trabajo buscado | Fase 4, para que el prototipo use textos reales |
-| Dos o tres proyectos reales, al menos uno con Rails y React | Fase 6 |
-| CV y enlaces de contacto | Fase 6 |
-| Licencia del código y del contenido | Fase 9 |
-| Dominio | Fase 9 |
+| Dato                                                        | Se necesita en                                  |
+| ----------------------------------------------------------- | ----------------------------------------------- |
+| Alojamiento                                                 | Fase 3                                          |
+| Nombre a mostrar, cargo y tipo de trabajo buscado           | Fase 4, para que el prototipo use textos reales |
+| Dos o tres proyectos reales, al menos uno con Rails y React | Fase 6                                          |
+| CV y enlaces de contacto                                    | Fase 6                                          |
+| Licencia del código y del contenido                         | Fase 9                                          |
+| Dominio                                                     | Fase 9                                          |

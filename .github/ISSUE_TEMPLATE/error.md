@@ -1,7 +1,7 @@
 ---
 name: Error
 about: Algo no funciona como debería
-title: "Error: "
+title: 'Error: '
 ---
 
 ## Qué ocurre y qué debería ocurrir

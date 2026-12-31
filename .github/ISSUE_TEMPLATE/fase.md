@@ -1,7 +1,7 @@
 ---
 name: Fase
 about: Una fase de la hoja de ruta
-title: "Fase N: "
+title: 'Fase N: '
 ---
 
 ## Alcance
