@@ -10,7 +10,13 @@ Página: $ARGUMENTS (si está vacío, usa `/`).
 
 ## 1. Capturar
 
-Arranca el sitio con `npm run dev` **desde la carpeta que has cambiado** y anota la dirección que muestra. No des por hecho que es el puerto 4321: si está ocupado por otra copia del sitio, Astro usa otro.
+Mira siempre la **versión compilada**: Astro ordena los estilos de otra forma al desarrollar y puede ocultar fallos que sí se publican. Desde la carpeta que has cambiado:
+
+```bash
+npm run build && npm run preview
+```
+
+Anota la dirección que muestra. No des por hecho el puerto: si está ocupado por otra copia del sitio, Astro usa otro.
 
 Haz una captura por cada tamaño y modo, con esa dirección y la ruta de la página en la primera línea. Ejecuta el bloque completo en una sola llamada:
 
@@ -37,4 +43,4 @@ Recorre también la página con el tabulador: el foco debe verse siempre y segui
 
 ## 3. Informar
 
-Enseña las capturas al autor y enumera los problemas, con el tamaño y el modo en que aparecen. Separa lo que has visto de lo que supones. Detén el servidor si lo arrancaste tú.
+Enseña las capturas al autor y enumera los problemas, con el tamaño y el modo en que aparecen. Separa lo que has visto de lo que supones. Detén el servidor si lo arrancaste tú (`npx astro preview stop`).

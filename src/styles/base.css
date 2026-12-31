@@ -1,0 +1,6 @@
+/*
+ * Lo común va en una capa: los estilos de cada página siempre ganan, sin importar en qué orden
+ * los cargue Astro, que no es el mismo al desarrollar que al compilar.
+ */
+@import './tokens.css';
+@import './estructura.css' layer(estructura);

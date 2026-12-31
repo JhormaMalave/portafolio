@@ -1,0 +1,60 @@
+---
+import { TEXTOS, type Idioma } from '../i18n/idiomas';
+
+interface Props {
+  idioma: Idioma;
+}
+const { modoDia, modoNoche } = TEXTOS[Astro.props.idioma];
+---
+
+<button
+  class="boton"
+  type="button"
+  data-cambiar-modo
+  data-dia={modoDia}
+  data-noche={modoNoche}
+  hidden
+></button>
+
+<script>
+  const raiz = document.documentElement;
+  const boton = document.querySelector<HTMLButtonElement>('[data-cambiar-modo]');
+  const sistema = matchMedia('(prefers-color-scheme: dark)');
+  const esNoche = () => (raiz.dataset['modo'] ? raiz.dataset['modo'] === 'noche' : sistema.matches);
+  const rotular = () => {
+    if (boton)
+      boton.textContent = (esNoche() ? boton.dataset['dia'] : boton.dataset['noche']) ?? '';
+  };
+  boton?.addEventListener('click', () => {
+    const modo = esNoche() ? 'dia' : 'noche';
+    raiz.dataset['modo'] = modo;
+    try {
+      localStorage.setItem('modo', modo);
+    } catch {
+      // Sin almacenamiento, el modo dura hasta cambiar de página.
+    }
+    rotular();
+  });
+  sistema.addEventListener('change', rotular);
+
+  /** Vuelve a leer el modo guardado: pudo cambiar en otra página o en otra pestaña. */
+  const sincronizar = () => {
+    try {
+      const guardado = localStorage.getItem('modo');
+      if (guardado === 'dia' || guardado === 'noche') raiz.dataset['modo'] = guardado;
+      else delete raiz.dataset['modo'];
+    } catch {
+      return; // Sin almacenamiento no hay nada que sincronizar.
+    }
+    rotular();
+  };
+  // Al volver con el botón atrás, el navegador puede restaurar la página sin cargarla de nuevo.
+  addEventListener('pageshow', ({ persisted }) => {
+    if (persisted) sincronizar();
+  });
+  addEventListener('storage', sincronizar);
+
+  rotular();
+  // El botón solo aparece si puede cambiar algo: necesita este script y light-dark().
+  if (boton) boton.hidden = !CSS.supports('color', 'light-dark(red, blue)');
+</script>

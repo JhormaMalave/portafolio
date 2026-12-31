@@ -2,18 +2,20 @@
 
 Un archivo por decisión. Si una decisión cambia, no se reescribe: se crea otra y la anterior se marca como «Sustituida por» la nueva, para que se vea cómo evolucionó el criterio.
 
-| N.º                                     | Decisión                                                        | Estado   |
-| --------------------------------------- | --------------------------------------------------------------- | -------- |
-| [0001](0001-astro.md)                   | Astro en lugar de Next.js o React con Vite                      | Aceptada |
-| [0002](0002-tailwind-y-react.md)        | Tailwind para maquetar y React solo donde haya interacción real | Aceptada |
-| [0003](0003-idiomas.md)                 | Español e inglés, con traducción obligatoria                    | Aceptada |
-| [0004](0004-flujo-de-trabajo.md)        | Un issue, un PR y un commit por fase                            | Aceptada |
-| [0005](0005-dia-y-noche.md)             | Dos aspectos con el mismo HTML                                  | Aceptada |
-| [0006](0006-revision-en-otra-sesion.md) | Revisión de cada PR en otra sesión                              | Aceptada |
-| [0007](0007-herramientas-de-calidad.md) | Herramientas de calidad y bloqueo en CI                         | Aceptada |
-| [0008](0008-configuracion-de-ia.md)     | Configuración de IA pequeña, justificada y probada              | Aceptada |
-| [0009](0009-alojamiento.md)             | Cloudflare Workers como alojamiento                             | Aceptada |
-| [0010](0010-diseno-visual.md)           | Diseño visual y tipografía propia                               | Aceptada |
+| N.º                                     | Decisión                                                        | Estado                       |
+| --------------------------------------- | --------------------------------------------------------------- | ---------------------------- |
+| [0001](0001-astro.md)                   | Astro en lugar de Next.js o React con Vite                      | Aceptada                     |
+| [0002](0002-tailwind-y-react.md)        | Tailwind para maquetar y React solo donde haya interacción real | Sustituida en parte por 0012 |
+| [0003](0003-idiomas.md)                 | Español e inglés, con traducción obligatoria                    | Aceptada                     |
+| [0004](0004-flujo-de-trabajo.md)        | Un issue, un PR y un commit por fase                            | Aceptada                     |
+| [0005](0005-dia-y-noche.md)             | Dos aspectos con el mismo HTML                                  | Aceptada                     |
+| [0006](0006-revision-en-otra-sesion.md) | Revisión de cada PR en otra sesión                              | Aceptada                     |
+| [0007](0007-herramientas-de-calidad.md) | Herramientas de calidad y bloqueo en CI                         | Aceptada                     |
+| [0008](0008-configuracion-de-ia.md)     | Configuración de IA pequeña, justificada y probada              | Aceptada                     |
+| [0009](0009-alojamiento.md)             | Cloudflare Workers como alojamiento                             | Aceptada                     |
+| [0010](0010-diseno-visual.md)           | Diseño visual y tipografía propia                               | Sustituida en parte por 0012 |
+| [0011](0011-direcciones-por-idioma.md)  | Español en la raíz e inglés en `/en/`                           | Aceptada                     |
+| [0012](0012-css-propio.md)              | CSS propio, sin Tailwind                                        | Aceptada                     |
 
 ## Formato
 

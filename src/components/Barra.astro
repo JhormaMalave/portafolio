@@ -1,0 +1,39 @@
+---
+import { otroIdioma, PAGINAS, RUTAS, TEXTOS, type Idioma, type Pagina } from '../i18n/idiomas';
+import BotonModo from './BotonModo.astro';
+
+interface Props {
+  idioma: Idioma;
+  pagina?: Pagina | undefined;
+}
+const { idioma, pagina } = Astro.props;
+const textos = TEXTOS[idioma];
+const otro = otroIdioma(idioma);
+---
+
+<header class="barra">
+  <nav aria-label={textos.menu}>
+    <ul>
+      {PAGINAS.map((destino) => (
+        <li>
+          <a
+            class="boton"
+            href={RUTAS[destino][idioma]}
+            aria-current={destino === pagina ? 'page' : undefined}
+          >
+            {textos.paginas[destino]}
+          </a>
+        </li>
+      ))}
+      <li>
+        <a class="boton" href={`${RUTAS.contacto[idioma]}#cv`}>
+          {textos.cv}
+        </a>
+      </li>
+    </ul>
+  </nav>
+  <a class="boton idioma" href={RUTAS[pagina ?? 'inicio'][otro]} lang={otro} hreflang={otro}>
+    {TEXTOS[otro].nombre}
+  </a>
+  <BotonModo {idioma} />
+</header>

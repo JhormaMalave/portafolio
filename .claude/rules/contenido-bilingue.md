@@ -16,4 +16,5 @@ paths:
 - Escribe para un reclutador que no programa: frases cortas y sin siglas sin explicar.
 - Evita frases hechas como «apasionado por la tecnología» o «soluciones innovadoras».
 - Los datos sobre el autor salen de él. Si falta uno, pregúntaselo; no lo rellenes.
-- Marca el contenido de ejemplo con «[EJEMPLO]» para poder buscarlo y retirarlo.
+- Los textos de la interfaz y las direcciones van en `src/i18n/idiomas.ts`, que exige los dos idiomas.
+- Marca el contenido de ejemplo con «[EJEMPLO]», o «[SAMPLE]» en inglés, para poder buscarlo y retirarlo.

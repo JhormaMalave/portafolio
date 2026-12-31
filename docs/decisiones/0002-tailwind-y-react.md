@@ -1,6 +1,6 @@
 # 0002. Tailwind para maquetar y React solo donde haya interacción real
 
-- **Estado:** Aceptada
+- **Estado:** Sustituida en parte por la [0012](0012-css-propio.md), que descarta Tailwind. Lo relativo a React sigue vigente
 - **Fecha:** 2026-12-30
 
 ## Contexto

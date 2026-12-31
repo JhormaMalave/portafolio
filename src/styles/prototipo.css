@@ -1,186 +1,11 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-html {
-  scroll-padding-block: 1rem;
-}
-body {
-  margin: 0;
-  min-height: 100vh;
-  color: var(--tinta);
-  font: 1rem / var(--interlineado) var(--letra-texto);
-  background-color: var(--fondo);
-  /* Trama de puntos propia, como la de un monitor de pocos colores. */
-  background-image:
-    linear-gradient(45deg, var(--trama) 25%, transparent 25% 75%, var(--trama) 75%),
-    linear-gradient(45deg, var(--trama) 25%, transparent 25% 75%, var(--trama) 75%);
-  background-position:
-    0 0,
-    2px 2px;
-  background-size: 4px 4px;
-}
-/* Líneas de barrido del monitor. De día son transparentes. */
-body::after {
-  position: fixed;
-  z-index: 10;
-  inset: 0;
-  content: '';
-  pointer-events: none;
-  background: repeating-linear-gradient(var(--barrido) 0 1px, transparent 1px 3px);
-}
-h1,
-h2,
-h3,
-p,
-ul,
-ol,
-dl,
-dd {
-  margin: 0;
-  padding: 0;
-}
-ul,
-ol {
-  list-style: none;
-}
-a {
-  color: var(--enlace);
-  text-underline-offset: 0.2em;
-}
-a:hover {
-  text-decoration-thickness: 2px;
-}
-:focus-visible {
-  outline: 3px solid var(--foco);
-  outline-offset: 2px;
-}
-.saltar {
-  position: absolute;
-  z-index: 20;
-  top: 0.5rem;
-  left: 0.5rem;
-  padding: 0.5rem 1rem;
-  background: var(--papel);
-}
-.saltar:not(:focus) {
-  clip-path: inset(50%);
-}
-
-/* Barra de tareas: arriba en móvil, abajo en escritorio. */
-.barra {
-  z-index: 5;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.375rem;
-  align-items: stretch;
-  padding: 0.375rem;
-  background: var(--ventana);
-  border-block: 1px solid var(--borde);
-  box-shadow: var(--bisel-alto);
-}
-.barra ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.375rem;
-}
-.barra nav,
-.barra nav ul {
-  flex: 1 1 100%;
-}
-.barra nav li {
-  flex: 1 1 auto;
-}
-.barra .siempre {
-  flex: 1 1 auto;
-}
-.boton {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 2.75rem;
-  padding: 0 0.75rem;
-  color: var(--tinta);
-  font: 0.875rem / 1.2 var(--letra-texto);
-  text-decoration: none;
-  white-space: nowrap;
-  cursor: pointer;
-  background: var(--ventana);
-  border: 1px solid var(--borde);
-  border-radius: 0;
-  box-shadow: var(--bisel-alto);
-}
-.boton[hidden] {
-  display: none;
-}
-.boton:hover {
-  text-decoration: underline;
-}
-.boton:active,
-.boton[aria-current] {
-  font-weight: 700;
-  background: var(--hundido);
-  box-shadow: var(--bisel-bajo);
-}
-
-/* Escritorio */
-.escritorio {
-  display: grid;
-  gap: 1rem;
-  max-width: 80rem;
-  margin-inline: auto;
-  padding: 1rem 0.5rem 2rem;
-}
-.ventana {
-  min-width: 0;
-  padding: 3px;
-  background: var(--ventana);
-  border: 1px solid var(--borde);
-  box-shadow:
-    var(--bisel-alto),
-    6px 6px 0 var(--caida);
-}
-.barra-titulo {
-  display: flex;
-  gap: 0.75rem;
-  align-items: center;
-  padding: 0.25rem 0.625rem;
-  color: var(--titulo-tinta);
-  background: var(--titulo);
-}
-/* Rayas que rellenan la barra: indican que es un título, no un botón. */
-.barra-titulo::after {
-  flex: 1;
-  height: 11px;
-  content: '';
-  background: repeating-linear-gradient(var(--titulo-raya) 0 1px, transparent 1px 3px);
-}
-.barra-titulo :is(h2, p) {
-  font: 700 min(1.5rem, 8vw) / 1 var(--letra-pixel);
-}
-.contenido {
-  padding: 1.25rem 1rem;
-}
-.hoja {
-  background: var(--papel);
-  border: 1px solid var(--borde);
-  box-shadow: var(--bisel-bajo);
-}
-
+/* Contenido del prototipo. Las páginas de la fase 7 lo sustituyen. */
 /* Presentación */
 .presentacion {
   display: grid;
   gap: 1.25rem;
 }
-.presentacion h1 {
-  /* El límite evita que se desborde en móvil con la letra ampliada. */
-  font: 700 min(3.75rem, 19vw) / 1 var(--letra-pixel);
-  text-shadow: 0 0 0.25em var(--brillo);
-}
 .presentacion .cargo {
   margin-top: 0.5rem;
-  font: 700 min(1.5rem, 8vw) / 1.17 var(--letra-pixel);
 }
 .presentacion .maquina {
   display: none;
@@ -199,39 +24,6 @@ a:hover {
 }
 .datos dd {
   font-weight: 700;
-}
-
-/* Contacto */
-.contacto .contenido {
-  display: grid;
-  gap: 1rem;
-}
-.contacto li a {
-  display: flex;
-  gap: 0.75rem;
-  align-items: center;
-  min-height: 3rem;
-  padding: 0.5rem 0.75rem;
-  overflow-wrap: anywhere;
-}
-.contacto li + li {
-  border-top: 1px dotted var(--borde);
-}
-.contacto svg {
-  flex: none;
-}
-.nota {
-  color: var(--tinta-suave);
-  font-size: 0.875rem;
-}
-.ejemplo {
-  display: inline-block;
-  padding: 0 0.375rem;
-  color: var(--tinta);
-  font: 0.75rem/1.25rem var(--letra-texto);
-  white-space: nowrap;
-  background: var(--hundido);
-  border: 1px dashed var(--borde);
 }
 
 /* Trayectoria */
@@ -291,19 +83,6 @@ a:hover {
   max-width: 44em;
 }
 
-/*
- * La barra solo queda fija si deja sitio para leer. Las medidas en `em` tienen en cuenta el
- * tamaño de letra del navegador: con la letra ampliada, una pantalla pequeña cuenta como menor.
- */
-@media (min-width: 23em) and (min-height: 30em) {
-  html {
-    scroll-padding-block: 7rem 2rem;
-  }
-  .barra {
-    position: sticky;
-    top: 0;
-  }
-}
 @media (min-width: 23em) {
   .datos {
     display: grid;
@@ -318,43 +97,6 @@ a:hover {
 }
 
 @media (min-width: 64rem) {
-  html {
-    scroll-padding-block: 1.5rem 5rem;
-  }
-  body {
-    display: flex;
-    flex-direction: column;
-  }
-  .barra {
-    top: auto;
-    bottom: 0;
-    flex-wrap: nowrap;
-    order: 2;
-    padding-inline: 0.75rem;
-  }
-  .barra nav,
-  .barra nav ul {
-    flex: 0 1 auto;
-  }
-  .barra .siempre {
-    flex: 0 0 auto;
-  }
-  .barra .idioma {
-    margin-left: auto;
-  }
-  .boton {
-    min-height: 2.25rem;
-    padding-inline: 1rem;
-  }
-  .escritorio {
-    grid-template-columns: repeat(12, 1fr);
-    gap: 1.5rem;
-    width: 100%;
-    padding: 1.75rem 1.5rem 3rem;
-  }
-  .contenido {
-    padding: 1.5rem;
-  }
   /* Ventanas escalonadas, como se dejaban en un escritorio de verdad. */
   .inicio {
     grid-column: 1 / 9;
