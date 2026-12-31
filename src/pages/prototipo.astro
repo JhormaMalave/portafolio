@@ -1,0 +1,282 @@
+---
+// Prototipo de la fase 4. Sirve para aprobar el diseño; las páginas definitivas llegan en la fase 7.
+import Pixel from '../components/Pixel.astro';
+import { carpeta, documento, maquina, rama, sobre } from '../components/dibujos';
+import Ventana from '../components/Ventana.astro';
+import '../styles/tokens.css';
+import '../styles/prototipo.css';
+
+const REPO = 'https://github.com/JhormaMalave/portafolio';
+
+const empleos = [
+  {
+    empresa: 'Rankmi',
+    lugar: 'Chile, en remoto',
+    fechas: 'Abril de 2023 – hoy',
+    tecnica: 'Ruby y React',
+  },
+  {
+    empresa: 'KS2',
+    lugar: 'Caracas, presencial',
+    fechas: 'Noviembre de 2022 – abril de 2023',
+    tecnica: 'Vue y NestJS',
+  },
+  {
+    empresa: 'Kreacia Labs',
+    lugar: 'México, en remoto',
+    fechas: 'Marzo de 2021 – noviembre de 2022',
+    tecnica: 'Ruby y React',
+  },
+];
+
+// Los casos no nombran a la empresa ni al cliente, por confidencialidad.
+const proyectos = [
+  {
+    nombre: 'Reportes: de horas a un par de minutos',
+    estado: '[BORRADOR]',
+    texto:
+      'Cruzaban millones de registros y tardaban horas en generarse. Los rediseñé para hacer menos consultas, relacionar los datos en memoria y repartir el trabajo en lotes. Ahora tardan un par de minutos.',
+    tecnica: 'Ruby, grafos, tablas hash, procesamiento por lotes',
+  },
+  {
+    nombre: 'Un cliente no siempre es un usuario',
+    estado: '[BORRADOR]',
+    texto:
+      'El sistema trataba a todos los clientes como usuarios, aunque un cliente podía no tener cuenta, y eso frenaba el desarrollo. Detecté que faltaba esa distinción: sin ella no se podía seguir la actividad de esos clientes. También propuse y programé mejoras en la gestión de solicitudes.',
+    tecnica: 'Vue, NestJS, modelado de datos, experiencia de uso',
+  },
+];
+
+const pasos = [
+  {
+    titulo: 'Definir',
+    texto:
+      'Escribo qué se va a construir y cómo sabré que está terminado antes de pedir una línea de código.',
+    enlace: `${REPO}/blob/main/docs/hoja-de-ruta.md`,
+    prueba: 'Hoja de ruta de este sitio',
+  },
+  {
+    titulo: 'Delegar',
+    texto: 'La IA trabaja con reglas y límites escritos. Cada uno existe por un motivo concreto.',
+    enlace: `${REPO}/blob/main/docs/configuracion-de-ia.md`,
+    prueba: 'Reglas que sigue la IA',
+  },
+  {
+    titulo: 'Verificar',
+    texto:
+      'Pedí meter un error a propósito para comprobar que las pruebas lo frenaban antes de publicarlo. Lo frenaron.',
+    enlace: `${REPO}/pull/15`,
+    prueba: 'El cambio que quedó bloqueado',
+  },
+  {
+    titulo: 'Decidir',
+    texto: 'La IA propone; yo elijo. Aquí está qué se descartó y por qué.',
+    enlace: `${REPO}/tree/main/docs/decisiones`,
+    prueba: 'Registro de decisiones',
+  },
+];
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="data:," />
+    <title>Prototipo · Jhorma Malave, desarrollador full stack</title>
+    <script is:inline>
+      // @ts-check
+      // Va en línea y antes del contenido para que la página no parpadee al cargar.
+      try {
+        const modo = localStorage.getItem('modo');
+        if (modo === 'dia' || modo === 'noche') document.documentElement.dataset['modo'] = modo;
+      } catch {
+        // Sin almacenamiento, el modo sigue al del sistema.
+      }
+    </script>
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">
+      Saltar al contenido
+    </a>
+
+    <header class="barra">
+      <nav aria-label="Principal">
+        <ul>
+          <li>
+            <a class="boton" href="#inicio" aria-current="page">
+              Inicio
+            </a>
+          </li>
+          <li>
+            <a class="boton" href="#proyectos">
+              Proyectos
+            </a>
+          </li>
+          <li>
+            <a class="boton" href="#trabajo">
+              Cómo trabajo
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <a class="boton siempre" href="#contacto">
+        Contacto
+      </a>
+      <a class="boton siempre" href="#contacto">
+        CV
+      </a>
+      <a class="boton siempre idioma" href="#inicio" lang="en" hreflang="en">
+        English
+      </a>
+      <button class="boton siempre" type="button" data-cambiar-modo>
+        <span data-etiqueta>Cambiar modo</span>
+      </button>
+    </header>
+
+    <main id="contenido" class="escritorio">
+      <Ventana id="inicio" titulo="Inicio" class="inicio">
+        <div class="presentacion">
+          <div>
+            <h1>
+              Jhorma <br />
+              Malave
+            </h1>
+            <p class="cargo">Desarrollador full stack</p>
+          </div>
+          <Pixel dibujo={maquina} escala={6} class="maquina" />
+          <p class="lema">
+            Hago aplicaciones web con Ruby on Rails, JavaScript y React; también trabajo con Vue.
+            Con la IA escribo cada vez menos código a mano: defino qué hace falta, delego, compruebo
+            el resultado y decido.
+          </p>
+          <dl class="datos hoja">
+            <div>
+              <dt>Experiencia</dt>
+              <dd>Desde 2021, casi siempre en remoto</dd>
+            </div>
+            <div>
+              <dt>Modalidad</dt>
+              <dd>Remoto o presencial</dd>
+            </div>
+            <div>
+              <dt>Estoy en</dt>
+              <dd>
+                Caracas <span data-hora></span>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </Ventana>
+
+      <Ventana id="contacto" titulo="Contacto" class="contacto">
+        <p>¿Quieres comentarme algo? Escríbeme.</p>
+        <ul class="hoja">
+          <li>
+            <a href="mailto:jhormamalave@gmail.com">
+              <Pixel dibujo={sobre} />
+              jhormamalave@gmail.com
+            </a>
+          </li>
+          <li>
+            <a href="#contacto">
+              <Pixel dibujo={documento} />
+              Descargar CV (PDF)
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/JhormaMalave">
+              <Pixel dibujo={rama} />
+              GitHub
+            </a>
+          </li>
+        </ul>
+        <p class="nota">
+          <span class="ejemplo">[EJEMPLO]</span> El CV se añadirá más adelante.
+        </p>
+      </Ventana>
+
+      <Ventana id="trayectoria" titulo="Trayectoria" class="trayectoria">
+        <ol class="empleos hoja">
+          {empleos.map(({ empresa, lugar, fechas, tecnica }) => (
+            <li>
+              <h3>{empresa}</h3>
+              <p>{lugar}</p>
+              <p class="nota">{fechas}</p>
+              <p class="nota">{tecnica}</p>
+            </li>
+          ))}
+        </ol>
+      </Ventana>
+
+      <Ventana id="proyectos" titulo="Proyectos" class="proyectos">
+        <ul class="archivos hoja">
+          {proyectos.map(({ nombre, estado, texto, tecnica }) => (
+            <li>
+              <Pixel dibujo={carpeta} escala={3} />
+              <h3>
+                <a href="#proyectos">{nombre}</a> <span class="ejemplo">{estado}</span>
+              </h3>
+              <p>{texto}</p>
+              <p class="tecnica">{tecnica}</p>
+            </li>
+          ))}
+        </ul>
+      </Ventana>
+
+      <Ventana id="trabajo" titulo="Cómo trabajo" class="trabajo">
+        <p class="entrada">
+          Este sitio está hecho así, y todo el proceso es público. Cada paso enlaza a su prueba.
+        </p>
+        <ol class="registro hoja">
+          {pasos.map(({ titulo, texto, enlace, prueba }) => (
+            <li>
+              <h3>{titulo}</h3>
+              <p>{texto}</p>
+              <p>
+                <a href={enlace}>{prueba}</a>
+              </p>
+            </li>
+          ))}
+        </ol>
+      </Ventana>
+    </main>
+
+    <script>
+      const raiz = document.documentElement;
+      const boton = document.querySelector<HTMLButtonElement>('[data-cambiar-modo]');
+      const etiqueta = boton?.querySelector('[data-etiqueta]');
+      const esNoche = () =>
+        raiz.dataset['modo']
+          ? raiz.dataset['modo'] === 'noche'
+          : matchMedia('(prefers-color-scheme: dark)').matches;
+      const rotular = () => {
+        if (etiqueta) etiqueta.textContent = esNoche() ? 'Modo día' : 'Modo noche';
+      };
+      boton?.addEventListener('click', () => {
+        const modo = esNoche() ? 'dia' : 'noche';
+        raiz.dataset['modo'] = modo;
+        try {
+          localStorage.setItem('modo', modo);
+        } catch {
+          // Sin almacenamiento, el modo dura hasta recargar.
+        }
+        rotular();
+      });
+      rotular();
+
+      // La hora local ayuda a quien contrata a distancia a ver la diferencia horaria.
+      const hora = document.querySelector('[data-hora]');
+      const formato = new Intl.DateTimeFormat('es', {
+        timeStyle: 'short',
+        timeZone: 'America/Caracas',
+      });
+      const actualizar = () => {
+        if (hora) hora.textContent = `(${formato.format(new Date())}, UTC−4)`;
+      };
+      actualizar();
+      setInterval(actualizar, 30_000);
+    </script>
+  </body>
+</html>

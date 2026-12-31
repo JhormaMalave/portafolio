@@ -21,6 +21,15 @@ Su autor programa en Ruby on Rails y en JavaScript con React, y con la IA escrib
 
 **Líder técnico.** Debe encontrar evidencia de criterio: qué se eligió, qué se descartó y qué se corrigió de lo que propuso la IA.
 
+## Qué dice de su autor
+
+- **Nombre:** Jhorma Malave.
+- **Cargo:** desarrollador full stack.
+- **Experiencia:** desde 2021, casi siempre en remoto, para empresas de México y Chile. También presencial en Caracas, donde vive.
+- **Tecnologías:** Ruby on Rails, JavaScript y React; también Vue y NestJS.
+
+El tono es descriptivo: hechos, sin adjetivos. Los casos no nombran a la empresa ni al cliente, y no incluyen detalles internos.
+
 ## Principios de diseño
 
 - La nostalgia es el marco, nunca un obstáculo. Nadie tiene que escribir comandos, arrastrar ventanas ni hacer doble clic para navegar.
@@ -39,10 +48,9 @@ Su autor programa en Ruby on Rails y en JavaScript con React, y con la IA escrib
 
 ## Pendiente de definir
 
-| Dato                                                        | Se necesita en                                  |
-| ----------------------------------------------------------- | ----------------------------------------------- |
-| Nombre a mostrar, cargo y tipo de trabajo buscado           | Fase 4, para que el prototipo use textos reales |
-| Dos o tres proyectos reales, al menos uno con Rails y React | Fase 6                                          |
-| CV y enlaces de contacto                                    | Fase 6                                          |
-| Licencia del código y del contenido                         | Fase 9                                          |
-| Dominio                                                     | Fase 9                                          |
+| Dato                                                        | Se necesita en |
+| ----------------------------------------------------------- | -------------- |
+| Dos o tres proyectos reales, al menos uno con Rails y React | Fase 6         |
+| CV y otros enlaces de contacto, además del correo           | Fase 6         |
+| Licencia del código y del contenido                         | Fase 9         |
+| Dominio                                                     | Fase 9         |

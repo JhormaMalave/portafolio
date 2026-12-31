@@ -63,7 +63,7 @@ Los criterios visuales se comprueban a 1366×768 (escritorio) y a 390×844 (móv
 **Issue:** [#4](https://github.com/JhormaMalave/portafolio/issues/4)
 
 - [x] El alojamiento está elegido y registrado como decisión.
-- [ ] `main` se publica automáticamente.
+- [x] `main` se publica automáticamente.
 - [x] Cada PR tiene su propia vista previa.
 - [x] No hay secretos en el repositorio.
 
@@ -73,13 +73,13 @@ Los criterios visuales se comprueban a 1366×768 (escritorio) y a 390×844 (móv
 
 **Issue:** [#5](https://github.com/JhormaMalave/portafolio/issues/5)
 
-- [ ] El prototipo muestra los dos modos con el mismo HTML.
-- [ ] En los dos tamaños de referencia no hay desplazamiento horizontal, texto cortado ni elementos superpuestos por error.
-- [ ] Los colores cumplen WCAG AA, con los valores medidos.
-- [ ] Colores, biseles y tipografías están definidos como variables.
-- [ ] Los recursos gráficos son propios.
-- [ ] La licencia de cada tipografía permite usarla en la web y redistribuirla en un repositorio público.
-- [ ] El autor aprobó el prototipo.
+- [x] El prototipo muestra los dos modos con el mismo HTML.
+- [x] En los dos tamaños de referencia no hay desplazamiento horizontal, texto cortado ni elementos superpuestos por error.
+- [x] Los colores cumplen WCAG AA, con los valores medidos.
+- [x] Colores, biseles y tipografías están definidos como variables.
+- [x] Los recursos gráficos son propios.
+- [x] La licencia de cada tipografía permite usarla en la web y redistribuirla en un repositorio público.
+- [x] El autor aprobó el prototipo.
 
 ## Fase 5: Estructura
 
