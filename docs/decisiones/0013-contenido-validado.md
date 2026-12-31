@@ -13,7 +13,7 @@ La [decisión 0003](0003-idiomas.md) exige que el sitio no se publique si falta 
 - Cada texto lleva el español y el inglés juntos, en el mismo campo.
 - Un esquema define los campos obligatorios. Si falta uno, sobra otro o una frase es igual en los dos idiomas, la compilación falla.
 - Cada proyecto separa el problema, el aporte del autor y el resultado.
-- Un proyecto en `borrador` se ve con una etiqueta hasta que el autor confirma que los datos son ciertos.
+- Un proyecto en `borrador` se ve con una etiqueta hasta que el autor confirma que los datos son ciertos. Las pruebas rechazan un borrador, así que no llega a `main`.
 - Los textos de la interfaz siguen en `src/i18n/idiomas.ts`, donde los tipos ya exigen los dos idiomas.
 
 ## Alternativas

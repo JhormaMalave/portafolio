@@ -34,7 +34,8 @@ export const proyecto = z.strictObject({
   resultado: frase,
   /** Puede ser igual en los dos idiomas, porque los nombres de tecnologías no se traducen. */
   tecnica: bilingue,
-  enlace: z.url({ protocol: /^https$/ }).optional(),
+  /** Cada proyecto dice adónde lleva su enlace: así no hay dos con el mismo nombre. */
+  enlace: z.strictObject({ url: z.url({ protocol: /^https$/ }), texto: frase }).optional(),
 });
 
 export const empleo = z
@@ -61,7 +62,7 @@ export const perfil = z.strictObject({
   zonaHoraria: zona,
   correo: z.email(),
   github: z.url({ protocol: /^https$/ }),
-  /** Ruta del PDF dentro de `public/`. Mientras falte, Contacto dice que está pendiente. */
+  /** Ruta del PDF dentro de `public/`. Mientras falte, el sitio no lo ofrece. */
   cv: z
     .string()
     .regex(/^\/[\w-]+\.pdf$/)

@@ -51,7 +51,7 @@ const proyectos = await leerProyectos();
     </dl>
     {enlace && (
       <p class="pie">
-        <a href={enlace}>{textos.verCodigo}</a>
+        <a href={enlace.url}>{enlace.texto[idioma]}</a>
       </p>
     )}
   </Ventana>

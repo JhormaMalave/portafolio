@@ -41,3 +41,13 @@ const { cv } = await leerPerfil();
   </a>
   <BotonModo {idioma} />
 </header>
+
+<script>
+  // Los casos tienen el mismo identificador en los dos idiomas: al cambiar, se sigue en el mismo.
+  const enlace = document.querySelector<HTMLAnchorElement>('.barra .idioma');
+  const conservarCaso = () => {
+    if (enlace) enlace.hash = location.hash;
+  };
+  addEventListener('hashchange', conservarCaso);
+  conservarCaso();
+</script>

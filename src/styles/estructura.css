@@ -13,6 +13,7 @@ body {
   min-height: 100vh;
   color: var(--tinta);
   font: 1rem / var(--interlineado) var(--letra-texto);
+  overflow-wrap: anywhere; /* Con la letra ampliada, una palabra larga no cabe en un móvil. */
   background-color: var(--fondo);
   /* Trama de puntos propia, como la de un monitor de pocos colores. */
   background-image:

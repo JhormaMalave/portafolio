@@ -38,7 +38,6 @@ interface Textos {
   aporte: string;
   resultado: string;
   tecnica: string;
-  verCodigo: string;
   entradaContacto: string;
   descargarCv: string;
   noExiste: string;
@@ -73,7 +72,6 @@ export const TEXTOS: Record<Idioma, Textos> = {
     aporte: 'Qué hice',
     resultado: 'Resultado',
     tecnica: 'Con qué',
-    verCodigo: 'Ver el código y todo el proceso',
     entradaContacto: '¿Quieres comentarme algo? Escríbeme.',
     descargarCv: 'Descargar CV (PDF)',
     noExiste: 'Esta página no existe',
@@ -93,7 +91,7 @@ export const TEXTOS: Record<Idioma, Textos> = {
     experiencia: 'Experience',
     modalidad: 'Work mode',
     ciudad: 'Based in',
-    explorar: 'Where to next',
+    explorar: 'Where to next?',
     verProyectos: 'See the projects',
     verTrabajo: 'See how I work',
     trayectoria: 'Career',
@@ -102,7 +100,6 @@ export const TEXTOS: Record<Idioma, Textos> = {
     aporte: 'What I did',
     resultado: 'Result',
     tecnica: 'Built with',
-    verCodigo: 'See the code and the whole process',
     entradaContacto: 'Want to get in touch? Write to me.',
     descargarCv: 'Download CV (PDF)',
     noExiste: 'This page does not exist',

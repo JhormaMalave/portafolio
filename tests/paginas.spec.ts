@@ -1,7 +1,9 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+
 import { expect, test, type Page } from '@playwright/test';
 import { cargar } from '../fuente/generar.ts';
 import { IDIOMAS, PAGINAS, RUTAS, TEXTOS } from '../src/i18n/idiomas.ts';
+import { campo, CORREO, CV, EMPRESAS, PRUEBAS, unaLinea } from './contenido.ts';
 
 const MODOS = [
   { modo: 'día', colorScheme: 'light' },
@@ -149,6 +151,38 @@ test.describe('portada', () => {
     });
   }
 
+  for (const idioma of IDIOMAS) {
+    test(`da el contacto, enlaza al resto y muestra toda la trayectoria (${idioma})`, async ({
+      page,
+    }) => {
+      await page.goto(RUTAS.inicio[idioma]);
+      const { paginas, verProyectos, verTrabajo, descargarCv, trayectoria } = TEXTOS[idioma];
+      const contacto = page.getByRole('region', { name: paginas.contacto });
+      await expect(contacto.getByRole('link', { name: CORREO })).toHaveAttribute(
+        'href',
+        `mailto:${CORREO}`,
+      );
+      await expect(contacto.getByRole('link', { name: 'GitHub' })).toBeVisible();
+      await expect(contacto.getByRole('link', { name: descargarCv })).toHaveCount(CV ? 1 : 0);
+
+      const principal = page.getByRole('main');
+      await expect(principal.getByRole('link', { name: verProyectos })).toHaveAttribute(
+        'href',
+        RUTAS.proyectos[idioma],
+      );
+      await expect(principal.getByRole('link', { name: verTrabajo })).toHaveAttribute(
+        'href',
+        RUTAS.trabajo[idioma],
+      );
+
+      const empresas = await page
+        .getByRole('region', { name: trayectoria })
+        .getByRole('heading', { level: 3 })
+        .allInnerTexts();
+      expect(empresas.toSorted()).toEqual(EMPRESAS.toSorted());
+    });
+  }
+
   test('muestra la hora de Caracas', async ({ page }) => {
     await page.clock.setFixedTime(new Date('2027-01-04T18:05:00Z'));
     await page.goto(RUTAS.inicio.es);
@@ -168,10 +202,18 @@ test.describe('proyectos', () => {
       for (const enlace of await enlaces.all()) {
         const nombre = await enlace.innerText();
         await enlace.click();
-        const caso = page.getByRole('region', { name: nombre, exact: true });
+        const id = ((await enlace.getAttribute('href')) ?? '').slice(1);
+        const caso = page.locator(`#${id}`);
+        await expect(caso).toHaveAccessibleName(nombre);
         await expect(caso.getByRole('heading', { name: nombre })).toBeInViewport({ ratio: 1 });
         await expect(caso.locator('dt')).toHaveText([problema, aporte, resultado, tecnica]);
-        for (const detalle of await caso.locator('dd').all()) await expect(detalle).not.toBeEmpty();
+        // Cada parte muestra su propio texto, y no el de otra ni el de otro idioma.
+        const esperado = ['problema', 'aporte', 'resultado', 'tecnica'].map((parte) =>
+          campo(id, parte, idioma),
+        );
+        expect(esperado.every(Boolean)).toBe(true);
+        expect((await caso.locator('dd').allInnerTexts()).map(unaLinea)).toEqual(esperado);
+        expect(nombre).toBe(campo(id, 'titulo', idioma));
       }
     });
   }
@@ -189,6 +231,11 @@ test('«Cómo trabajo» enlaza cada paso a este repositorio', async ({ page }) =
       );
     }
   }
+});
+
+test('las pruebas que enlaza «Cómo trabajo» existen en el repositorio', () => {
+  expect(PRUEBAS.length).toBeGreaterThan(2);
+  expect(PRUEBAS.filter((ruta) => !existsSync(ruta))).toEqual([]);
 });
 
 test('no queda contenido de ejemplo ni borradores', async ({ page }) => {
@@ -304,13 +351,20 @@ test('se adapta a cualquier ancho desde 320 px', async ({ page }) => {
 test('con la letra del navegador al 200 % no se desborda y deja leer', async ({ page }) => {
   const cdp = await page.context().newCDPSession(page);
   await cdp.send('Page.setFontSizes', { fontSizes: { standard: 32, fixed: 26 } });
-  for (const ruta of TODAS) {
-    await page.goto(ruta);
-    expect(await page.evaluate(() => getComputedStyle(document.documentElement).fontSize)).toBe(
-      '32px',
-    );
-    await sinDesbordar(page);
+  const tamano = page.viewportSize() ?? { width: 0, height: 0 };
+  for (const width of new Set([tamano.width, 320, 360])) {
+    await page.setViewportSize({ width, height: tamano.height });
+    await test.step(`${width} px`, async () => {
+      for (const ruta of TODAS) {
+        await page.goto(ruta);
+        expect(await page.evaluate(() => getComputedStyle(document.documentElement).fontSize)).toBe(
+          '32px',
+        );
+        await sinDesbordar(page);
+      }
+    });
   }
+  await page.setViewportSize(tamano);
   await sinTapar(page);
   // Después de desplazarse, la barra no debe ocupar más de un tercio de la pantalla.
   const ocupado = await page.evaluate(() => {
