@@ -30,7 +30,6 @@ interface Textos {
   ejemplo: string;
   enConstruccion: string;
   comoSeConstruye: string;
-  verPrototipo: string;
   descargarCv: string;
   cvPendiente: string;
 }
@@ -54,7 +53,6 @@ export const TEXTOS: Record<Idioma, Textos> = {
     ejemplo: '[EJEMPLO]',
     enConstruccion: 'Esta página está en construcción. El contenido se añadirá más adelante.',
     comoSeConstruye: 'Ver cómo se construye este sitio',
-    verPrototipo: 'Ver el prototipo del diseño',
     descargarCv: 'Descargar CV (PDF)',
     cvPendiente: 'El CV se añadirá más adelante.',
   },
@@ -71,7 +69,6 @@ export const TEXTOS: Record<Idioma, Textos> = {
     ejemplo: '[SAMPLE]',
     enConstruccion: 'This page is under construction. Content will be added later.',
     comoSeConstruye: 'See how this site is built',
-    verPrototipo: 'See the design prototype (in Spanish)',
     descargarCv: 'Download CV (PDF)',
     cvPendiente: 'The CV will be added later.',
   },

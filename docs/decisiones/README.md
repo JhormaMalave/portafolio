@@ -13,7 +13,7 @@ Un archivo por decisión. Si una decisión cambia, no se reescribe: se crea otra
 | [0007](0007-herramientas-de-calidad.md) | Herramientas de calidad y bloqueo en CI                         | Aceptada                     |
 | [0008](0008-configuracion-de-ia.md)     | Configuración de IA pequeña, justificada y probada              | Aceptada                     |
 | [0009](0009-alojamiento.md)             | Cloudflare Workers como alojamiento                             | Aceptada                     |
-| [0010](0010-diseno-visual.md)           | Diseño visual y tipografía propia                               | Aceptada                     |
+| [0010](0010-diseno-visual.md)           | Diseño visual y tipografía propia                               | Sustituida en parte por 0012 |
 | [0011](0011-direcciones-por-idioma.md)  | Español en la raíz e inglés en `/en/`                           | Aceptada                     |
 | [0012](0012-css-propio.md)              | CSS propio, sin Tailwind                                        | Aceptada                     |
 

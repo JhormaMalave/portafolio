@@ -2,16 +2,19 @@
 import Barra from '../components/Barra.astro';
 import ModoInicial from '../components/ModoInicial.astro';
 import { IDIOMAS, RUTAS, TEXTOS, type Idioma, type Pagina } from '../i18n/idiomas';
-import '../styles/tokens.css';
-import '../styles/estructura.css';
+import '../styles/base.css';
 
 interface Props {
   idioma: Idioma;
-  pagina: Pagina;
+  /** Sin ella, la página no está traducida: no aparece en el menú ni declara otras versiones. */
+  pagina?: Pagina | undefined;
   titulo: string;
 }
 const { idioma, pagina, titulo } = Astro.props;
-const direccion = (destino: Idioma) => new URL(RUTAS[pagina][destino], Astro.site).href;
+const direccion = (destino: Idioma) => new URL(RUTAS[pagina ?? 'inicio'][destino], Astro.site).href;
+const alternativas = pagina
+  ? [...IDIOMAS.map((i) => [i, direccion(i)]), ['x-default', direccion('es')]]
+  : [];
 ---
 
 <!doctype html>
@@ -23,10 +26,9 @@ const direccion = (destino: Idioma) => new URL(RUTAS[pagina][destino], Astro.sit
     <meta name="robots" content="noindex" />
     <title>{titulo}</title>
     <meta name="description" content={TEXTOS[idioma].descripcion} />
-    {IDIOMAS.map((destino) => (
-      <link rel="alternate" hreflang={destino} href={direccion(destino)} />
+    {alternativas.map(([hreflang, href]) => (
+      <link rel="alternate" {hreflang} {href} />
     ))}
-    <link rel="alternate" hreflang="x-default" href={direccion('es')} />
     <link rel="icon" href="data:," />
     <ModoInicial />
   </head>

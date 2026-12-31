@@ -36,6 +36,24 @@ const { modoDia, modoNoche } = TEXTOS[Astro.props.idioma];
     rotular();
   });
   sistema.addEventListener('change', rotular);
+
+  /** Vuelve a leer el modo guardado: pudo cambiar en otra página o en otra pestaña. */
+  const sincronizar = () => {
+    try {
+      const guardado = localStorage.getItem('modo');
+      if (guardado === 'dia' || guardado === 'noche') raiz.dataset['modo'] = guardado;
+      else delete raiz.dataset['modo'];
+    } catch {
+      return; // Sin almacenamiento no hay nada que sincronizar.
+    }
+    rotular();
+  };
+  // Al volver con el botón atrás, el navegador puede restaurar la página sin cargarla de nuevo.
+  addEventListener('pageshow', ({ persisted }) => {
+    if (persisted) sincronizar();
+  });
+  addEventListener('storage', sincronizar);
+
   rotular();
   // El botón solo aparece si puede cambiar algo: necesita este script y light-dark().
   if (boton) boton.hidden = !CSS.supports('color', 'light-dark(red, blue)');

@@ -12,7 +12,7 @@ La decisión 0002 eligió Tailwind antes de que existiera el diseño. El prototi
 No instalar Tailwind. Los estilos se reparten así:
 
 - `src/styles/tokens.css`: colores, biseles y tipografías.
-- `src/styles/estructura.css`: lo común a todas las páginas.
+- `src/styles/estructura.css`: lo común a todas las páginas. Va en una capa (`@layer`), así que los estilos de cada página siempre ganan.
 - Un archivo por contenido concreto, cuando haga falta.
 
 Los componentes siguen sin usar colores sueltos. React se mantiene como decía la 0002: solo si se hace la terminal de la fase 8.

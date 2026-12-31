@@ -52,12 +52,22 @@ test.describe('idioma', () => {
       await page.goto(ruta);
       await expect(page.locator('html')).toHaveAttribute('lang', idioma);
       for (const destino of [otro, idioma]) {
-        await barra(page).getByRole('link', { name: TEXTOS[destino].nombre, exact: true }).click();
+        const selector = barra(page).getByRole('link', {
+          name: TEXTOS[destino].nombre,
+          exact: true,
+        });
+        await expect(selector).toHaveAttribute('lang', destino);
+        await expect(selector).toHaveAttribute('hreflang', destino);
+        await selector.click();
         await expect(page).toHaveURL(RUTAS[pagina][destino]);
         await expect(page.locator('html')).toHaveAttribute('lang', destino);
       }
-      for (const destino of IDIOMAS) {
-        const alternativa = page.locator(`link[rel="alternate"][hreflang="${destino}"]`);
+      for (const [hreflang, destino] of [
+        ['es', 'es'],
+        ['en', 'en'],
+        ['x-default', 'es'],
+      ] as const) {
+        const alternativa = page.locator(`link[rel="alternate"][hreflang="${hreflang}"]`);
         await expect(alternativa).toHaveAttribute(
           'href',
           new RegExp(`^https://[^/]+${RUTAS[pagina][destino]}$`),
@@ -67,9 +77,12 @@ test.describe('idioma', () => {
   }
 
   test('ningún texto de la interfaz se quedó sin traducir', () => {
-    const iguales = (Object.keys(TEXTOS.es) as (keyof typeof TEXTOS.es)[]).filter(
-      (clave) => JSON.stringify(TEXTOS.es[clave]) === JSON.stringify(TEXTOS.en[clave]),
-    );
+    const planos = ({ paginas, ...resto }: (typeof TEXTOS)['es']) =>
+      Object.entries({ ...resto, ...paginas });
+    const ingles = Object.fromEntries(planos(TEXTOS.en));
+    const iguales = planos(TEXTOS.es)
+      .filter(([clave, texto]) => ingles[clave] === texto)
+      .map(([clave]) => clave);
     expect(iguales).toEqual(['cv']); // «CV» se escribe igual en los dos idiomas.
   });
 });
@@ -129,19 +142,33 @@ test.describe('teclado', () => {
             const e = document.activeElement;
             if (!e || e === document.body) return null;
             const { outlineStyle, outlineWidth, outlineColor } = getComputedStyle(e);
+            const luz = (color: string) => {
+              const [r = 0, g = 0, b = 0] = (color.match(/[\d.]+/g) ?? []).slice(0, 3).map((v) => {
+                const c = Number(v) / 255;
+                return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+              });
+              return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+            };
+            // El contorno se dibuja fuera del elemento: contrasta con el fondo de lo que lo rodea.
+            let detras = e.parentElement;
+            while (detras && /, 0\)$|transparent/.test(getComputedStyle(detras).backgroundColor))
+              detras = detras.parentElement;
+            const [a, b] = [
+              luz(outlineColor),
+              luz(getComputedStyle(detras ?? document.body).backgroundColor),
+            ];
             const { left, top, width, height } = e.getBoundingClientRect();
             const encima = document.elementFromPoint(left + width / 2, top + height / 2);
             return {
               nombre: e.textContent.trim(),
-              contorno:
-                outlineStyle === 'solid' &&
-                parseFloat(outlineWidth) >= 2 &&
-                !outlineColor.endsWith(', 0)'),
+              contorno: outlineStyle === 'solid' && parseFloat(outlineWidth) >= 2,
+              contrasta: (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) >= 3,
               visible: e.contains(encima),
             };
           });
           expect(parada, `${ruta}, parada ${i + 1}`).toMatchObject({
             contorno: true,
+            contrasta: true,
             visible: true,
           });
           paradas.push(parada?.nombre ?? '');
@@ -169,11 +196,19 @@ test('con movimiento reducido no hay animaciones', async ({ page }) => {
     await page.goto(RUTAS.inicio.es);
     const propias = await page.evaluate(() => document.getAnimations().length);
     await page.addStyleTag({ content: animar });
-    return { propias, conUnaAnadida: await page.evaluate(() => document.getAnimations().length) };
+    const anadidas = await page.locator('.ventana').evaluate((ventana: HTMLElement) => {
+      void getComputedStyle(ventana).color; // Fija el color de partida para que la transición empiece.
+      ventana.style.color = 'red';
+      return document
+        .getAnimations()
+        .map((a) => a.constructor.name)
+        .sort();
+    });
+    return { propias, anadidas };
   };
-  expect(await animaciones('reduce')).toEqual({ propias: 0, conUnaAnadida: 0 });
-  // Sin esa preferencia la animación añadida sí funciona: la prueba no pasa por casualidad.
-  expect((await animaciones('no-preference')).conUnaAnadida).toBe(1);
+  expect(await animaciones('reduce')).toEqual({ propias: 0, anadidas: [] });
+  // Sin esa preferencia, lo añadido sí se mueve: la prueba no pasa por casualidad.
+  expect((await animaciones('no-preference')).anadidas).toEqual(['CSSAnimation', 'CSSTransition']);
 });
 
 test('en móvil hay una sola columna', async ({ page, isMobile }) => {
@@ -199,7 +234,79 @@ test('el correo se escribe sin espacios y abre un mensaje', async ({ page }) => 
   for (const idioma of IDIOMAS) {
     await page.goto(RUTAS.contacto[idioma]);
     const correo = page.getByRole('main').getByRole('link', { name: /@/ });
-    await expect(correo).toHaveAccessibleName(/^\S+@\S+$/);
+    // Playwright calcula el nombre por su cuenta; aquí interesa el que da el navegador.
+    const cdp = await page.context().newCDPSession(page);
+    const { nodes } = await cdp.send('Accessibility.getFullAXTree');
+    const nombres = nodes.filter((n) => n.role?.value === 'link').map((n) => String(n.name?.value));
+    expect(nombres.filter((nombre) => nombre.includes('@'))).toEqual([
+      (await correo.innerText()).trim(),
+    ]);
     expect(await correo.getAttribute('href')).toBe(`mailto:${(await correo.innerText()).trim()}`);
   }
+});
+
+test('el menú sigue a la vista al bajar por una página larga', async ({ page }) => {
+  await page.goto('/prototipo/');
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight / 2));
+  expect(await page.evaluate(() => scrollY)).toBeGreaterThan(300);
+  for (const nombre of [TEXTOS.es.paginas.contacto, TEXTOS.es.cv]) {
+    await expect(barra(page).getByRole('link', { name: nombre, exact: true })).toBeInViewport({
+      ratio: 1,
+    });
+  }
+});
+
+test('los estilos de una página ganan a los comunes', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'En móvil todas las ventanas van en una columna.');
+  await page.goto('/prototipo/');
+  const caja = (id: string) =>
+    page.locator(`#${id}`).evaluate((e) => {
+      const { left, right, top } = e.getBoundingClientRect();
+      return { left, right, top };
+    });
+  const inicio = await caja('inicio');
+  const contacto = await caja('contacto');
+  expect(contacto.left, 'Contacto va a la derecha de Inicio').toBeGreaterThan(inicio.right);
+  expect(contacto.top, 'y a su altura').toBeLessThan(inicio.top + 100);
+  const [trayectoria, proyectos] = [await caja('trayectoria'), await caja('proyectos')];
+  expect(trayectoria.left, 'Trayectoria y Proyectos van escalonadas').toBeGreaterThan(
+    proyectos.left + 100,
+  );
+});
+
+test('una página sin traducción no se presenta como otra', async ({ page }) => {
+  await page.goto('/prototipo/');
+  await expect(page.locator('[aria-current]')).toHaveCount(0);
+  await expect(page.locator('link[rel="alternate"]')).toHaveCount(0);
+  await expect(barra(page).getByRole('link', { name: TEXTOS.en.nombre })).toHaveAttribute(
+    'href',
+    RUTAS.inicio.en,
+  );
+});
+
+test('el modo se actualiza en las demás pestañas abiertas', async ({ context, page }) => {
+  await page.goto(RUTAS.inicio.es);
+  const otra = await context.newPage();
+  await otra.goto(RUTAS.contacto.es);
+  const antes = await colorDeFondo(page);
+  const boton = otra.locator('[data-cambiar-modo]');
+  await boton.click();
+  await expect.poll(() => colorDeFondo(page)).not.toBe(antes);
+  await expect(page.locator('[data-cambiar-modo]')).toHaveText(await boton.innerText());
+});
+
+test('al restaurarse desde la caché del botón atrás, la página aplica el último modo', async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto(RUTAS.inicio.es);
+  const dia = await colorDeFondo(page);
+  // El Chromium de las pruebas no tiene esa caché: se imita lo que ocurre al volver, cuando el
+  // modo guardado ya es otro y el navegador avisa de que la página no se ha cargado de nuevo.
+  await page.evaluate(() => {
+    localStorage.setItem('modo', 'noche');
+    dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
+  });
+  expect(await colorDeFondo(page)).not.toBe(dia);
+  await expect(page.getByRole('button', { name: TEXTOS.es.modoDia })).toBeVisible();
 });

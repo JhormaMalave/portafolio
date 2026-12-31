@@ -42,11 +42,6 @@ const titulo = pagina === 'inicio' ? `${NOMBRE} · ${textos.cargo}` : `${nombre}
         <p>{textos.enConstruccion}</p>
         <ul class="enlaces hoja">
           <li>
-            <a href="/prototipo/" hreflang="es">
-              {textos.verPrototipo}
-            </a>
-          </li>
-          <li>
             <a href="https://github.com/JhormaMalave/portafolio">{textos.comoSeConstruye}</a>
           </li>
         </ul>
@@ -58,11 +53,7 @@ const titulo = pagina === 'inicio' ? `${NOMBRE} · ${textos.cargo}` : `${nombre}
         <li>
           <a href={`mailto:${CORREO}`}>
             <Pixel dibujo={sobre} />
-            <span>
-              jhormamalave
-              <wbr />
-              @gmail.com
-            </span>
+            {CORREO}
           </a>
         </li>
         <li id="cv">
