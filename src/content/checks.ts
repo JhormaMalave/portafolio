@@ -3,7 +3,7 @@ import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Language } from '../i18n/languages.ts';
 
-const KNOWN = /^((profile|work)\.yaml|(projects|career)\/[^/]+\.yaml|[^/]+\.ts)$/;
+const KNOWN = /^((profile|work)\.yaml|(projects|career)\/[^/]+\.yaml|[^/]+\.ts|LICENSE)$/;
 
 /** Astro ignora sin avisar lo que no encaja en su patrón, por ejemplo un `.yml`. */
 export function checkFiles(folder: string): void {

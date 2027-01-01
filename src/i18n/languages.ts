@@ -26,6 +26,9 @@ interface Texts {
   skip: string;
   menu: string;
   pages: Record<PageId, string>;
+  /** Lo que muestran los buscadores y los enlaces compartidos. La de Inicio está en el perfil. */
+  descriptions: Record<Exclude<PageId, 'home'>, string>;
+  shareAlt: string;
   cv: string;
   dayMode: string;
   nightMode: string;
@@ -69,6 +72,15 @@ export const TEXTS: Record<Language, Texts> = {
       contact: 'Contacto',
       terminal: 'Terminal',
     },
+    descriptions: {
+      projects: 'Casos reales contados con su problema, lo que hice y el resultado.',
+      work: 'Cómo construyo con IA: qué defino, qué delego, cómo lo compruebo y quién decide. Cada paso enlaza a su prueba.',
+      contact: 'Mi correo, mi GitHub y la hora que es donde estoy.',
+      terminal:
+        'Un extra para curiosear: lo mismo que cuentan las demás páginas, con comandos o botones.',
+    },
+    shareAlt:
+      'Ventana de un escritorio antiguo con el nombre y el cargo del autor, y el dibujo de un ordenador.',
     cv: 'CV',
     dayMode: 'Modo día',
     nightMode: 'Modo noche',
@@ -113,6 +125,15 @@ export const TEXTS: Record<Language, Texts> = {
       contact: 'Contact',
       terminal: 'Terminal',
     },
+    descriptions: {
+      projects: 'Real cases, each with its problem, what I did and the result.',
+      work: 'How I build with AI: what I define, what I delegate, how I verify it and who decides. Each step links to its evidence.',
+      contact: 'My email, my GitHub and the time where I am.',
+      terminal:
+        'An extra for the curious: the same as the other pages, through commands or buttons.',
+    },
+    shareAlt:
+      'A window on an old desktop with the author’s name and role, and a drawing of a computer.',
     cv: 'CV',
     dayMode: 'Day mode',
     nightMode: 'Night mode',

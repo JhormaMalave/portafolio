@@ -14,3 +14,14 @@ Las pruebas comprueban lo que recibiría un lector de pantalla, pero nadie la ha
 ## Terminal en Safari, Firefox y un móvil (fase 8)
 
 Las pruebas solo usan Chromium. Hay que escribir un comando, pulsar un botón y recorrer el historial en Safari y Firefox, y repetirlo en un móvil con su teclado en pantalla.
+
+## Sitio completo a mano con teclado y lector de pantalla (fase 9)
+
+axe y las pruebas no encuentran fallos, pero una herramienta automática no los detecta todos.
+
+1. Con VoiceOver activado en Safari, recorre cada página del menú en español y una en inglés. Los encabezados deben contar la página en orden, y el inglés debe sonar en inglés.
+2. Sin ratón, entra en un proyecto, cambia el idioma y cambia el modo. El foco debe verse siempre.
+
+## Imagen al compartir (fase 9)
+
+Después de publicar, pega el enlace del sitio en un chat contigo mismo. Debe aparecer la imagen con el nombre y la descripción. La imagen se guarda un tiempo en cada aplicación, así que un cambio puede tardar en verse.

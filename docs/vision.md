@@ -52,5 +52,3 @@ El tono es descriptivo: hechos, sin adjetivos. Los casos no nombran a la empresa
 | --------------------------------------- | -------------- |
 | CV en PDF y otros enlaces de contacto   | Fase 6         |
 | Confirmar un proyecto con Rails y React | Fase 6         |
-| Licencia del código y del contenido     | Fase 9         |
-| Dominio                                 | Fase 9         |

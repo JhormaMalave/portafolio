@@ -9,7 +9,7 @@ import Base from '../layouts/Base.astro';
 const { name } = await readProfile();
 ---
 
-<Base language="es" title={`404 · ${name}`}>
+<Base language="es" title={`404 · ${name}`} description={TEXTS.es.notFound}>
   {LANGUAGES.map((language, i) => (
     <Window
       id={`error-${language}`}

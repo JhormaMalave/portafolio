@@ -136,8 +136,8 @@ Los criterios visuales se comprueban a 1366×768 (escritorio) y a 390×844 (móv
 
 **Issue:** [#10](https://github.com/JhormaMalave/portafolio/issues/10)
 
-- [ ] Lighthouse da 95 o más en rendimiento, accesibilidad, buenas prácticas y SEO, en todas las páginas, en móvil y escritorio.
-- [ ] Se revisó la accesibilidad con una herramienta automática y a mano con teclado y lector de pantalla.
-- [ ] Cada página tiene título, descripción, imagen para compartir y enlace a su versión en el otro idioma.
-- [ ] El dominio funciona con HTTPS.
-- [ ] La licencia está definida.
+- [x] Lighthouse da 95 o más en rendimiento, accesibilidad, buenas prácticas y SEO, en todas las páginas, en móvil y escritorio. Se midió sin el bloqueo a los buscadores, que baja la nota de SEO a propósito ([decisión 0018](decisiones/0018-lanzamiento.md)).
+- [ ] Se revisó la accesibilidad con una herramienta automática y a mano con teclado y lector de pantalla. Falta [la parte manual](verificaciones-pendientes.md).
+- [x] Cada página tiene título, descripción, imagen para compartir y enlace a su versión en el otro idioma.
+- [x] El dominio funciona con HTTPS.
+- [x] La licencia está definida.
