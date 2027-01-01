@@ -2,7 +2,7 @@
 
 Portafolio de un desarrollador que trabaja con Ruby on Rails, JavaScript y React, construido con IA y con cada paso a la vista. El repositorio forma parte de lo que se muestra: aquí se puede ver qué se definió, qué se delegó, cómo se verificó y quién decidió.
 
-> **Estado:** fase 7, páginas. El sitio está completo en español e inglés, a falta del CV y del lanzamiento.
+> **Estado:** fase 9, lanzamiento. El sitio está completo en español e inglés, a falta del CV.
 
 **[Ver el sitio](https://portafolio.jhormamalave.workers.dev)**
 
@@ -33,6 +33,7 @@ El sitio queda en `http://localhost:4321`.
 | `npm run check`  | Comprueba formato, linter y tipos                                                            |
 | `npm test`       | Prueba los hooks, la tipografía y el contenido, compila el sitio y lo prueba en un navegador |
 | `npm run format` | Corrige el formato                                                                           |
+| `npm run share`  | Regenera la imagen que se ve al compartir el sitio                                           |
 
 La primera vez que ejecutes las pruebas, instala antes el navegador con `npx playwright install --only-shell chromium`.
 
@@ -45,3 +46,7 @@ La primera vez que ejecutes las pruebas, instala antes el navegador con `npx pla
 5. El PR se integra con squash: queda un commit por fase en `main`.
 
 El motivo de este flujo está en la [decisión 0004](docs/decisiones/0004-flujo-de-trabajo.md).
+
+## Licencia
+
+El código, el diseño, la tipografía y la documentación llevan licencia [MIT](LICENSE). Los textos de `src/content/`, el nombre y los datos del autor, su CV y las imágenes `public/share-*.png` no: tienen todos los derechos reservados. El motivo está en la [decisión 0017](docs/decisiones/0017-licencia.md).

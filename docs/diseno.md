@@ -25,5 +25,7 @@ La tabla no incluye las líneas de barrido de la noche, que oscurecen una de cad
 
 ## Recursos propios
 
-- **Tipografía Fósforo:** [`font/glyphs.txt`](../font/glyphs.txt) contiene los dibujos y `npm run font` genera los archivos. Es obra propia de este proyecto; la licencia para otros usos se define en la fase 9.
+- **Tipografía Fósforo:** [`font/glyphs.txt`](../font/glyphs.txt) contiene los dibujos y `npm run font` genera los archivos. Es obra propia de este proyecto y lleva licencia MIT ([decisión 0017](decisiones/0017-licencia.md)).
 - **Dibujos:** [`src/components/drawings.ts`](../src/components/drawings.ts). Cada letra es un píxel con un color de las variables, así que cambian con el modo.
+- **Icono:** [`public/favicon.svg`](../public/favicon.svg), dibujado a mano con los colores de día.
+- **Imagen para compartir:** `npm run share` la genera a partir de la portada, en los dos idiomas.

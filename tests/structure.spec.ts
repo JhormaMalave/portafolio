@@ -81,8 +81,10 @@ test.describe('idioma', () => {
   }
 
   test('ningún texto de la interfaz se quedó sin traducir', () => {
-    const flat = ({ pages, ...rest }: (typeof TEXTS)['es']) =>
-      Object.entries({ ...rest, ...pages });
+    const flat = ({ pages, descriptions, ...rest }: (typeof TEXTS)['es']) => [
+      ...Object.entries({ ...rest, ...pages }),
+      ...Object.entries(descriptions).map(([key, text]) => [`description ${key}`, text] as const),
+    ];
     const english = Object.fromEntries(flat(TEXTS.en));
     const identical = flat(TEXTS.es)
       .filter(([key, text]) => english[key] === text)

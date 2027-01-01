@@ -1,8 +1,8 @@
 ---
 import Taskbar from '../components/Taskbar.astro';
 import InitialMode from '../components/InitialMode.astro';
-import { readProfile } from '../content/queries';
 import { LANGUAGES, PATHS, TEXTS, type Language, type PageId } from '../i18n/languages';
+import { HIDDEN_FROM_SEARCH } from '../visibility';
 import '../styles/base.css';
 import '../styles/pages.css';
 
@@ -11,9 +11,9 @@ interface Props {
   /** Sin ella, la página no está traducida: no aparece en el menú ni declara otras versiones. */
   pageId?: PageId | undefined;
   title: string;
+  description: string;
 }
-const { language, pageId, title } = Astro.props;
-const { description } = await readProfile();
+const { language, pageId, title, description } = Astro.props;
 const hrefFor = (target: Language) => new URL(PATHS[pageId ?? 'home'][target], Astro.site).href;
 const alternates = pageId
   ? [...LANGUAGES.map((i) => [i, hrefFor(i)]), ['x-default', hrefFor('es')]]
@@ -25,14 +25,28 @@ const alternates = pageId
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- Se quita en la fase 9, al lanzar el sitio. -->
-    <meta name="robots" content="noindex" />
+    {(HIDDEN_FROM_SEARCH || !pageId) && <meta name="robots" content="noindex" />}
     <title>{title}</title>
-    <meta name="description" content={description[language]} />
+    <meta name="description" content={description} />
     {alternates.map(([hreflang, href]) => (
       <link rel="alternate" {hreflang} {href} />
     ))}
-    <link rel="icon" href="data:," />
+    {pageId && (
+      <Fragment>
+        <link rel="canonical" href={hrefFor(language)} />
+        <link rel="sitemap" href="/sitemap.xml" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={hrefFor(language)} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:image" content={new URL(`/share-${language}.png`, Astro.site).href} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={TEXTS[language].shareAlt} />
+        <meta name="twitter:card" content="summary_large_image" />
+      </Fragment>
+    )}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <InitialMode />
   </head>
   <body>

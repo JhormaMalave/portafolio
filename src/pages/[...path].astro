@@ -24,9 +24,11 @@ export function getStaticPaths() {
 }
 
 const { language, pageId } = Astro.props;
-const { name, role } = await readProfile();
+const { name, role, description: homeDescription } = await readProfile();
 const title =
   pageId === 'home' ? `${name} · ${role[language]}` : `${TEXTS[language].pages[pageId]} · ${name}`;
+const description =
+  pageId === 'home' ? homeDescription[language] : TEXTS[language].descriptions[pageId];
 const Content = {
   home: Home,
   projects: Projects,
@@ -36,6 +38,6 @@ const Content = {
 }[pageId];
 ---
 
-<Base {language} {pageId} {title}>
+<Base {language} {pageId} {title} {description}>
   <Content {language} />
 </Base>

@@ -20,6 +20,8 @@ Un archivo por decisión. Si una decisión cambia, no se reescribe: se crea otra
 | [0014](0014-reparto-de-paginas.md)      | Cuatro páginas, y nada que todavía no exista                    | Aceptada                     |
 | [0015](0015-codigo-en-ingles.md)        | Nombres del código en inglés                                    | Aceptada                     |
 | [0016](0016-terminal.md)                | Terminal con React, en su propia página                         | Aceptada                     |
+| [0017](0017-licencia.md)                | MIT para el código, derechos reservados para el contenido       | Aceptada                     |
+| [0018](0018-lanzamiento.md)             | Lanzamiento sin buscadores y con la dirección actual            | Aceptada                     |
 
 ## Formato
 
