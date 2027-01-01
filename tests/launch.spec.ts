@@ -21,11 +21,16 @@ for (const colorScheme of ['light', 'dark'] as const) {
           const buttons = page.locator('.shortcuts button');
           for (const button of (await buttons.all()).slice(0, -1)) await button.click();
         }
-        const { violations, passes } = await new AxeBuilder({ page }).analyze();
+        // Sin esto, axe no mide el texto que queda fuera de la pantalla o bajo la barra fija.
+        await page.addStyleTag({
+          content: '.screen { height: auto !important; } .taskbar { position: static !important; }',
+        });
+        const { violations, passes, incomplete } = await new AxeBuilder({ page }).analyze();
         expect(passes.length).toBeGreaterThan(10);
         expect(
           violations.map(({ id, nodes }) => ({ id, targets: nodes.map(({ target }) => target) })),
         ).toEqual([]);
+        expect(incomplete.map(({ id }) => id)).toEqual([]);
       });
     }
   });
@@ -50,6 +55,11 @@ test('cada página tiene su propia descripción y lo necesario para compartirla'
     expect(await read('meta[property="og:url"]')).toBe(`${SITE}${path}`);
     expect(await read('meta[property="og:title"]')).toBe(title);
     expect(await read('meta[property="og:description"]')).toBe(description);
+    expect(await read('meta[property="og:type"]')).toBe('website');
+    expect(await read('meta[property="og:image:width"]')).toBe('1200');
+    expect(await read('meta[property="og:image:height"]')).toBe('630');
+    expect(await read('meta[name="twitter:card"]')).toBe('summary_large_image');
+    expect(await read('link[rel="sitemap"]', 'href')).toBe('/sitemap.xml');
     expect(await read('meta[property="og:image:alt"]')).toBe(TEXTS[language].shareAlt);
     expect(await read('meta[property="og:image"]')).toBe(`${SITE}/share-${language}.png`);
   }
@@ -67,12 +77,33 @@ test('la imagen para compartir y el icono existen', async ({ request }) => {
   expect(icon.headers()['content-type']).toContain('image/svg+xml');
 });
 
-test('el mapa del sitio tiene todas las páginas, y todas existen', async ({ request }) => {
-  const xml = await (await request.get('/sitemap.xml')).text();
-  const locations = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url = '']) => url);
-  expect(locations).toEqual(ALL.map(({ path }) => `${SITE}${path}`));
-  for (const url of locations)
-    expect((await request.get(new URL(url).pathname)).status(), url).toBe(200);
+test('el mapa del sitio tiene todas las páginas en los dos idiomas, y todas existen', async ({
+  page,
+  request,
+}) => {
+  const response = await request.get('/sitemap.xml');
+  expect(response.headers()['content-type']).toMatch(/^(application|text)\/xml/);
+  await page.goto(PATHS.home.es);
+  const entries = await page.evaluate(
+    (xml) => {
+      const sitemap = new DOMParser().parseFromString(xml, 'application/xml');
+      if (sitemap.querySelector('parsererror')) return 'XML no válido';
+      return [...sitemap.querySelectorAll('url')].map((url) => ({
+        location: url.querySelector('loc')?.textContent,
+        alternates: [...url.getElementsByTagNameNS('http://www.w3.org/1999/xhtml', 'link')].map(
+          (link) => [link.getAttribute('hreflang'), link.getAttribute('href')],
+        ),
+      }));
+    },
+    await response.text(),
+  );
+  expect(entries).toEqual(
+    ALL.map(({ pageId, path }) => ({
+      location: `${SITE}${path}`,
+      alternates: LANGUAGES.map((language) => [language, `${SITE}${PATHS[pageId][language]}`]),
+    })),
+  );
+  for (const { path } of ALL) expect((await request.get(path)).status(), path).toBe(200);
 });
 
 test('ninguna página pide aparecer en los buscadores', async ({ page }) => {
@@ -85,5 +116,8 @@ test('ninguna página pide aparecer en los buscadores', async ({ page }) => {
 
 test('la licencia excluye el contenido personal', () => {
   expect(readFileSync('LICENSE', 'utf8')).toContain('MIT License');
-  expect(readFileSync('README.md', 'utf8')).toMatch(/src\/content\/.*derechos reservados/);
+  expect(readFileSync('README.md', 'utf8')).toMatch(
+    /src\/content\/.* no: tienen todos los derechos reservados/,
+  );
+  expect(readFileSync('src/content/LICENSE', 'utf8')).toContain('All rights reserved');
 });

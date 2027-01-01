@@ -8,6 +8,7 @@ El sitio se publica en Cloudflare Workers. El motivo está en la [decisión 0009
 | Un commit en otra rama                     | Compila y crea una vista previa, con el enlace en un comentario del PR |
 | Un error de formato, linter, tipos o hooks | Detiene la compilación y no publica                                    |
 | Un sitio sin portada                       | Detiene la compilación y no publica                                    |
+| Una página visible para los buscadores     | Detiene la compilación y no publica                                    |
 | Una dirección que no existe                | Responde 404 con la página de error del sitio                          |
 
 Las direcciones siguen esta forma:
@@ -16,7 +17,7 @@ Las direcciones siguen esta forma:
 - Vista previa de una rama: `https://RAMA-portafolio.jhormamalave.workers.dev`. Siempre muestra el último commit.
 - Vista previa de un despliegue: `https://ID-portafolio.jhormamalave.workers.dev`. No cambia nunca. Es la que enlaza el comentario de Cloudflare en el PR.
 
-Cloudflare pide a los buscadores que no indexen las vistas previas.
+Cloudflare pide a los buscadores que no indexen las vistas previas. En ellas, una dirección que no existe responde 404 con un «Not found» de Cloudflare, no con la página de error del sitio.
 
 ## Ajustes en Cloudflare
 

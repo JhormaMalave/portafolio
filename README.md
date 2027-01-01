@@ -49,4 +49,4 @@ El motivo de este flujo está en la [decisión 0004](docs/decisiones/0004-flujo-
 
 ## Licencia
 
-El código, el diseño, la tipografía y la documentación llevan licencia [MIT](LICENSE). Los textos de `src/content/`, el nombre y los datos del autor, su CV y las imágenes `public/share-*.png` no: tienen todos los derechos reservados. El motivo está en la [decisión 0017](docs/decisiones/0017-licencia.md).
+El código, el diseño, los dibujos, la tipografía y la documentación llevan licencia [MIT](LICENSE). Los textos de `src/content/`, el nombre y los datos del autor, su CV y las imágenes `public/share-*.png` no: tienen todos los derechos reservados. El motivo está en la [decisión 0017](docs/decisiones/0017-licencia.md).

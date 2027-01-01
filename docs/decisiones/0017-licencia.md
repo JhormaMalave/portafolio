@@ -15,7 +15,7 @@ El repositorio es público para que se pueda ver y estudiar. Sin licencia, nadie
   - el nombre y los datos del autor;
   - el CV, cuando exista;
   - las imágenes para compartir, `public/share-*.png`.
-- El [README](../../README.md#licencia) explica el reparto.
+- El [README](../../README.md#licencia) explica el reparto, y un aviso en `src/content/` lo recuerda. `LICENSE` conserva el texto exacto de MIT para que GitHub lo reconozca.
 
 ## Alternativas
 

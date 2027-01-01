@@ -12,7 +12,7 @@
     "build": "astro build",
     "font": "node font/generate.ts",
     "share": "npm run build && node share/generate.ts",
-    "build:cloudflare": "npm run check && npm run test:hooks && npm run build && test -s dist/index.html",
+    "build:cloudflare": "npm run check && npm run test:hooks && npm run build && test -s dist/index.html && npm run test:hidden",
     "preview": "astro preview",
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --write .",
@@ -20,6 +20,7 @@
     "types": "astro check --minimumFailingSeverity warning",
     "check": "npm run format:check && npm run lint && npm run types",
     "test:hooks": "node --test \".claude/hooks/*.test.ts\"",
+    "test:hidden": "test -z \"$(grep -rL 'name=.robots. content=.noindex.' dist --include='*.html')\"",
     "test:font": "node --test \"font/*.test.ts\"",
     "test:content": "node --test \"src/**/*.test.ts\"",
     "test": "npm run test:hooks && npm run test:font && npm run test:content && npm run build && playwright test"
