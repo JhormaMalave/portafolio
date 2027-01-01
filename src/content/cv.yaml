@@ -1,0 +1,128 @@
+# Lo que solo está en el CV, y los trabajos anteriores, que también salen en Proyectos.
+# No nombra a los clientes ni dice para qué empresa fue cada trabajo, por confidencialidad.
+# Número solo para trabajo. Sale en el CV, no en la web.
+phone: +58 412 981 3369
+summary:
+  es: >-
+    Desarrollador full stack centrado en Ruby on Rails, React y TypeScript, con experiencia profesional desde
+    2021. He trabajado en aplicaciones multi-tenant, procesos en segundo plano con Sidekiq y Redis, e
+    integraciones con pasarelas de pago. Rediseñé reportes que cruzaban millones de registros: pasaron de
+    tardar horas a un par de minutos. Mi trabajo ha sido casi siempre en remoto, con empresas de México y Chile.
+    Trabajo con asistentes de IA: defino el alcance, delego y compruebo el resultado.
+  en: >-
+    Full stack developer focused on Ruby on Rails, React and TypeScript, with professional experience since
+    2021. I have worked on multi-tenant applications, background jobs with Sidekiq and Redis, and payment
+    gateway integrations. I redesigned reports that combined millions of records, cutting them from hours to
+    a couple of minutes. I have mostly worked remotely, with companies in Mexico and Chile. I work with AI
+    assistants: I define the scope, delegate and verify the result.
+# Solo lo que el autor domina hoy, no todo lo que ha usado.
+skills:
+  - name: { es: Backend, en: Backend }
+    items:
+      es: Ruby, Ruby on Rails, Sidekiq, Redis, procesos en segundo plano, arquitectura multi-tenant, diseño de API, autenticación, integración con pasarelas de pago
+      en: Ruby, Ruby on Rails, Sidekiq, Redis, background jobs, multi-tenant architecture, API design, authentication, payment gateway integration
+  - name: { es: Frontend, en: Frontend }
+    items:
+      es: React, TypeScript, JavaScript, HTML, CSS, diseño adaptable
+      en: React, TypeScript, JavaScript, HTML, CSS, responsive design
+  - name: { es: Bases de datos, en: Databases }
+    items:
+      es: PostgreSQL, modelado de datos, optimización de consultas, procesamiento por lotes
+      en: PostgreSQL, data modelling, query optimization, batch processing
+  - name: { es: Herramientas, en: Tools }
+    items:
+      es: Git, GitHub, Claude Code, desarrollo asistido por IA
+      en: Git, GitHub, Claude Code, AI-assisted development
+# De la más reciente a la más antigua.
+education:
+  - title:
+      es: Ingeniero en Informática
+      en: Computer Engineering degree (Ingeniero en Informática)
+    school:
+      es: Universidad Politécnica Territorial del Estado Trujillo «Mario Briceño Iragorry» (UPTT), Venezuela
+      en: Universidad Politécnica Territorial del Estado Trujillo “Mario Briceño Iragorry” (UPTT), Venezuela
+    start: 2018
+    end: 2022
+  - title:
+      es: Desarrollador de Aplicaciones
+      en: Application Development studies (Desarrollador de Aplicaciones)
+    school:
+      es: Universidad Politécnica Territorial del Estado Trujillo «Mario Briceño Iragorry» (UPTT), Venezuela
+      en: Universidad Politécnica Territorial del Estado Trujillo “Mario Briceño Iragorry” (UPTT), Venezuela
+    start: 2018
+    end: 2021
+  - title:
+      es: Técnico Superior en Informática
+      en: Higher Technical Degree in Computing (Técnico Superior en Informática)
+    school:
+      es: Universidad Politécnica Territorial del Estado Trujillo «Mario Briceño Iragorry» (UPTT), Venezuela
+      en: Universidad Politécnica Territorial del Estado Trujillo “Mario Briceño Iragorry” (UPTT), Venezuela
+    start: 2015
+    end: 2018
+languages:
+  es: Español (nativo), inglés (intermedio, B1)
+  en: Spanish (native), English (intermediate, B1)
+# Los mismos casos que en Proyectos, contados para un CV: primero lo conseguido.
+featured:
+  - title:
+      es: Optimización de reportes
+      en: Report optimization
+    points:
+      - es: Reduje de horas a un par de minutos la generación de reportes que cruzan millones de registros.
+        en: Cut the generation of reports that combine millions of records from hours to a couple of minutes.
+      - es: Rediseñé el proceso con muchas menos consultas a la base de datos, grafos y tablas hash en memoria, y trabajo por lotes.
+        en: Redesigned the process with far fewer database queries, in-memory graphs and hash tables, and batch processing.
+    stack:
+      es: Ruby on Rails, React
+      en: Ruby on Rails, React
+  - title:
+      es: Gestión de clientes y solicitudes
+      en: Customer and request management
+    points:
+      - es: Detecté que la planificación no distinguía entre cliente y usuario, lo que impedía seguir la actividad de los clientes sin cuenta.
+        en: Found that the planning did not separate customers from users, which made it impossible to track the activity of customers without an account.
+      - es: Propuse y programé cambios en la experiencia de uso para gestionar solicitudes.
+        en: Proposed and built changes to the user experience for managing requests.
+    stack:
+      es: Modelado de datos, experiencia de uso
+      en: Data modelling, user experience
+  - title:
+      es: Portafolio personal
+      en: Personal portfolio
+    points:
+      - es: Dirigí la construcción con IA de un sitio bilingüe y accesible, con alcance por fases, pruebas automáticas y la revisión de cada cambio por otra sesión de IA.
+        en: Directed the AI-assisted build of a bilingual, accessible site, with phased scope, automated tests and a separate AI session reviewing every change.
+      - es: Obtiene 100 en rendimiento, accesibilidad y buenas prácticas en Lighthouse.
+        en: Scores 100 for performance, accessibility and best practices in Lighthouse.
+    stack:
+      es: TypeScript, React, Astro, Claude Code
+      en: TypeScript, React, Astro, Claude Code
+    link: https://github.com/JhormaMalave/portafolio
+earlier:
+  - title:
+      es: Plataforma de negocios y eventos locales
+      en: Local business and events platform
+    text:
+      es: Ubicación de los negocios en un mapa, suscripciones, pagos en línea, cartelera de eventos y diseño de la base de datos.
+      en: Business locations on a map, subscriptions, online payments, event listings and database design.
+    stack:
+      es: Ruby on Rails, React, PostgreSQL
+      en: Ruby on Rails, React, PostgreSQL
+  - title:
+      es: Sistema de inventario
+      en: Inventory system
+    text:
+      es: Módulo de reclamos y atención al cliente, reportes e importación de datos con Excel, y mejoras en productos y distribución.
+      en: Complaints and customer service module, Excel reports and data imports, and improvements to products and distribution.
+    stack:
+      es: Ruby on Rails, MySQL
+      en: Ruby on Rails, MySQL
+  - title:
+      es: Buscador de información médica (hackatón, 2022)
+      en: Medical information finder (hackathon, 2022)
+    text:
+      es: Ayuda a encontrar especialistas, medicamentos y centros médicos. Me encargué de la API, la autenticación, los filtros y la base de datos.
+      en: Helps people find specialists, medicines and medical centres. I built the API, authentication, filters and database.
+    stack:
+      es: Ruby on Rails, React, PostgreSQL
+      en: Ruby on Rails, React, PostgreSQL

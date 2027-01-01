@@ -7,7 +7,15 @@ export async function readProfile() {
   checkFiles(join(process.cwd(), 'src/content'));
   const entry = await getEntry('profile', 'profile');
   if (!entry) throw new Error('Falta src/content/profile.yaml');
-  checkCv(join(process.cwd(), 'public'), entry.data.cv);
+  // Al generar los PDF todavía pueden faltar.
+  if (process.env['PRINT_CV'] !== 'true') checkCv(join(process.cwd(), 'public'), entry.data.cv);
+  return entry.data;
+}
+
+/** Lo que solo está en el CV, y los trabajos anteriores que también muestra Proyectos. */
+export async function readCv() {
+  const entry = await getEntry('cv', 'cv');
+  if (!entry) throw new Error('Falta src/content/cv.yaml');
   return entry.data;
 }
 

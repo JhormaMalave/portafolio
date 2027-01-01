@@ -6,7 +6,7 @@ Un portafolio web en español e inglés, con aspecto de ordenador antiguo y nave
 
 ## Por qué
 
-Su autor programa en Ruby on Rails y en JavaScript con React, y con la IA escribe cada vez menos código a mano. Un portafolio que solo enseñe código ya no refleja ese trabajo. Este debe mostrar cuatro capacidades:
+Su autor programa en Ruby on Rails, React y TypeScript, y con la IA escribe cada vez menos código a mano. Un portafolio que solo enseñe código ya no refleja ese trabajo. Este debe mostrar cuatro capacidades:
 
 | Capacidad | Dónde se ve                                                  |
 | --------- | ------------------------------------------------------------ |
@@ -26,7 +26,7 @@ Su autor programa en Ruby on Rails y en JavaScript con React, y con la IA escrib
 - **Nombre:** Jhorma Malave.
 - **Cargo:** desarrollador full stack.
 - **Experiencia:** desde 2021, casi siempre en remoto, para empresas de México y Chile. También presencial en Caracas, donde vive.
-- **Tecnologías:** Ruby on Rails, JavaScript y React; también Vue y NestJS.
+- **Tecnologías:** Ruby on Rails, React y TypeScript. Solo se destacan las que el autor domina hoy.
 
 El tono es descriptivo: hechos, sin adjetivos. Los casos no nombran a la empresa ni al cliente, y no incluyen detalles internos.
 
@@ -34,7 +34,7 @@ El tono es descriptivo: hechos, sin adjetivos. Los casos no nombran a la empresa
 
 - La nostalgia es el marco, nunca un obstáculo. Nadie tiene que escribir comandos, arrastrar ventanas ni hacer doble clic para navegar.
 - El menú usa palabras normales, como «Proyectos» y «Contacto».
-- El contacto está siempre visible, y el CV en cuanto exista ([decisión 0014](decisiones/0014-reparto-de-paginas.md)).
+- El contacto está siempre visible, y el CV también ([decisión 0014](decisiones/0014-reparto-de-paginas.md)).
 - La letra pixelada se reserva para títulos y detalles. Los textos largos usan una tipografía legible.
 - En móvil hay una sola columna.
 - Se cumple el contraste WCAG AA, todo funciona con teclado y se respeta `prefers-reduced-motion`.
@@ -48,7 +48,4 @@ El tono es descriptivo: hechos, sin adjetivos. Los casos no nombran a la empresa
 
 ## Pendiente de definir
 
-| Dato                                    | Se necesita en |
-| --------------------------------------- | -------------- |
-| CV en PDF y otros enlaces de contacto   | Fase 6         |
-| Confirmar un proyecto con Rails y React | Fase 6         |
+Ahora no falta ningún dato.

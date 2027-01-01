@@ -28,7 +28,7 @@ test.describe('menú', () => {
       await expect(links.filter({ hasText: pages.contact })).toBeInViewport({ ratio: 1 });
       if (CV) {
         await expect(links.last()).toBeInViewport({ ratio: 1 });
-        await expect(links.last()).toHaveAttribute('href', CV);
+        await expect(links.last()).toHaveAttribute('href', CV[language]);
       }
     });
   }
@@ -275,7 +275,7 @@ test('los estilos de una página ganan a los comunes', async ({ page, isMobile }
   for (const id of ['contact', 'explore']) {
     const { left, bottom } = await box(id);
     expect(left, `${id} va a la derecha de Inicio`).toBeGreaterThan(home.right);
-    expect(bottom, `${id} no baja más que Inicio`).toBeLessThan(home.bottom);
+    expect(bottom, `${id} no baja más que Inicio`).toBeLessThan(home.bottom + 1);
   }
   expect((await box('career')).left, 'Trayectoria va escalonada').toBeGreaterThan(home.left + 150);
 });

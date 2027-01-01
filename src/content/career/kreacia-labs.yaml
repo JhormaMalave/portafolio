@@ -1,6 +1,12 @@
 company: Kreacia Labs
+role:
+  es: Desarrollador full stack
+  en: Full stack developer
 location:
   es: México, en remoto
   en: Mexico, remote
 start: 2021-03
 end: 2022-11
+stack:
+  es: Ruby on Rails, React
+  en: Ruby on Rails, React

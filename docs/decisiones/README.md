@@ -22,6 +22,7 @@ Un archivo por decisión. Si una decisión cambia, no se reescribe: se crea otra
 | [0016](0016-terminal.md)                | Terminal con React, en su propia página                         | Aceptada                     |
 | [0017](0017-licencia.md)                | MIT para el código, derechos reservados para el contenido       | Aceptada                     |
 | [0018](0018-lanzamiento.md)             | Lanzamiento sin buscadores y con la dirección actual            | Aceptada                     |
+| [0019](0019-cv-generado.md)             | El CV se genera desde el contenido del sitio                    | Aceptada                     |
 
 ## Formato
 

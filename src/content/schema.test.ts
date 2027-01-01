@@ -13,7 +13,7 @@ import {
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { after, before, describe, test } from 'node:test';
-import { job, profile, project, work } from './schema.ts';
+import { cv, job, profile, project, work } from './schema.ts';
 
 const root = resolve(import.meta.dirname, '../..');
 const REPORTS = 'src/content/projects/reportes.yaml';
@@ -63,7 +63,7 @@ describe('esquema de un proyecto', () => {
 });
 
 const phrase = { es: 'Hola', en: 'Hello' };
-const JOB = { company: 'X', location: phrase, start: '2022-11' };
+const JOB = { company: 'X', role: phrase, location: phrase, start: '2022-11', stack: phrase };
 const STEP = { title: phrase, text: phrase, evidence: phrase, link: 'https://example.com' };
 const PROFILE = {
   name: 'X',
@@ -73,6 +73,7 @@ const PROFILE = {
   experience: phrase,
   workMode: phrase,
   city: 'X',
+  country: 'X',
   timeZone: 'America/Caracas',
   email: 'x@example.com',
   github: 'https://github.com/x',
@@ -88,7 +89,7 @@ describe('perfil, empleos y forma de trabajar', () => {
   };
   const PHRASES = {
     profile: ['role', 'description', 'bio', 'experience', 'workMode'],
-    job: ['location'],
+    job: ['role', 'location'],
     step: ['title', 'text', 'evidence'],
     work: ['intro'],
   };
@@ -106,6 +107,9 @@ describe('perfil, empleos y forma de trabajar', () => {
   test('rechaza direcciones, correos, zonas horarias y fechas incorrectas', () => {
     assert.ok(!accepts.profile({ email: 'x' }));
     assert.ok(!accepts.profile({ github: 'github.com/x' }));
+    assert.ok(accepts.profile({ linkedin: 'https://www.linkedin.com/in/x/' }));
+    for (const linkedin of ['https://example.com/in/x/', 'https://notlinkedin.com/in/x/'])
+      assert.ok(!accepts.profile({ linkedin }), linkedin);
     assert.ok(!accepts.profile({ timeZone: 'America/Karakas' }));
     assert.ok(!accepts.step({ link: 'example.com' }));
     assert.ok(!accepts.work({ steps: [] }));
@@ -114,9 +118,36 @@ describe('perfil, empleos y forma de trabajar', () => {
     assert.ok(accepts.job({ end: '2023-04' }));
   });
   test('el CV es opcional, y si está debe ser un PDF del propio sitio', () => {
-    assert.ok(accepts.profile({ cv: '/cv.pdf' }));
-    assert.ok(!accepts.profile({ cv: 'https://example.com/cv.pdf' }));
-    assert.ok(!accepts.profile({ cv: '/cv.docx' }));
+    assert.ok(accepts.profile({ cv: { es: '/a.pdf', en: '/b.pdf' } }));
+    assert.ok(!accepts.profile({ cv: { es: 'https://example.com/a.pdf', en: '/b.pdf' } }));
+    assert.ok(!accepts.profile({ cv: { es: '/a.docx', en: '/b.pdf' } }));
+    assert.ok(!accepts.profile({ cv: { es: '/a.pdf' } }), 'falta un idioma');
+  });
+});
+
+describe('cv', () => {
+  const STUDY = { title: phrase, school: phrase, start: 2018, end: 2022 };
+  const CV = {
+    phone: '+58 400 000 0000',
+    summary: phrase,
+    skills: [{ name: phrase, items: phrase }],
+    featured: [{ title: phrase, points: [phrase], stack: phrase }],
+    earlier: [{ title: phrase, text: phrase, stack: phrase }],
+    education: [STUDY],
+    languages: phrase,
+  };
+  const accepts = (changes: object) => cv.safeParse({ ...CV, ...changes }).success;
+
+  test('acepta datos completos y exige cada sección', () => {
+    assert.ok(accepts({}));
+    for (const section of Object.keys(CV))
+      assert.ok(!accepts({ [section]: undefined }), `falta ${section}`);
+  });
+  test('rechaza textos sin traducir y años imposibles', () => {
+    assert.ok(!accepts({ summary: { es: 'Hola', en: 'Hola' } }));
+    assert.ok(!accepts({ phone: '0400 000 0000' }), 'sin prefijo internacional');
+    assert.ok(!accepts({ education: [{ ...STUDY, end: 2017 }] }));
+    assert.ok(!accepts({ education: [{ ...STUDY, start: 18 }] }));
   });
 });
 
@@ -143,7 +174,8 @@ describe('la compilación', () => {
   };
   const read = (file: string) => readFileSync(join(root, file), 'utf8');
   /** El perfil con otro CV, tenga ya uno o no. */
-  const withCv = (cv: string) => `${read(PROFILE_PATH).replace(/^cv: .*\n/m, '')}\ncv: ${cv}\n`;
+  const withCv = (cv: string) =>
+    `${read(PROFILE_PATH).replace(/^cv:\n(?: .*\n)+/m, '')}\ncv:\n  es: ${cv}\n  en: ${cv}\n`;
   const mustFail = (file: string, text: string, reason: RegExp) => {
     const { status, output } = buildSite(file, text);
     assert.notEqual(status, 0, 'la compilación debía fallar');

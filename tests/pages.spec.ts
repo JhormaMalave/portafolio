@@ -3,7 +3,16 @@ import { existsSync, readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { loadGlyphs } from '../font/generate.ts';
 import { LANGUAGES, PAGES, PATHS, TEXTS } from '../src/i18n/languages.ts';
-import { readField, EMAIL, CV, COMPANIES, EVIDENCE, singleLine } from './content.ts';
+import {
+  earlierTitles,
+  LINKEDIN,
+  readField,
+  EMAIL,
+  CV,
+  COMPANIES,
+  EVIDENCE,
+  singleLine,
+} from './content.ts';
 import { openPage } from './open-page.ts';
 
 const MODES = [
@@ -145,7 +154,7 @@ test.describe('portada', () => {
         page.getByRole('heading', { level: 1, name: 'Jhorma Malave', exact: true }),
         page.getByText(role, { exact: true }),
         page.getByText(experience),
-        page.getByText(/Ruby on Rails, JavaScript/),
+        page.getByText(/Ruby on Rails, React/),
         page.getByRole('banner').getByRole('link', { name: TEXTS[language].pages.contact }),
       ]) {
         await expect(locator).toBeInViewport({ ratio: 1 });
@@ -166,7 +175,16 @@ test.describe('portada', () => {
         `mailto:${EMAIL}`,
       );
       await expect(contact.getByRole('link', { name: 'GitHub' })).toBeVisible();
+      await expect(contact.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute(
+        'href',
+        LINKEDIN,
+      );
       await expect(contact.getByRole('link', { name: downloadCv })).toHaveCount(CV ? 1 : 0);
+      if (CV)
+        await expect(contact.getByRole('link', { name: downloadCv })).toHaveAttribute(
+          'href',
+          CV[language],
+        );
 
       const main = page.getByRole('main');
       await expect(main.getByRole('link', { name: seeProjects })).toHaveAttribute(
@@ -205,7 +223,7 @@ test.describe('proyectos', () => {
       await page.goto(PATHS.projects[language]);
       const { problem, contribution, result, stack } = TEXTS[language];
       const links = page.locator('#projects').getByRole('link');
-      const cases = page.locator('.case');
+      const cases = page.locator('.case:has(dl)');
       expect(await links.count()).toBeGreaterThan(1);
       expect(await cases.count()).toBe(await links.count());
       for (const link of await links.all()) {
@@ -224,6 +242,10 @@ test.describe('proyectos', () => {
         expect((await caseItem.locator('dd').allInnerTexts()).map(singleLine)).toEqual(expected);
         expect(name).toBe(readField(id, 'title', language));
       }
+      const earlier = page.getByRole('region', { name: TEXTS[language].earlier });
+      const titles = earlierTitles(language);
+      expect(titles.length).toBeGreaterThan(1);
+      await expect(earlier.getByRole('heading', { level: 3 })).toHaveText(titles);
     });
   }
 });

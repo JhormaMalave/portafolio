@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { LANGUAGES, PAGES, PATHS, TEXTS } from '../src/i18n/languages.ts';
+import { CV, PHONE } from './content.ts';
 import { openPage } from './open-page.ts';
 
 const SITE = 'https://portafolio.jhormamalave.workers.dev';
@@ -75,6 +76,32 @@ test('la imagen para compartir y el icono existen', async ({ request }) => {
   }
   const icon = await request.get('/favicon.svg');
   expect(icon.headers()['content-type']).toContain('image/svg+xml');
+});
+
+test('el CV está en los dos idiomas, ocupa dos páginas como mucho y no se publica su plantilla', async ({
+  request,
+}) => {
+  const files = [];
+  for (const language of LANGUAGES) {
+    const response = await request.get(CV?.[language] ?? '/sin-cv/');
+    expect(response.headers()['content-type']).toContain('application/pdf');
+    const pdf = (await response.body()).toString('latin1');
+    expect(pdf.startsWith('%PDF-')).toBe(true);
+    expect(pdf).toContain(`/Lang (${language})`);
+    expect(Number(/\/Count (\d+)/.exec(pdf)?.[1])).toBeLessThanOrEqual(2);
+    files.push(pdf);
+    expect((await request.get(`/print-cv/${language}/`)).status()).toBe(404);
+  }
+  expect(new Set(files).size).toBe(LANGUAGES.length);
+});
+
+test('el teléfono del CV no sale en ninguna página', async ({ request }) => {
+  const digits = PHONE.replace(/\D/g, '').slice(-7);
+  expect(digits).toMatch(/^\d{7}$/);
+  for (const { path } of ALL) {
+    const html = await (await request.get(path)).text();
+    expect(html.replace(/[\s-]/g, ''), path).not.toContain(digits);
+  }
 });
 
 test('el mapa del sitio tiene todas las páginas en los dos idiomas, y todas existen', async ({

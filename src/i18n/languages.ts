@@ -41,6 +41,7 @@ interface Texts {
   seeWork: string;
   career: string;
   projectsIntro: string;
+  earlier: string;
   problem: string;
   contribution: string;
   result: string;
@@ -75,7 +76,7 @@ export const TEXTS: Record<Language, Texts> = {
     descriptions: {
       projects: 'Casos reales contados con su problema, lo que hice y el resultado.',
       work: 'Cómo construyo con IA: qué defino, qué delego, cómo lo compruebo y quién decide. Cada paso enlaza a su prueba.',
-      contact: 'Mi correo, mi GitHub y la hora que es donde estoy.',
+      contact: 'Mi correo, mi CV, mi LinkedIn, mi GitHub y la hora que es donde estoy.',
       terminal:
         'Un extra para curiosear: lo mismo que cuentan las demás páginas, con comandos o botones.',
     },
@@ -93,6 +94,7 @@ export const TEXTS: Record<Language, Texts> = {
     seeWork: 'Ver cómo trabajo',
     career: 'Trayectoria',
     projectsIntro: 'Casos reales, con el problema, lo que hice y el resultado.',
+    earlier: 'Antes también hice',
     problem: 'Problema',
     contribution: 'Qué hice',
     result: 'Resultado',
@@ -128,7 +130,7 @@ export const TEXTS: Record<Language, Texts> = {
     descriptions: {
       projects: 'Real cases, each with its problem, what I did and the result.',
       work: 'How I build with AI: what I define, what I delegate, how I verify it and who decides. Each step links to its evidence.',
-      contact: 'My email, my GitHub and the time where I am.',
+      contact: 'My email, CV, LinkedIn and GitHub, and the time where I am.',
       terminal:
         'An extra for the curious: the same as the other pages, through commands or buttons.',
     },
@@ -146,6 +148,7 @@ export const TEXTS: Record<Language, Texts> = {
     seeWork: 'See how I work',
     career: 'Career',
     projectsIntro: 'Real cases, with the problem, what I did and the result.',
+    earlier: 'Earlier work',
     problem: 'Problem',
     contribution: 'What I did',
     result: 'Result',

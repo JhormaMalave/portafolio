@@ -1,6 +1,12 @@
 company: KS2
+role:
+  es: Desarrollador full stack
+  en: Full stack developer
 location:
   es: Caracas, presencial
   en: Caracas, on-site
 start: 2022-11
 end: 2023-04
+stack:
+  es: Vue, NestJS
+  en: Vue, NestJS

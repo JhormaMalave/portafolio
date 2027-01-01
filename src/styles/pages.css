@@ -27,13 +27,16 @@
 }
 
 /* Trayectoria */
-.jobs li {
+.jobs li,
+.earlier li {
   padding: 0.625rem 0.75rem;
 }
-.jobs li + li {
+.jobs li + li,
+.earlier li + li {
   border-top: 1px dotted var(--border);
 }
-.jobs h3 {
+.jobs h3,
+.earlier h3 {
   font: 700 1rem/1.5 var(--font-text);
 }
 .jobs p {
@@ -169,7 +172,7 @@
   .home {
     grid-row: 1 / span 2;
     grid-column: 1 / 9;
-    align-self: start;
+    align-self: stretch; /* Termina a la par que la columna derecha, mida lo que mida el texto. */
   }
   .contact,
   .explore {
@@ -177,7 +180,7 @@
     align-self: start;
   }
   .contact {
-    margin-top: 3rem;
+    margin-top: 1rem;
   }
   .career {
     grid-column: 3 / -1;

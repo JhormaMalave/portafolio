@@ -7,8 +7,11 @@ const read = (file: string) => readFileSync(`${FOLDER}/${file}`, 'utf8');
 export const singleLine = (text: string) => text.replace(/\s+/g, ' ').trim();
 
 const profile = read('profile.yaml');
-/** Ruta del CV, o `undefined` mientras no haya. */
-export const CV = /^cv: (\S+)/m.exec(profile)?.[1];
+/** Ruta del CV en cada idioma, o `undefined` mientras no haya. */
+const cvPaths = /^cv:\n {2}es: (\S+)\n {2}en: (\S+)/m.exec(profile);
+export const CV: Record<Language, string> | undefined = cvPaths
+  ? { es: cvPaths[1] ?? '', en: cvPaths[2] ?? '' }
+  : undefined;
 export const EMAIL = /^email: (\S+)/m.exec(profile)?.[1] ?? '';
 
 export const COMPANIES = readdirSync(`${FOLDER}/career`).map((file) => {
@@ -30,3 +33,18 @@ export const EVIDENCE = [
     /link: https:\/\/github\.com\/[^/]+\/[^/]+\/(?:blob|tree)\/main\/(\S+)/g,
   ),
 ].map(([, path = '']) => path);
+
+/** Teléfono del CV, que no debe salir en la web. */
+export const PHONE = /^phone: (.+)/m.exec(read('cv.yaml'))?.[1] ?? '';
+
+export const LINKEDIN = /^linkedin: (\S+)/m.exec(profile)?.[1] ?? '';
+
+/** Título de cada trabajo anterior, en un idioma. */
+export function earlierTitles(language: Language): string[] {
+  const block =
+    read('cv.yaml')
+      .split(/^earlier:\n/m)[1]
+      ?.split(/^\S/m)[0] ?? '';
+  const titles = block.matchAll(/- title:\n {6}es: (.+)\n {6}en: (.+)/g);
+  return [...titles].map(([, es = '', en = '']) => ({ es, en })[language]);
+}

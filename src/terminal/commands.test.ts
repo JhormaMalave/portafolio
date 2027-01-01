@@ -88,6 +88,13 @@ describe('los comandos', () => {
     assert.equal(lines.at(-1)?.href, '/cv.pdf');
   });
 
+  test('contacto solo ofrece LinkedIn si existe', () => {
+    assert.doesNotMatch(answer('contacto'), /LinkedIn/);
+    const linkedin = 'https://www.linkedin.com/in/ada/';
+    const { lines } = execute('contacto', { ...spanish, linkedin });
+    assert.ok(lines.some(({ text, href }) => text === 'LinkedIn' && href === linkedin));
+  });
+
   test('lo desconocido se repite tal cual y sugiere la ayuda', () => {
     assert.equal(answer(' <b>Hola</b> '), 'No conozco «<b>Hola</b>». Prueba con: ayuda');
     // Nombres que todo objeto de JavaScript trae de serie.

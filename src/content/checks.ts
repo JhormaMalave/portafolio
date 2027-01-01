@@ -3,7 +3,7 @@ import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Language } from '../i18n/languages.ts';
 
-const KNOWN = /^((profile|work)\.yaml|(projects|career)\/[^/]+\.yaml|[^/]+\.ts|LICENSE)$/;
+const KNOWN = /^((profile|work|cv)\.yaml|(projects|career)\/[^/]+\.yaml|[^/]+\.ts|LICENSE)$/;
 
 /** Astro ignora sin avisar lo que no encaja en su patrón, por ejemplo un `.yml`. */
 export function checkFiles(folder: string): void {
@@ -45,8 +45,10 @@ export function checkJobs(jobs: Job[], today = new Date()): void {
   if (future) throw new Error(`«${future.company}» tiene una fecha futura`);
 }
 
-export function checkCv(publicFolder: string, cv?: string): void {
-  if (cv && !existsSync(join(publicFolder, cv))) throw new Error(`El CV no existe: public${cv}`);
+export function checkCv(publicFolder: string, cv?: Record<Language, string>): void {
+  for (const path of Object.values(cv ?? {})) {
+    if (!existsSync(join(publicFolder, path))) throw new Error(`El CV no existe: public${path}`);
+  }
 }
 
 /** «Abril de 2023 – hoy» o «April 2023 – present». */

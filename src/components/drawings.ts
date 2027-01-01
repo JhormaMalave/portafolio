@@ -94,3 +94,15 @@ export const prompt = `
 #pppppppppp#
 ############
 `;
+
+export const badge = `
+############
+#pppppppppp#
+#pp##pppppp#
+#pp##pp###p#
+#pppppppppp#
+#p####p###p#
+#p####ppppp#
+#pppppppppp#
+############
+`;

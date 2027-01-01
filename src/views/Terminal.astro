@@ -21,7 +21,8 @@ const data: TerminalData = {
   bio: profile.bio[language],
   email: profile.email,
   github: profile.github,
-  cv: profile.cv,
+  linkedin: profile.linkedin,
+  cv: profile.cv?.[language],
   projects: (await readProjects()).map(({ id, title, problem, contribution, result }) => ({
     title: title[language],
     problem: problem[language],

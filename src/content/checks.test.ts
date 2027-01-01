@@ -32,8 +32,8 @@ describe('archivos', () => {
   test('el CV debe existir', () => {
     create('cv.pdf');
     checkCv(folder);
-    checkCv(folder, '/cv.pdf');
-    assert.throws(() => checkCv(folder, '/otro.pdf'), /otro\.pdf/);
+    checkCv(folder, { es: '/cv.pdf', en: '/cv.pdf' });
+    assert.throws(() => checkCv(folder, { es: '/cv.pdf', en: '/otro.pdf' }), /otro\.pdf/);
   });
 });
 

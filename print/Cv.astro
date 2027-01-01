@@ -1,0 +1,195 @@
+---
+// El CV que se imprime en PDF. Una columna, texto normal y títulos habituales: así lo leen bien
+// también los programas. Solo existe al ejecutar `npm run cv`.
+import { period } from '../src/content/checks';
+import { readCareer, readCv, readProfile } from '../src/content/queries';
+import { LANGUAGES, TEXTS, type Language } from '../src/i18n/languages';
+
+export function getStaticPaths() {
+  return LANGUAGES.map((language) => ({ params: { language } }));
+}
+
+const HEADINGS = {
+  es: {
+    summary: 'Resumen profesional',
+    skills: 'Habilidades técnicas',
+    experience: 'Experiencia laboral',
+    projects: 'Proyectos destacados',
+    earlier: 'Otros proyectos',
+    education: 'Educación',
+    languages: 'Idiomas',
+    technologies: 'Tecnologías',
+  },
+  en: {
+    summary: 'Professional summary',
+    skills: 'Technical skills',
+    experience: 'Work experience',
+    projects: 'Selected projects',
+    earlier: 'Other projects',
+    education: 'Education',
+    languages: 'Languages',
+    technologies: 'Technologies',
+  },
+};
+
+const language = Astro.params.language as Language;
+const headings = HEADINGS[language];
+const profile = await readProfile();
+const cv = await readCv();
+const jobs = await readCareer();
+const site = Astro.site?.href ?? '';
+const contact = [cv.phone, profile.email, profile.linkedin, profile.github, site].filter(
+  (item) => item !== undefined,
+);
+/** En un CV se escribe «actualidad»; en la web queda más natural «hoy». */
+const dates = (start: string, end?: string) =>
+  period(language, start, end).replace(/hoy$/, 'actualidad');
+const hrefFor = (item: string) => {
+  if (item.startsWith('+')) return `tel:${item.replaceAll(' ', '')}`;
+  return item.includes('@') ? `mailto:${item}` : item;
+};
+const plain = (url: string) => url.replace(/^https:\/\/(www\.)?|\/$/g, '');
+---
+
+<!doctype html>
+<html lang={language}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>{`${profile.name} - ${profile.role[language]} - ${TEXTS[language].cv}`}</title>
+    <meta name="file" content={profile.cv?.[language]} />
+  </head>
+  <body>
+    <h1>{profile.name}</h1>
+    <p class="role">{profile.role[language]}</p>
+    <p>
+      {profile.city}, {profile.country}
+    </p>
+    <p>
+      {contact.map((item, i) => (
+        <Fragment>
+          {i > 0 && ' | '}
+          <a href={hrefFor(item)}>{plain(item)}</a>
+        </Fragment>
+      ))}
+    </p>
+
+    <h2>{headings.summary}</h2>
+    <p>{cv.summary[language]}</p>
+
+    <h2>{headings.skills}</h2>
+    {cv.skills.map(({ name, items }) => (
+      <p>
+        <strong>{name[language]}:</strong> {items[language]}
+      </p>
+    ))}
+
+    <h2>{headings.experience}</h2>
+    {jobs.map(({ company, role, location, start, end, stack }) => (
+      <section>
+        <h3>
+          {role[language]}, {company}
+        </h3>
+        <p>
+          {location[language]} | {dates(start, end)}
+        </p>
+        <p>
+          {headings.technologies}: {stack[language]}
+        </p>
+      </section>
+    ))}
+
+    <h2>{headings.projects}</h2>
+    {cv.featured.map(({ title, points, stack, link }) => (
+      <section>
+        <h3>{title[language]}</h3>
+        <ul>
+          {points.map((point) => (
+            <li>{point[language]}</li>
+          ))}
+        </ul>
+        <p>
+          {headings.technologies}: {stack[language]}
+        </p>
+        {link && (
+          <p>
+            <a href={link}>{plain(link)}</a>
+          </p>
+        )}
+      </section>
+    ))}
+
+    <h2>{headings.earlier}</h2>
+    {cv.earlier.map(({ title, text, stack }) => (
+      <section>
+        <h3>{title[language]}</h3>
+        <p>{text[language]}</p>
+        <p>
+          {headings.technologies}: {stack[language]}
+        </p>
+      </section>
+    ))}
+
+    <h2>{headings.education}</h2>
+    {cv.education.map(({ title, school, start, end }) => (
+      <section>
+        <h3>{title[language]}</h3>
+        <p>
+          {school[language]} | {start} – {end}
+        </p>
+      </section>
+    ))}
+
+    <h2>{headings.languages}</h2>
+    <p>{cv.languages[language]}</p>
+  </body>
+</html>
+
+<style is:global>
+  @page {
+    size: letter;
+    margin: 0.65in 0.75in;
+  }
+  * {
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    color: #1a1a1a;
+    font:
+      10pt/1.42 Arial,
+      Helvetica,
+      'Liberation Sans',
+      sans-serif;
+  }
+  h1 {
+    font-size: 21pt;
+    line-height: 1.2;
+  }
+  .role {
+    margin-bottom: 3pt;
+    font-size: 12pt;
+  }
+  h2 {
+    margin: 11pt 0 5pt;
+    padding-bottom: 2pt;
+    color: #6f2b1e;
+    font-size: 12pt;
+    border-bottom: 0.75pt solid #6f2b1e;
+    break-after: avoid;
+  }
+  h3 {
+    font-size: 10pt;
+  }
+  section {
+    margin-bottom: 6pt;
+    break-inside: avoid;
+  }
+  ul {
+    padding-left: 13pt;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+</style>

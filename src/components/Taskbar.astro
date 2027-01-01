@@ -29,7 +29,7 @@ const { cv } = await readProfile();
       ))}
       {cv && (
         <li>
-          <a class="button" href={cv}>
+          <a class="button" href={cv[language]}>
             {texts.cv}
           </a>
         </li>
