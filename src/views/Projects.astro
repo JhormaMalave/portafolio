@@ -1,0 +1,58 @@
+---
+import { folder } from '../components/drawings';
+import Pixel from '../components/Pixel.astro';
+import Window from '../components/Window.astro';
+import { readProjects } from '../content/queries';
+import { TEXTS, type Language } from '../i18n/languages';
+
+interface Props {
+  language: Language;
+}
+const { language } = Astro.props;
+const texts = TEXTS[language];
+const projects = await readProjects();
+---
+
+<Window id="projects" title={texts.pages.projects} level="h1" class="index">
+  <p class="intro">{texts.projectsIntro}</p>
+  <ul class="file-list sheet">
+    {projects.map(({ id, title, summary }) => (
+      <li>
+        <Pixel drawing={folder} scale={3} />
+        <p class="file-name">
+          <a href={`#${id}`}>{title[language]}</a>
+        </p>
+        <p>{summary[language]}</p>
+      </li>
+    ))}
+  </ul>
+</Window>
+
+{projects.map(({ id, status, title, problem, contribution, result, stack, link }) => (
+  <Window {id} title={title[language]} class="case">
+    {status === 'draft' && <p class="draft-tag">{texts.draft}</p>}
+    <dl class="case-facts sheet">
+      <div>
+        <dt>{texts.problem}</dt>
+        <dd>{problem[language]}</dd>
+      </div>
+      <div>
+        <dt>{texts.contribution}</dt>
+        <dd>{contribution[language]}</dd>
+      </div>
+      <div>
+        <dt>{texts.result}</dt>
+        <dd>{result[language]}</dd>
+      </div>
+      <div>
+        <dt>{texts.stack}</dt>
+        <dd>{stack[language]}</dd>
+      </div>
+    </dl>
+    {link && (
+      <p class="footer-link">
+        <a href={link.url}>{link.text[language]}</a>
+      </p>
+    )}
+  </Window>
+))}

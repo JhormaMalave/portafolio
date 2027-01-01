@@ -1,31 +1,31 @@
 ---
 // Cloudflare sirve esta página para cualquier dirección que no exista, sin saber el idioma de
 // quien la visita. Por eso lleva los dos.
-import Ventana from '../components/Ventana.astro';
-import { leerPerfil } from '../contenido/leer';
-import { IDIOMAS, RUTAS, TEXTOS } from '../i18n/idiomas';
+import Window from '../components/Window.astro';
+import { readProfile } from '../content/queries';
+import { LANGUAGES, PATHS, TEXTS } from '../i18n/languages';
 import Base from '../layouts/Base.astro';
 
-const { nombre } = await leerPerfil();
+const { name } = await readProfile();
 ---
 
-<Base idioma="es" titulo={`404 · ${nombre}`}>
-  {IDIOMAS.map((idioma, i) => (
-    <Ventana
-      id={`error-${idioma}`}
-      titulo={TEXTOS[idioma].noExiste}
-      nivel={i === 0 ? 'h1' : 'h2'}
-      lang={idioma}
+<Base language="es" title={`404 · ${name}`}>
+  {LANGUAGES.map((language, i) => (
+    <Window
+      id={`error-${language}`}
+      title={TEXTS[language].notFound}
+      level={i === 0 ? 'h1' : 'h2'}
+      lang={language}
     >
-      <p>{TEXTOS[idioma].noExisteDetalle}</p>
-      <ul class="enlaces hoja">
+      <p>{TEXTS[language].notFoundDetail}</p>
+      <ul class="links sheet">
         <li>
-          <a href={RUTAS.inicio[idioma]}>{TEXTOS[idioma].volver}</a>
+          <a href={PATHS.home[language]}>{TEXTS[language].goHome}</a>
         </li>
         <li>
-          <a href={RUTAS.proyectos[idioma]}>{TEXTOS[idioma].verProyectos}</a>
+          <a href={PATHS.projects[language]}>{TEXTS[language].seeProjects}</a>
         </li>
       </ul>
-    </Ventana>
+    </Window>
   ))}
 </Base>

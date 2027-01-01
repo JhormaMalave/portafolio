@@ -5,13 +5,13 @@
  */
 @font-face {
   font-family: Fosforo;
-  src: url('../assets/fuentes/fosforo.woff') format('woff');
+  src: url('../assets/fonts/fosforo.woff') format('woff');
   font-display: swap;
 }
 @font-face {
   font-family: Fosforo;
   font-weight: 700;
-  src: url('../assets/fuentes/fosforo-negrita.woff') format('woff');
+  src: url('../assets/fonts/fosforo-bold.woff') format('woff');
   font-display: swap;
 }
 
@@ -19,77 +19,77 @@
   color-scheme: light dark;
 
   /* Superficies */
-  --fondo: #a0978a;
-  --trama: #978e80;
-  --ventana: #d9d2c3;
-  --papel: #faf6ec;
-  --hundido: #c4bcaa;
+  --desktop: #a0978a;
+  --dither: #978e80;
+  --window: #d9d2c3;
+  --paper: #faf6ec;
+  --sunken: #c4bcaa;
 
   /* Texto */
-  --tinta: #1f1b14;
-  --tinta-suave: #4b4537;
-  --enlace: #1d3f73;
-  --foco: #1d3f73;
+  --ink: #1f1b14;
+  --ink-soft: #4b4537;
+  --link: #1d3f73;
+  --focus: #1d3f73;
 
   /* Barra de título: teja de día, vídeo inverso de noche */
-  --titulo: #6d2c1d;
-  --titulo-tinta: #fff5e3;
-  --titulo-raya: #8d4a38;
+  --title: #6d2c1d;
+  --title-ink: #fff5e3;
+  --title-stripe: #8d4a38;
 
   /* Bordes y biseles. De noche los biseles desaparecen y queda la línea. */
-  --borde: #2b261c;
-  --luz: #fffaf0;
-  --sombra: #8f8773;
-  --bisel-alto: inset 2px 2px 0 var(--luz), inset -2px -2px 0 var(--sombra);
-  --bisel-bajo: inset 2px 2px 0 var(--sombra), inset -2px -2px 0 var(--luz);
-  --caida: #4a443466;
+  --border: #2b261c;
+  --highlight: #fffaf0;
+  --shadow: #8f8773;
+  --bevel-raised: inset 2px 2px 0 var(--highlight), inset -2px -2px 0 var(--shadow);
+  --bevel-sunken: inset 2px 2px 0 var(--shadow), inset -2px -2px 0 var(--highlight);
+  --drop-shadow: #4a443466;
 
   /* Pantalla */
-  --barrido: transparent;
-  --brillo: transparent;
+  --scanlines: transparent;
+  --glow: transparent;
 
   /* Tipografía. La pixelada se ve nítida en múltiplos de 12 px. */
-  --letra-pixel: Fosforo, ui-monospace, monospace;
-  --letra-texto: Verdana, 'DejaVu Sans', Geneva, sans-serif;
-  --interlineado: 1.6;
+  --font-pixel: Fosforo, ui-monospace, monospace;
+  --font-text: Verdana, 'DejaVu Sans', Geneva, sans-serif;
+  --line-height: 1.6;
 }
 
 /* light-dark(día, noche). Los navegadores que no lo conocen se quedan con los colores de día. */
 @supports (color: light-dark(red, blue)) {
   :root {
-    --fondo: light-dark(#a0978a, #0c0803);
-    --trama: light-dark(#978e80, #1a1106);
-    --ventana: light-dark(#d9d2c3, #0c0803);
-    --papel: light-dark(#faf6ec, #0c0803);
-    --hundido: light-dark(#c4bcaa, #2b1c07);
-    --tinta: light-dark(#1f1b14, #ffb638);
-    --tinta-suave: light-dark(#4b4537, #d39433);
-    --enlace: light-dark(#1d3f73, #ffd58a);
-    --foco: light-dark(#1d3f73, #fff3d6);
-    --titulo: light-dark(#6d2c1d, #ffb638);
-    --titulo-tinta: light-dark(#fff5e3, #0c0803);
-    --titulo-raya: light-dark(#8d4a38, transparent);
-    --borde: light-dark(#2b261c, #a06c1a);
-    --luz: light-dark(#fffaf0, transparent);
-    --sombra: light-dark(#8f8773, transparent);
-    --caida: light-dark(#4a443466, transparent);
-    --barrido: light-dark(transparent, #00000040);
-    --brillo: light-dark(transparent, #ffb63873);
+    --desktop: light-dark(#a0978a, #0c0803);
+    --dither: light-dark(#978e80, #1a1106);
+    --window: light-dark(#d9d2c3, #0c0803);
+    --paper: light-dark(#faf6ec, #0c0803);
+    --sunken: light-dark(#c4bcaa, #2b1c07);
+    --ink: light-dark(#1f1b14, #ffb638);
+    --ink-soft: light-dark(#4b4537, #d39433);
+    --link: light-dark(#1d3f73, #ffd58a);
+    --focus: light-dark(#1d3f73, #fff3d6);
+    --title: light-dark(#6d2c1d, #ffb638);
+    --title-ink: light-dark(#fff5e3, #0c0803);
+    --title-stripe: light-dark(#8d4a38, transparent);
+    --border: light-dark(#2b261c, #a06c1a);
+    --highlight: light-dark(#fffaf0, transparent);
+    --shadow: light-dark(#8f8773, transparent);
+    --drop-shadow: light-dark(#4a443466, transparent);
+    --scanlines: light-dark(transparent, #00000040);
+    --glow: light-dark(transparent, #ffb63873);
   }
 }
 
 /* Lo que no es un color no cabe en light-dark(). */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-modo='dia']) {
-    --letra-texto: ui-monospace, 'SF Mono', Menlo, 'DejaVu Sans Mono', monospace;
-    --interlineado: 1.65;
+  :root:not([data-mode='day']) {
+    --font-text: ui-monospace, 'SF Mono', Menlo, 'DejaVu Sans Mono', monospace;
+    --line-height: 1.65;
   }
 }
-:root[data-modo='dia'] {
+:root[data-mode='day'] {
   color-scheme: light;
 }
-:root[data-modo='noche'] {
+:root[data-mode='night'] {
   color-scheme: dark;
-  --letra-texto: ui-monospace, 'SF Mono', Menlo, 'DejaVu Sans Mono', monospace;
-  --interlineado: 1.65;
+  --font-text: ui-monospace, 'SF Mono', Menlo, 'DejaVu Sans Mono', monospace;
+  --line-height: 1.65;
 }

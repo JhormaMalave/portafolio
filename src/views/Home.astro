@@ -1,0 +1,87 @@
+---
+import ContactLinks from '../components/ContactLinks.astro';
+import { folder, paper, computer } from '../components/drawings';
+import LocalTime from '../components/LocalTime.astro';
+import Pixel from '../components/Pixel.astro';
+import Window from '../components/Window.astro';
+import { period } from '../content/checks';
+import { readProfile, readCareer } from '../content/queries';
+import { PATHS, TEXTS, type Language } from '../i18n/languages';
+
+interface Props {
+  language: Language;
+}
+const { language } = Astro.props;
+const texts = TEXTS[language];
+const profile = await readProfile();
+const jobs = await readCareer();
+// Cada palabra del nombre va en su línea.
+const name = profile.name.split(' ');
+---
+
+<Window id="home" title={texts.pages.home} level="p" class="home">
+  <div class="hero">
+    <div>
+      <h1>
+        {name.map((word, i) => (
+          <Fragment>
+            {i > 0 && <br />}
+            {word}{' '}
+          </Fragment>
+        ))}
+      </h1>
+      <p class="role">{profile.role[language]}</p>
+    </div>
+    <Pixel drawing={computer} scale={6} class="computer" />
+    <p class="bio">{profile.bio[language]}</p>
+    <dl class="facts sheet">
+      <div>
+        <dt>{texts.experience}</dt>
+        <dd>{profile.experience[language]}</dd>
+      </div>
+      <div>
+        <dt>{texts.workMode}</dt>
+        <dd>{profile.workMode[language]}</dd>
+      </div>
+      <div>
+        <dt>{texts.city}</dt>
+        <dd>
+          {profile.city} <LocalTime timeZone={profile.timeZone} />
+        </dd>
+      </div>
+    </dl>
+  </div>
+</Window>
+
+<Window id="contact" title={texts.pages.contact} class="contact">
+  <ContactLinks {language} />
+</Window>
+
+<Window id="explore" title={texts.explore} class="explore">
+  <ul class="links sheet">
+    <li>
+      <a href={PATHS.projects[language]}>
+        <Pixel drawing={folder} />
+        {texts.seeProjects}
+      </a>
+    </li>
+    <li>
+      <a href={PATHS.work[language]}>
+        <Pixel drawing={paper} />
+        {texts.seeWork}
+      </a>
+    </li>
+  </ul>
+</Window>
+
+<Window id="career" title={texts.career} class="career">
+  <ol class="jobs sheet">
+    {jobs.map(({ company, location, start, end }) => (
+      <li>
+        <h3>{company}</h3>
+        <p>{location[language]}</p>
+        <p class="note">{period(language, start, end)}</p>
+      </li>
+    ))}
+  </ol>
+</Window>

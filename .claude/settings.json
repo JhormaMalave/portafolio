@@ -52,7 +52,7 @@
           {
             "type": "command",
             "command": "node",
-            "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/proteger-main.ts"],
+            "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/protect-main.ts"],
             "timeout": 10
           }
         ]
@@ -65,7 +65,7 @@
           {
             "type": "command",
             "command": "node",
-            "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/formatear.ts"],
+            "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/format.ts"],
             "timeout": 30
           }
         ]

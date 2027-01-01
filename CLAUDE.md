@@ -2,7 +2,7 @@
 
 Portafolio en Astro con TypeScript, en español e inglés. El repositorio es público y forma parte de lo que se muestra.
 
-Escribe en español la documentación, los issues, los PR y los commits.
+Escribe en español la documentación, los comentarios, los issues, los PR y los commits. **Los nombres del código van en inglés** ([decisión 0015](docs/decisiones/0015-codigo-en-ingles.md)).
 
 ## Antes de empezar
 

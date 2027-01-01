@@ -1,0 +1,53 @@
+---
+import { otherLanguage, PAGES, PATHS, TEXTS, type Language, type PageId } from '../i18n/languages';
+import { readProfile } from '../content/queries';
+import ModeButton from './ModeButton.astro';
+
+interface Props {
+  language: Language;
+  pageId?: PageId | undefined;
+}
+const { language, pageId } = Astro.props;
+const texts = TEXTS[language];
+const other = otherLanguage(language);
+const { cv } = await readProfile();
+---
+
+<header class="taskbar">
+  <nav aria-label={texts.menu}>
+    <ul>
+      {PAGES.map((target) => (
+        <li>
+          <a
+            class="button"
+            href={PATHS[target][language]}
+            aria-current={target === pageId ? 'page' : undefined}
+          >
+            {texts.pages[target]}
+          </a>
+        </li>
+      ))}
+      {cv && (
+        <li>
+          <a class="button" href={cv}>
+            {texts.cv}
+          </a>
+        </li>
+      )}
+    </ul>
+  </nav>
+  <a class="button language" href={PATHS[pageId ?? 'home'][other]} lang={other} hreflang={other}>
+    {TEXTS[other].name}
+  </a>
+  <ModeButton {language} />
+</header>
+
+<script>
+  // Los casos tienen el mismo identificador en los dos idiomas: al cambiar, se sigue en el mismo.
+  const link = document.querySelector<HTMLAnchorElement>('.taskbar .language');
+  const keepCase = () => {
+    if (link) link.hash = location.hash;
+  };
+  addEventListener('hashchange', keepCase);
+  keepCase();
+</script>

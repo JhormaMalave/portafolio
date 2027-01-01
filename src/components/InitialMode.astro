@@ -1,0 +1,14 @@
+---
+// Aplica el modo guardado antes de que se pinte la página, para que no parpadee al cargar.
+// Va en línea y dentro de <head>: un script externo llegaría tarde.
+---
+
+<script is:inline>
+  // @ts-check
+  try {
+    const mode = localStorage.getItem('mode');
+    if (mode === 'day' || mode === 'night') document.documentElement.dataset['mode'] = mode;
+  } catch {
+    // Sin almacenamiento, el modo sigue al del sistema.
+  }
+</script>

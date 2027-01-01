@@ -1,0 +1,60 @@
+---
+import { TEXTS, type Language } from '../i18n/languages';
+
+interface Props {
+  language: Language;
+}
+const { dayMode, nightMode } = TEXTS[Astro.props.language];
+---
+
+<button
+  class="button"
+  type="button"
+  data-toggle-mode
+  data-day={dayMode}
+  data-night={nightMode}
+  hidden
+></button>
+
+<script>
+  const root = document.documentElement;
+  const button = document.querySelector<HTMLButtonElement>('[data-toggle-mode]');
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const isNight = () => (root.dataset['mode'] ? root.dataset['mode'] === 'night' : system.matches);
+  const updateLabel = () => {
+    if (button)
+      button.textContent = (isNight() ? button.dataset['day'] : button.dataset['night']) ?? '';
+  };
+  button?.addEventListener('click', () => {
+    const mode = isNight() ? 'day' : 'night';
+    root.dataset['mode'] = mode;
+    try {
+      localStorage.setItem('mode', mode);
+    } catch {
+      // Sin almacenamiento, el modo dura hasta cambiar de página.
+    }
+    updateLabel();
+  });
+  system.addEventListener('change', updateLabel);
+
+  /** Vuelve a leer el modo guardado: pudo cambiar en otra página o en otra pestaña. */
+  const syncMode = () => {
+    try {
+      const saved = localStorage.getItem('mode');
+      if (saved === 'day' || saved === 'night') root.dataset['mode'] = saved;
+      else delete root.dataset['mode'];
+    } catch {
+      return; // Sin almacenamiento no hay nada que sincronizar.
+    }
+    updateLabel();
+  };
+  // Al volver con el botón atrás, el navegador puede restaurar la página sin cargarla de nuevo.
+  addEventListener('pageshow', ({ persisted }) => {
+    if (persisted) syncMode();
+  });
+  addEventListener('storage', syncMode);
+
+  updateLabel();
+  // El botón solo aparece si puede cambiar algo: necesita este script y light-dark().
+  if (button) button.hidden = !CSS.supports('color', 'light-dark(red, blue)');
+</script>

@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "fuente": "node fuente/generar.ts",
+    "font": "node font/generate.ts",
     "build:cloudflare": "npm run check && npm run test:hooks && npm run build && test -s dist/index.html",
     "preview": "astro preview",
     "lint": "eslint . --max-warnings 0",
@@ -18,9 +18,9 @@
     "types": "astro check --minimumFailingSeverity warning",
     "check": "npm run format:check && npm run lint && npm run types",
     "test:hooks": "node --test \".claude/hooks/*.test.ts\"",
-    "test:fuente": "node --test \"fuente/*.test.ts\"",
-    "test:contenido": "node --test \"src/contenido/*.test.ts\"",
-    "test": "npm run test:hooks && npm run test:fuente && npm run test:contenido && npm run build && playwright test"
+    "test:font": "node --test \"font/*.test.ts\"",
+    "test:content": "node --test \"src/content/*.test.ts\"",
+    "test": "npm run test:hooks && npm run test:font && npm run test:content && npm run build && playwright test"
   },
   "dependencies": {
     "astro": "^7.5.5"

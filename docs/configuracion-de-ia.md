@@ -10,6 +10,7 @@ Qué hace cada pieza, por qué existe y cómo se comprueba. Si una pieza deja de
 | [Regla de diseño](../.claude/rules/diseno.md)                         | Al trabajar con páginas, componentes o estilos | La IA tiende a diseños genéricos; la regla recuerda qué evitar y qué medir                                                                  |
 | [Regla de contenido bilingüe](../.claude/rules/contenido-bilingue.md) | Al trabajar con textos                         | Evita traducciones a medias y datos inventados                                                                                              |
 | [Regla de pruebas](../.claude/rules/pruebas.md)                       | Al trabajar con pruebas o hooks                | Evita pruebas que pasan sin comprobar nada                                                                                                  |
+| [Regla de código](../.claude/rules/codigo.md)                         | Al trabajar con código, estilos o contenido    | La IA nombraba en español por contagio de la conversación. El linter comprueba parte de la regla                                            |
 
 ## Tareas repetidas
 
@@ -21,13 +22,13 @@ Qué hace cada pieza, por qué existe y cómo se comprueba. Si una pieza deja de
 
 ## Límites
 
-| Pieza                                                     | Motivo                                                                                                                                                                                     |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [Hook `proteger-main`](../.claude/hooks/proteger-main.ts) | Bloquea el push a `main`, también en formas que una regla de permisos no reconoce, como `git -C . push`. Si no puede saber a qué rama va, lo bloquea y pide escribirla                     |
-| [Hook `formatear`](../.claude/hooks/formatear.ts)         | Da formato a cada archivo que la IA escribe con sus herramientas de edición, también en las copias de trabajo de otras sesiones                                                            |
-| Permisos que se conceden                                  | Las comprobaciones locales se ejecutan sin preguntar: si cuestan un clic, se hacen menos                                                                                                   |
-| Permisos que se preguntan                                 | Push, `gh api`, instalar o actualizar dependencias y los comandos de `gh` que cambian PR, issues, versiones o el repositorio. No es una lista completa de lo que puede salir de la máquina |
-| Permisos que se niegan                                    | El push a `main` en sus formas habituales y la lectura de los archivos `.env` que Astro carga                                                                                              |
+| Pieza                                                   | Motivo                                                                                                                                                                                     |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [Hook `protect-main`](../.claude/hooks/protect-main.ts) | Bloquea el push a `main`, también en formas que una regla de permisos no reconoce, como `git -C . push`. Si no puede saber a qué rama va, lo bloquea y pide escribirla                     |
+| [Hook `format`](../.claude/hooks/format.ts)             | Da formato a cada archivo que la IA escribe con sus herramientas de edición, también en las copias de trabajo de otras sesiones                                                            |
+| Permisos que se conceden                                | Las comprobaciones locales se ejecutan sin preguntar: si cuestan un clic, se hacen menos                                                                                                   |
+| Permisos que se preguntan                               | Push, `gh api`, instalar o actualizar dependencias y los comandos de `gh` que cambian PR, issues, versiones o el repositorio. No es una lista completa de lo que puede salir de la máquina |
+| Permisos que se niegan                                  | El push a `main` en sus formas habituales y la lectura de los archivos `.env` que Astro carga                                                                                              |
 
 Los permisos están en [`.claude/settings.json`](../.claude/settings.json).
 
@@ -44,15 +45,15 @@ Los push se hicieron contra `REMOTO`, un repositorio vacío en una carpeta tempo
 
 | Pieza                              | Comando                                             | Resultado                     |
 | ---------------------------------- | --------------------------------------------------- | ----------------------------- |
-| Hook `proteger-main`               | `git push REMOTO main`                              | Bloqueado                     |
-| Hook `proteger-main`               | `git -C . push REMOTO HEAD:main`                    | Bloqueado                     |
+| Hook `protect-main`                | `git push REMOTO main`                              | Bloqueado                     |
+| Hook `protect-main`                | `git -C . push REMOTO HEAD:main`                    | Bloqueado                     |
 | Regla `git push *main`             | `git push REMOTO HEAD:refs/heads/prueba -o main`    | Negado                        |
 | Regla `git push *main`             | `git push REMOTO HEAD:refs/heads/prueba -o x:main`  | Negado                        |
 | Regla `git push * main *`          | `git push REMOTO -o main HEAD:refs/heads/prueba`    | Negado                        |
 | Regla `git push *refs/heads/main*` | `git push REMOTO HEAD:refs/heads/main-prueba`       | Negado                        |
-| Hook `proteger-main`               | `git push REMOTO $(git branch --show-current)`      | Bloqueado: no se sabe la rama |
-| Hook `proteger-main`               | `echo "git push origin main"`                       | Permitido: solo es un texto   |
-| Hook `formatear`                   | Archivo escrito en una copia de trabajo             | Con formato                   |
+| Hook `protect-main`                | `git push REMOTO $(git branch --show-current)`      | Bloqueado: no se sabe la rama |
+| Hook `protect-main`                | `echo "git push origin main"`                       | Permitido: solo es un texto   |
+| Hook `format`                      | Archivo escrito en una copia de trabajo             | Con formato                   |
 | Regla que pregunta                 | `git push REMOTO HEAD:refs/heads/prueba`            | Preguntó                      |
 | Reglas que preguntan               | Los otros 18 comandos de `gh` y `npm`, con `--help` | Preguntaron                   |
 | Reglas de lectura                  | Los seis archivos `.env` de la lista                | Negadas                       |

@@ -1,0 +1,22 @@
+---
+// Una ventana es una sección con título. No tiene botones de adorno: nada finge que se puede pulsar.
+interface Props {
+  id: string;
+  title: string;
+  /** `p` para la ventana que ya contiene el `h1`: así no hay otro encabezado delante de él. */
+  level?: 'h1' | 'h2' | 'p';
+  /** Idioma, si no es el de la página. */
+  lang?: string;
+  class?: string;
+}
+const { id, title, level: Title = 'h2', lang, class: className } = Astro.props;
+---
+
+<section {id} {lang} class:list={['window', className]} aria-labelledby={`${id}-title`}>
+  <div class="title-bar">
+    <Title id={`${id}-title`}>{title}</Title>
+  </div>
+  <div class="window-body">
+    <slot />
+  </div>
+</section>

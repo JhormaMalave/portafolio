@@ -21,13 +21,13 @@ Pide al autor lo que falte y no rellenes huecos. Si no conoce el resultado, escr
 
 ## 2. Escribir
 
-Crea `src/contenido/proyectos/nombre-corto.yaml` con los campos de `src/contenido/esquema.ts`, tomando como modelo otro archivo de la carpeta. El nombre del archivo es público: que tampoco identifique a nadie.
+Crea `src/content/projects/nombre-corto.yaml` con los campos de `src/content/schema.ts`, tomando como modelo otro archivo de la carpeta. El nombre del archivo es público: que tampoco identifique a nadie.
 
 - La extensión es `.yaml`, sin subcarpetas. Con otra, la compilación falla.
-- `orden`: el siguiente número libre.
-- `tecnica`: los nombres de tecnologías no se traducen; lo demás, sí. El esquema no detecta si falta esa traducción.
-- `estado: borrador` hasta que el autor confirme los textos. Un borrador se puede ver en local, pero `npm test` lo rechaza a propósito: no se publica nada sin confirmar.
-- `enlace`, si lo hay, lleva su dirección y un texto propio que diga adónde lleva.
+- `order`: el siguiente número libre.
+- `stack`: los nombres de tecnologías no se traducen; lo demás, sí. El esquema no detecta si falta esa traducción.
+- `status: draft` hasta que el autor confirme los textos. Un borrador se puede ver en local, pero `npm test` lo rechaza a propósito: no se publica nada sin confirmar.
+- `link`, si lo hay, lleva su dirección y un texto propio que diga adónde lleva.
 - Sigue `.claude/rules/contenido-bilingue.md`. El inglés no es una traducción literal.
 
 ## 3. Comprobar
@@ -38,4 +38,4 @@ Crea `src/contenido/proyectos/nombre-corto.yaml` con los campos de `src/contenid
 
 ## 4. Confirmar
 
-Enseña al autor los dos idiomas, uno al lado del otro, y señala qué frase sale de cada dato que dio. Cuando confirme que todo es cierto y publicable, cambia a `estado: confirmado`.
+Enseña al autor los dos idiomas, uno al lado del otro, y señala qué frase sale de cada dato que dio. Cuando confirme que todo es cierto y publicable, cambia a `status: confirmed`.

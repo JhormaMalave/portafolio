@@ -11,7 +11,7 @@ La [decisión 0005](0005-dia-y-noche.md) fijó dos aspectos con el mismo HTML. F
 
 - **Día:** grises cálidos y barras de título de color teja. Se evitan el azul y el verde azulado que todo el mundo asocia con Windows.
 - **Noche:** un solo color, ámbar, con barras de título en vídeo inverso y líneas de barrido fijas.
-- **Títulos:** «Fósforo», una tipografía pixelada dibujada para este sitio. Se genera con `npm run fuente` a partir de un archivo de texto.
+- **Títulos:** «Fósforo», una tipografía pixelada dibujada para este sitio. Se genera con `npm run font` a partir de un archivo de texto.
 - **Textos:** tipografías que ya tiene quien visita el sitio, proporcionales de día y de ancho fijo de noche. No se descarga ni se distribuye ninguna.
 - **Ventanas:** son secciones con título. No llevan botones de cerrar o minimizar, porque nada debe parecer pulsable sin serlo.
 - **Barra de tareas:** es el menú. Está abajo en escritorio y arriba en móvil, con el contacto y el CV. Queda fija mientras se lee, salvo en pantallas de menos de unos 370 px o con la letra muy ampliada, donde taparía el contenido.

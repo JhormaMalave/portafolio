@@ -1,0 +1,29 @@
+---
+// Hora actual en una zona. Sin JavaScript no se muestra nada.
+interface Props {
+  timeZone: string;
+}
+---
+
+<span data-clock={Astro.props.timeZone}></span>
+
+<script>
+  // Ayuda a quien trabaja a distancia a ver la diferencia horaria.
+  for (const clock of document.querySelectorAll<HTMLElement>('[data-clock]')) {
+    const format = new Intl.DateTimeFormat('es', {
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23',
+      timeZoneName: 'shortOffset',
+      timeZone: clock.dataset['clock'],
+    });
+    const update = () => {
+      const parts = format.formatToParts(new Date());
+      const part = (wanted: string) => parts.find(({ type }) => type === wanted)?.value ?? '';
+      const offset = part('timeZoneName').replace('GMT', 'UTC').replace('-', '−');
+      clock.textContent = `(${part('hour')}:${part('minute')}, ${offset})`;
+    };
+    update();
+    setInterval(update, 30_000);
+  }
+</script>

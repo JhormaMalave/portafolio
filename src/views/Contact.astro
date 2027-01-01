@@ -1,0 +1,22 @@
+---
+import ContactLinks from '../components/ContactLinks.astro';
+import LocalTime from '../components/LocalTime.astro';
+import Window from '../components/Window.astro';
+import { readProfile } from '../content/queries';
+import { TEXTS, type Language } from '../i18n/languages';
+
+interface Props {
+  language: Language;
+}
+const { language } = Astro.props;
+const texts = TEXTS[language];
+const { city, timeZone } = await readProfile();
+---
+
+<Window id="contact" title={texts.pages.contact} level="h1">
+  <p>{texts.contactIntro}</p>
+  <ContactLinks {language} />
+  <p class="note">
+    {texts.city} {city} <LocalTime timeZone={timeZone} />
+  </p>
+</Window>
