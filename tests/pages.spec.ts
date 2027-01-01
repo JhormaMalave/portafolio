@@ -4,6 +4,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { loadGlyphs } from '../font/generate.ts';
 import { LANGUAGES, PAGES, PATHS, TEXTS } from '../src/i18n/languages.ts';
 import { readField, EMAIL, CV, COMPANIES, EVIDENCE, singleLine } from './content.ts';
+import { openPage } from './open-page.ts';
 
 const MODES = [
   { mode: 'día', colorScheme: 'light' },
@@ -62,7 +63,7 @@ for (const { mode, colorScheme } of MODES) {
     test.describe(`${path} de ${mode}`, () => {
       test.use({ colorScheme });
       test.beforeEach(async ({ page }) => {
-        await page.goto(path);
+        await openPage(page, path);
         await page.evaluate(() => document.fonts.ready);
       });
 
@@ -158,7 +159,7 @@ test.describe('portada', () => {
       page,
     }) => {
       await page.goto(PATHS.home[language]);
-      const { pages, seeProjects, seeWork, downloadCv, career } = TEXTS[language];
+      const { pages, seeProjects, seeWork, openTerminal, downloadCv, career } = TEXTS[language];
       const contact = page.getByRole('region', { name: pages.contact });
       await expect(contact.getByRole('link', { name: EMAIL })).toHaveAttribute(
         'href',
@@ -175,6 +176,10 @@ test.describe('portada', () => {
       await expect(main.getByRole('link', { name: seeWork })).toHaveAttribute(
         'href',
         PATHS.work[language],
+      );
+      await expect(main.getByRole('link', { name: openTerminal })).toHaveAttribute(
+        'href',
+        PATHS.terminal[language],
       );
 
       const companies = await page
@@ -244,7 +249,7 @@ test('las pruebas que enlaza «Cómo trabajo» existen en el repositorio', () =>
 
 test('no queda contenido de ejemplo ni borradores', async ({ page }) => {
   for (const path of ALL) {
-    await page.goto(path);
+    await openPage(page, path);
     await expect(page.locator('body')).not.toContainText(
       /\[(EJEMPLO|SAMPLE|BORRADOR|DRAFT)\]|en construcción|under construction/i,
     );
@@ -344,7 +349,7 @@ test('se adapta a cualquier ancho desde 320 px', async ({ page }) => {
     await page.setViewportSize({ width, height: 700 });
     await test.step(`${width} px`, async () => {
       for (const path of ALL) {
-        await page.goto(path);
+        await openPage(page, path);
         await expectNoOverflow(page);
       }
       await expectNotCovered(page);
@@ -360,7 +365,7 @@ test('con la letra del navegador al 200 % no se desborda y deja leer', async ({ 
     await page.setViewportSize({ width, height: viewport.height });
     await test.step(`${width} px`, async () => {
       for (const path of ALL) {
-        await page.goto(path);
+        await openPage(page, path);
         expect(await page.evaluate(() => getComputedStyle(document.documentElement).fontSize)).toBe(
           '32px',
         );

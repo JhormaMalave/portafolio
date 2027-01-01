@@ -1,0 +1,53 @@
+---
+import Window from '../components/Window.astro';
+import { period } from '../content/checks';
+import { readCareer, readProfile, readProjects, readWork } from '../content/queries';
+import { otherLanguage, PATHS, TEXTS, type Language } from '../i18n/languages';
+import type { TerminalData } from '../terminal/commands';
+import Terminal from '../terminal/Terminal';
+
+interface Props {
+  language: Language;
+}
+const { language } = Astro.props;
+const texts = TEXTS[language];
+const other = otherLanguage(language);
+const profile = await readProfile();
+
+const data: TerminalData = {
+  language,
+  name: profile.name,
+  role: profile.role[language],
+  bio: profile.bio[language],
+  email: profile.email,
+  github: profile.github,
+  cv: profile.cv,
+  projects: (await readProjects()).map(({ id, title, problem, contribution, result }) => ({
+    title: title[language],
+    problem: problem[language],
+    contribution: contribution[language],
+    result: result[language],
+    href: `${PATHS.projects[language]}#${id}`,
+  })),
+  steps: (await readWork()).steps.map(({ title, text, evidence, link }) => ({
+    title: title[language],
+    text: text[language],
+    evidence: evidence[language],
+    href: link,
+  })),
+  jobs: (await readCareer()).map(({ company, location, start, end }) => ({
+    company,
+    location: location[language],
+    period: period(language, start, end),
+  })),
+  otherLanguage: { name: TEXTS[other].name, href: PATHS.terminal[other], lang: other },
+};
+---
+
+<Window id="terminal" title={texts.pages.terminal} level="h1" class="terminal-window">
+  <p class="intro">{texts.terminalIntro}</p>
+  <Terminal {data} client:only="react">
+    {/* Se ve hasta que la terminal funciona: nunca hay una que no responda. */}
+    <p slot="fallback">{texts.terminalFallback}</p>
+  </Terminal>
+</Window>

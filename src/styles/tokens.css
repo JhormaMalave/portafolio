@@ -44,6 +44,11 @@
   --bevel-sunken: inset 2px 2px 0 var(--shadow), inset -2px -2px 0 var(--highlight);
   --drop-shadow: #4a443466;
 
+  /* Terminal: oscura también de día, como un programa abierto sobre el escritorio */
+  --screen: #1b1812;
+  --screen-ink: #f0e4c8;
+  --screen-link: #ffcf7d;
+
   /* Pantalla */
   --scanlines: transparent;
   --glow: transparent;
@@ -73,6 +78,9 @@
     --highlight: light-dark(#fffaf0, transparent);
     --shadow: light-dark(#8f8773, transparent);
     --drop-shadow: light-dark(#4a443466, transparent);
+    --screen: light-dark(#1b1812, #0c0803);
+    --screen-ink: light-dark(#f0e4c8, #ffb638);
+    --screen-link: light-dark(#ffcf7d, #ffd58a);
     --scanlines: light-dark(transparent, #00000040);
     --glow: light-dark(transparent, #ffb63873);
   }

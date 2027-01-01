@@ -6,6 +6,7 @@ import Base from '../layouts/Base.astro';
 import Contact from '../views/Contact.astro';
 import Home from '../views/Home.astro';
 import Projects from '../views/Projects.astro';
+import Terminal from '../views/Terminal.astro';
 import Work from '../views/Work.astro';
 
 interface Props {
@@ -26,7 +27,13 @@ const { language, pageId } = Astro.props;
 const { name, role } = await readProfile();
 const title =
   pageId === 'home' ? `${name} · ${role[language]}` : `${TEXTS[language].pages[pageId]} · ${name}`;
-const Content = { home: Home, projects: Projects, work: Work, contact: Contact }[pageId];
+const Content = {
+  home: Home,
+  projects: Projects,
+  work: Work,
+  contact: Contact,
+  terminal: Terminal,
+}[pageId];
 ---
 
 <Base {language} {pageId} {title}>

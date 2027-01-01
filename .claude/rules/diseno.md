@@ -17,5 +17,5 @@ paths:
 - En móvil hay una sola columna.
 - No uses degradados morados, tarjetas de cristal, un héroe centrado con dos botones, tres tarjetas con iconos ni emojis como iconos.
 - No uses recursos de Microsoft. Los iconos y dibujos son propios.
-- React solo se usa donde haya interacción que lo justifique (decisión 0002).
+- React solo se usa donde haya interacción que lo justifique (decisión 0002). Hoy, solo en la terminal (decisión 0016).
 - Un `<script is:inline>` empieza con `// @ts-check`. Sin esa línea, `npm run check` no detecta en él ni una función inexistente.

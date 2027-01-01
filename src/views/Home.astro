@@ -1,6 +1,6 @@
 ---
 import ContactLinks from '../components/ContactLinks.astro';
-import { folder, paper, computer } from '../components/drawings';
+import { computer, folder, paper, prompt } from '../components/drawings';
 import LocalTime from '../components/LocalTime.astro';
 import Pixel from '../components/Pixel.astro';
 import Window from '../components/Window.astro';
@@ -69,6 +69,12 @@ const name = profile.name.split(' ');
       <a href={PATHS.work[language]}>
         <Pixel drawing={paper} />
         {texts.seeWork}
+      </a>
+    </li>
+    <li>
+      <a href={PATHS.terminal[language]}>
+        <Pixel drawing={prompt} />
+        {texts.openTerminal}
       </a>
     </li>
   </ul>
