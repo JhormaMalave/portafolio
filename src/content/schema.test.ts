@@ -117,6 +117,10 @@ describe('perfil, empleos y forma de trabajar', () => {
     assert.ok(!accepts.job({ end: '2021-04' }));
     assert.ok(accepts.job({ end: '2023-04' }));
   });
+  test('las tecnologías de un empleo son opcionales, pero van en los dos idiomas', () => {
+    assert.ok(accepts.job({ stack: undefined }));
+    assert.ok(!accepts.job({ stack: { es: 'Ruby' } }));
+  });
   test('el CV es opcional, y si está debe ser un PDF del propio sitio', () => {
     assert.ok(accepts.profile({ cv: { es: '/a.pdf', en: '/b.pdf' } }));
     assert.ok(!accepts.profile({ cv: { es: 'https://example.com/a.pdf', en: '/b.pdf' } }));
