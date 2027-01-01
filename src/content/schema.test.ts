@@ -63,7 +63,7 @@ describe('esquema de un proyecto', () => {
 });
 
 const phrase = { es: 'Hola', en: 'Hello' };
-const JOB = { company: 'X', location: phrase, start: '2022-11', stack: phrase };
+const JOB = { company: 'X', role: phrase, location: phrase, start: '2022-11', stack: phrase };
 const STEP = { title: phrase, text: phrase, evidence: phrase, link: 'https://example.com' };
 const PROFILE = {
   name: 'X',
@@ -89,7 +89,7 @@ describe('perfil, empleos y forma de trabajar', () => {
   };
   const PHRASES = {
     profile: ['role', 'description', 'bio', 'experience', 'workMode'],
-    job: ['location'],
+    job: ['role', 'location'],
     step: ['title', 'text', 'evidence'],
     work: ['intro'],
   };
@@ -107,6 +107,9 @@ describe('perfil, empleos y forma de trabajar', () => {
   test('rechaza direcciones, correos, zonas horarias y fechas incorrectas', () => {
     assert.ok(!accepts.profile({ email: 'x' }));
     assert.ok(!accepts.profile({ github: 'github.com/x' }));
+    assert.ok(accepts.profile({ linkedin: 'https://www.linkedin.com/in/x/' }));
+    for (const linkedin of ['https://example.com/in/x/', 'https://notlinkedin.com/in/x/'])
+      assert.ok(!accepts.profile({ linkedin }), linkedin);
     assert.ok(!accepts.profile({ timeZone: 'America/Karakas' }));
     assert.ok(!accepts.step({ link: 'example.com' }));
     assert.ok(!accepts.work({ steps: [] }));

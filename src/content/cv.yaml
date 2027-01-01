@@ -45,7 +45,7 @@ education:
     end: 2022
   - title:
       es: Desarrollador de Aplicaciones
-      en: Application Developer
+      en: Application Development studies (Desarrollador de Aplicaciones)
     school:
       es: Universidad Politécnica Territorial del Estado Trujillo «Mario Briceño Iragorry» (UPTT), Venezuela
       en: Universidad Politécnica Territorial del Estado Trujillo “Mario Briceño Iragorry” (UPTT), Venezuela
@@ -80,7 +80,7 @@ featured:
       en: Customer and request management
     points:
       - es: Detecté que la planificación no distinguía entre cliente y usuario, lo que impedía seguir la actividad de los clientes sin cuenta.
-        en: Found that the planning did not separate customers from users, which made it impossible to track customers without an account.
+        en: Found that the planning did not separate customers from users, which made it impossible to track the activity of customers without an account.
       - es: Propuse y programé cambios en la experiencia de uso para gestionar solicitudes.
         en: Proposed and built changes to the user experience for managing requests.
     stack:
@@ -90,8 +90,8 @@ featured:
       es: Portafolio personal
       en: Personal portfolio
     points:
-      - es: Dirigí la construcción con IA de un sitio bilingüe y accesible, con alcance por fases, pruebas automáticas y una revisión independiente de cada cambio.
-        en: Directed the AI-assisted build of a bilingual, accessible site, with phased scope, automated tests and an independent review of every change.
+      - es: Dirigí la construcción con IA de un sitio bilingüe y accesible, con alcance por fases, pruebas automáticas y la revisión de cada cambio por otra sesión de IA.
+        en: Directed the AI-assisted build of a bilingual, accessible site, with phased scope, automated tests and a separate AI session reviewing every change.
       - es: Obtiene 100 en rendimiento, accesibilidad y buenas prácticas en Lighthouse.
         en: Scores 100 for performance, accessibility and best practices in Lighthouse.
     stack:

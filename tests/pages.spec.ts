@@ -3,7 +3,16 @@ import { existsSync, readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { loadGlyphs } from '../font/generate.ts';
 import { LANGUAGES, PAGES, PATHS, TEXTS } from '../src/i18n/languages.ts';
-import { readField, EMAIL, CV, COMPANIES, EVIDENCE, singleLine } from './content.ts';
+import {
+  earlierTitles,
+  LINKEDIN,
+  readField,
+  EMAIL,
+  CV,
+  COMPANIES,
+  EVIDENCE,
+  singleLine,
+} from './content.ts';
 import { openPage } from './open-page.ts';
 
 const MODES = [
@@ -166,8 +175,16 @@ test.describe('portada', () => {
         `mailto:${EMAIL}`,
       );
       await expect(contact.getByRole('link', { name: 'GitHub' })).toBeVisible();
-      await expect(contact.getByRole('link', { name: 'LinkedIn' })).toBeVisible();
+      await expect(contact.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute(
+        'href',
+        LINKEDIN,
+      );
       await expect(contact.getByRole('link', { name: downloadCv })).toHaveCount(CV ? 1 : 0);
+      if (CV)
+        await expect(contact.getByRole('link', { name: downloadCv })).toHaveAttribute(
+          'href',
+          CV[language],
+        );
 
       const main = page.getByRole('main');
       await expect(main.getByRole('link', { name: seeProjects })).toHaveAttribute(
@@ -226,7 +243,9 @@ test.describe('proyectos', () => {
         expect(name).toBe(readField(id, 'title', language));
       }
       const earlier = page.getByRole('region', { name: TEXTS[language].earlier });
-      expect(await earlier.getByRole('heading', { level: 3 }).count()).toBeGreaterThan(1);
+      const titles = earlierTitles(language);
+      expect(titles.length).toBeGreaterThan(1);
+      await expect(earlier.getByRole('heading', { level: 3 })).toHaveText(titles);
     });
   }
 });

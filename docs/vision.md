@@ -34,7 +34,7 @@ El tono es descriptivo: hechos, sin adjetivos. Los casos no nombran a la empresa
 
 - La nostalgia es el marco, nunca un obstáculo. Nadie tiene que escribir comandos, arrastrar ventanas ni hacer doble clic para navegar.
 - El menú usa palabras normales, como «Proyectos» y «Contacto».
-- El contacto está siempre visible, y el CV en cuanto exista ([decisión 0014](decisiones/0014-reparto-de-paginas.md)).
+- El contacto está siempre visible, y el CV también ([decisión 0014](decisiones/0014-reparto-de-paginas.md)).
 - La letra pixelada se reserva para títulos y detalles. Los textos largos usan una tipografía legible.
 - En móvil hay una sola columna.
 - Se cumple el contraste WCAG AA, todo funciona con teclado y se respeta `prefers-reduced-motion`.

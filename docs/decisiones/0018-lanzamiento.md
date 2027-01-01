@@ -10,7 +10,7 @@ El sitio está completo. Falta decidir en qué dirección vive, si aparece en lo
 ## Decisión
 
 - El sitio se queda en `https://portafolio.jhormamalave.workers.dev`, que es gratis y usa HTTPS.
-- Sigue pidiendo a los buscadores que no lo muestren. El autor comparte el enlace directamente. Se cambia en `src/visibility.ts`. Cloudflare no publica si falta ese aviso en alguna página; para mostrar el sitio hay que quitar también `test:hidden` y cambiar su prueba, en el mismo PR.
+- Sigue pidiendo a los buscadores que no lo muestren. El autor comparte el enlace directamente. Se cambia en `src/visibility.ts`. Los PDF no pueden llevar esa etiqueta, así que lo piden con una cabecera en `public/_headers`. Cloudflare no publica si falta uno de los dos avisos; para mostrar el sitio hay que quitar también la cabecera y `test:hidden` y cambiar su prueba, en el mismo PR.
 - Cada página tiene su descripción, su dirección principal y la imagen para compartir. El mapa del sitio sale de la lista de páginas.
 - La imagen para compartir se genera con `npm run share` a partir de la portada, y se guarda en el repositorio.
 - axe revisa la accesibilidad de todas las páginas en cada PR.

@@ -13,7 +13,7 @@
     "font": "node font/generate.ts",
     "share": "npm run build && node print/share.ts",
     "cv": "node print/cv.ts",
-    "build:cloudflare": "npm run check && npm run test:hooks && npm run build && test -s dist/index.html && npm run test:hidden",
+    "build:cloudflare": "npm run check && npm run test:hooks && npm run build && test -s dist/index.html && npm run test:hidden && test ! -e dist/print-cv",
     "preview": "astro preview",
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --write .",
@@ -21,7 +21,7 @@
     "types": "astro check --minimumFailingSeverity warning",
     "check": "npm run format:check && npm run lint && npm run types",
     "test:hooks": "node --test \".claude/hooks/*.test.ts\"",
-    "test:hidden": "test -z \"$(grep -rL 'name=.robots. content=.noindex.' dist --include='*.html')\"",
+    "test:hidden": "test -z \"$(grep -rL 'name=.robots. content=.noindex.' dist --include='*.html')\" && grep -q 'X-Robots-Tag: noindex' dist/_headers",
     "test:font": "node --test \"font/*.test.ts\"",
     "test:content": "node --test \"src/**/*.test.ts\"",
     "test": "npm run test:hooks && npm run test:font && npm run test:content && npm run build && playwright test"

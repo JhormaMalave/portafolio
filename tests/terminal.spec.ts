@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { LANGUAGES, PAGES, PATHS, TEXTS } from '../src/i18n/languages.ts';
-import { COMPANIES, EMAIL } from './content.ts';
+import { COMPANIES, CV, EMAIL, LINKEDIN } from './content.ts';
 import { openPage } from './open-page.ts';
 
 const texts = TEXTS.es;
@@ -207,6 +207,14 @@ for (const { language, commands, hints, other } of [
     const missing = answers.filter((text) => !site.includes(compact(text.replace(/^\d+\. /, ''))));
     expect(new Set(missing)).toEqual(new Set(hints));
     expect((await linksIn('.screen')).filter((href) => !siteLinks.includes(href))).toEqual([]);
+
+    const log = page.getByRole('log');
+    await expect(log.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', LINKEDIN);
+    if (CV)
+      await expect(log.getByRole('link', { name: TEXTS[language].downloadCv })).toHaveAttribute(
+        'href',
+        CV[language],
+      );
 
     await prompt.fill('idioma');
     await prompt.press('Enter');

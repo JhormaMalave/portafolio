@@ -13,9 +13,9 @@ El sitio ofrece un CV en PDF, que deben leer bien tanto las personas como los pr
 - El diseño es sobrio: una columna, texto seleccionable, títulos habituales y ninguna tabla, imagen o icono. El aspecto retro se queda en la web.
 - La experiencia dice empresa, fechas y tecnologías. Los proyectos van aparte y no dicen para quién se hicieron, por confidencialidad.
 - Las habilidades son solo las que el autor domina hoy, no todas las que ha usado.
-- Incluye un teléfono que el autor usa solo para trabajo, y no su dirección. El teléfono no sale en la web, donde es más fácil recogerlo de forma automática.
+- Incluye un teléfono que el autor usa solo para trabajo, y no su dirección. El teléfono no sale en la web, para que lo encuentre quien abre el CV y no quien solo pasa por la página. En el repositorio sí se ve.
 - La página de proyectos muestra también los trabajos anteriores, en una lista corta.
-- La página que se imprime solo existe al generar el PDF. No se publica.
+- La página que se imprime solo existe al generar el PDF. Cloudflare no publica si la encuentra.
 
 ## Alternativas
 

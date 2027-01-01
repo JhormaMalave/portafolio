@@ -19,8 +19,11 @@ try {
   await serveFrom(page, folder);
   for (const language of LANGUAGES) {
     await page.goto(`${ORIGIN}/print-cv/${language}/`);
+    // El nombre del archivo sale del perfil, a través de la propia página.
+    const file = await page.locator('meta[name="file"]').getAttribute('content');
+    if (!file) throw new Error('Falta `cv` en src/content/profile.yaml');
     await page.pdf({
-      path: join(PUBLIC, `cv-jhorma-malave-${language}.pdf`),
+      path: join(PUBLIC, file),
       format: 'Letter',
       tagged: true,
       preferCSSPageSize: true,

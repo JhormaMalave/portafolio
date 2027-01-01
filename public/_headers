@@ -1,0 +1,3 @@
+# Los PDF no pueden llevar la etiqueta que oculta las páginas a los buscadores (decisión 0018).
+/*.pdf
+  X-Robots-Tag: noindex

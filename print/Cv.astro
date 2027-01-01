@@ -57,7 +57,7 @@ const plain = (url: string) => url.replace(/^https:\/\/(www\.)?|\/$/g, '');
     <meta charset="utf-8" />
     <meta name="robots" content="noindex" />
     <title>{`${profile.name} - ${profile.role[language]} - ${TEXTS[language].cv}`}</title>
-    <meta name="author" content={profile.name} />
+    <meta name="file" content={profile.cv?.[language]} />
   </head>
   <body>
     <h1>{profile.name}</h1>
@@ -85,10 +85,10 @@ const plain = (url: string) => url.replace(/^https:\/\/(www\.)?|\/$/g, '');
     ))}
 
     <h2>{headings.experience}</h2>
-    {jobs.map(({ company, location, start, end, stack }) => (
+    {jobs.map(({ company, role, location, start, end, stack }) => (
       <section>
         <h3>
-          {profile.role[language]}, {company}
+          {role[language]}, {company}
         </h3>
         <p>
           {location[language]} | {dates(start, end)}

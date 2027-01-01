@@ -41,11 +41,12 @@ export const project = z.strictObject({
 export const job = z
   .strictObject({
     company: text,
+    role: phrase,
     location: phrase,
     start: month,
     /** Sin fecha de fin, es el empleo actual. */
     end: month.optional(),
-    /** Tecnologías principales. Solo se usa en el CV. */
+    /** Tecnologías principales. Como el cargo, solo se usa en el CV. */
     stack: bilingual,
   })
   .refine(({ start, end }) => !end || start <= end, 'La fecha de fin es anterior a la de inicio');

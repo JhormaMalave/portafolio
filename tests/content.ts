@@ -36,3 +36,15 @@ export const EVIDENCE = [
 
 /** Teléfono del CV, que no debe salir en la web. */
 export const PHONE = /^phone: (.+)/m.exec(read('cv.yaml'))?.[1] ?? '';
+
+export const LINKEDIN = /^linkedin: (\S+)/m.exec(profile)?.[1] ?? '';
+
+/** Título de cada trabajo anterior, en un idioma. */
+export function earlierTitles(language: Language): string[] {
+  const block =
+    read('cv.yaml')
+      .split(/^earlier:\n/m)[1]
+      ?.split(/^\S/m)[0] ?? '';
+  const titles = block.matchAll(/- title:\n {6}es: (.+)\n {6}en: (.+)/g);
+  return [...titles].map(([, es = '', en = '']) => ({ es, en })[language]);
+}
