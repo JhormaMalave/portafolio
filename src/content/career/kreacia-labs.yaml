@@ -4,3 +4,6 @@ location:
   en: Mexico, remote
 start: 2021-03
 end: 2022-11
+stack:
+  es: Ruby on Rails, React
+  en: Ruby on Rails, React

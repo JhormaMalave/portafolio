@@ -21,6 +21,7 @@ export interface TerminalData {
   bio: string;
   email: string;
   github: string;
+  linkedin?: string | undefined;
   cv?: string | undefined;
   projects: {
     title: string;
@@ -163,6 +164,7 @@ export function execute(input: string, data: TerminalData): Output {
     case 'contact':
       return lines(
         { text: data.email, href: `mailto:${data.email}` },
+        ...(data.linkedin ? [{ text: 'LinkedIn', href: data.linkedin }] : []),
         { text: 'GitHub', href: data.github },
         ...(data.cv ? [{ text: texts.downloadCv, href: data.cv }] : []),
       );

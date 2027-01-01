@@ -41,6 +41,7 @@ interface Texts {
   seeWork: string;
   career: string;
   projectsIntro: string;
+  earlier: string;
   problem: string;
   contribution: string;
   result: string;
@@ -93,6 +94,7 @@ export const TEXTS: Record<Language, Texts> = {
     seeWork: 'Ver cómo trabajo',
     career: 'Trayectoria',
     projectsIntro: 'Casos reales, con el problema, lo que hice y el resultado.',
+    earlier: 'Antes también hice',
     problem: 'Problema',
     contribution: 'Qué hice',
     result: 'Resultado',
@@ -146,6 +148,7 @@ export const TEXTS: Record<Language, Texts> = {
     seeWork: 'See how I work',
     career: 'Career',
     projectsIntro: 'Real cases, with the problem, what I did and the result.',
+    earlier: 'Earlier work',
     problem: 'Problem',
     contribution: 'What I did',
     result: 'Result',

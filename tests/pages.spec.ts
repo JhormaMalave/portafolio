@@ -145,7 +145,7 @@ test.describe('portada', () => {
         page.getByRole('heading', { level: 1, name: 'Jhorma Malave', exact: true }),
         page.getByText(role, { exact: true }),
         page.getByText(experience),
-        page.getByText(/Ruby on Rails, JavaScript/),
+        page.getByText(/Ruby on Rails, React/),
         page.getByRole('banner').getByRole('link', { name: TEXTS[language].pages.contact }),
       ]) {
         await expect(locator).toBeInViewport({ ratio: 1 });
@@ -166,6 +166,7 @@ test.describe('portada', () => {
         `mailto:${EMAIL}`,
       );
       await expect(contact.getByRole('link', { name: 'GitHub' })).toBeVisible();
+      await expect(contact.getByRole('link', { name: 'LinkedIn' })).toBeVisible();
       await expect(contact.getByRole('link', { name: downloadCv })).toHaveCount(CV ? 1 : 0);
 
       const main = page.getByRole('main');
@@ -205,7 +206,7 @@ test.describe('proyectos', () => {
       await page.goto(PATHS.projects[language]);
       const { problem, contribution, result, stack } = TEXTS[language];
       const links = page.locator('#projects').getByRole('link');
-      const cases = page.locator('.case');
+      const cases = page.locator('.case:has(dl)');
       expect(await links.count()).toBeGreaterThan(1);
       expect(await cases.count()).toBe(await links.count());
       for (const link of await links.all()) {
@@ -224,6 +225,8 @@ test.describe('proyectos', () => {
         expect((await caseItem.locator('dd').allInnerTexts()).map(singleLine)).toEqual(expected);
         expect(name).toBe(readField(id, 'title', language));
       }
+      const earlier = page.getByRole('region', { name: TEXTS[language].earlier });
+      expect(await earlier.getByRole('heading', { level: 3 }).count()).toBeGreaterThan(1);
     });
   }
 });

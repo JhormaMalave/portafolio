@@ -3,3 +3,6 @@ location:
   es: Chile, en remoto
   en: Chile, remote
 start: 2023-04
+stack:
+  es: Ruby on Rails, React
+  en: Ruby on Rails, React

@@ -39,3 +39,5 @@ Crea `src/content/projects/nombre-corto.yaml` con los campos de `src/content/sch
 ## 4. Confirmar
 
 Enseña al autor los dos idiomas, uno al lado del otro, y señala qué frase sale de cada dato que dio. Cuando confirme que todo es cierto y publicable, cambia a `status: confirmed`.
+
+Si el proyecto también debe estar en el CV, añádelo a `featured` en `src/content/cv.yaml` y ejecuta `npm run cv`.

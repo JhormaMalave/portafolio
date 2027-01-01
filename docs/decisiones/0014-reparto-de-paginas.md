@@ -12,8 +12,8 @@ El prototipo mostraba todo en una página. Las definitivas deben servir a quien 
 - **Inicio:** quién es el autor, qué hace, cómo contactarlo y su trayectoria. Enlaza a los proyectos, pero no los resume.
 - **Proyectos:** todos los casos en una sola página, con un índice que lleva a cada uno.
 - **Cómo trabajo:** cuatro pasos, cada uno con un enlace a su prueba en este repositorio.
-- **Contacto:** correo, CV y GitHub.
-- **Lo que falta no se anuncia.** Mientras no haya CV, no aparece en el menú ni en Contacto. Al añadir el PDF y su ruta en `src/content/profile.yaml`, aparece en los dos sitios.
+- **Contacto:** correo, CV, LinkedIn y GitHub.
+- **Lo que falta no se anuncia.** Mientras no haya CV, no aparece en el menú ni en Contacto. Al añadir los PDF y sus rutas en `src/content/profile.yaml`, aparece en los dos sitios ([decisión 0019](0019-cv-generado.md)).
 - **La página de error lleva los dos idiomas,** porque se sirve en cualquier dirección que no exista y no se sabe cuál lee quien llega.
 - El prototipo se retira: estas páginas lo sustituyen.
 

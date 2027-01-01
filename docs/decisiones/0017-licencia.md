@@ -13,7 +13,7 @@ El repositorio es público para que se pueda ver y estudiar. Sin licencia, nadie
 - Quedan fuera, con todos los derechos reservados:
   - los textos de `src/content/`;
   - el nombre y los datos del autor;
-  - el CV, cuando exista;
+  - el CV, `public/cv-*.pdf`;
   - las imágenes para compartir, `public/share-*.png`.
 - El [README](../../README.md#licencia) explica el reparto, y un aviso en `src/content/` lo recuerda. `LICENSE` conserva el texto exacto de MIT para que GitHub lo reconozca.
 

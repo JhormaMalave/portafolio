@@ -11,6 +11,13 @@ export async function readProfile() {
   return entry.data;
 }
 
+/** Lo que solo está en el CV, y los trabajos anteriores que también muestra Proyectos. */
+export async function readCv() {
+  const entry = await getEntry('cv', 'cv');
+  if (!entry) throw new Error('Falta src/content/cv.yaml');
+  return entry.data;
+}
+
 export async function readWork() {
   const entry = await getEntry('work', 'work');
   if (!entry) throw new Error('Falta src/content/work.yaml');
