@@ -93,9 +93,11 @@ const plain = (url: string) => url.replace(/^https:\/\/(www\.)?|\/$/g, '');
         <p>
           {location[language]} | {dates(start, end)}
         </p>
-        <p>
-          {headings.technologies}: {stack[language]}
-        </p>
+        {stack && (
+          <p>
+            {headings.technologies}: {stack[language]}
+          </p>
+        )}
       </section>
     ))}
 

@@ -25,7 +25,7 @@ Su autor programa en Ruby on Rails, React y TypeScript, y con la IA escribe cada
 
 - **Nombre:** Jhorma Malave.
 - **Cargo:** desarrollador full stack.
-- **Experiencia:** desde 2021, casi siempre en remoto, para empresas de México y Chile. También presencial en Caracas, donde vive.
+- **Experiencia:** desde 2020, casi siempre en remoto, para empresas de México y Chile. También presencial en Caracas, donde vive.
 - **Tecnologías:** Ruby on Rails, React y TypeScript. Solo se destacan las que el autor domina hoy.
 
 El tono es descriptivo: hechos, sin adjetivos. Los casos no nombran a la empresa ni al cliente, y no incluyen detalles internos.

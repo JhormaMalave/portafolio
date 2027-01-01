@@ -143,8 +143,8 @@ for (const { mode, colorScheme } of MODES) {
 
 test.describe('portada', () => {
   for (const [language, role, experience] of [
-    ['es', 'Desarrollador full stack', 'Desde 2021, casi siempre en remoto'],
-    ['en', 'Full stack developer', 'Since 2021, mostly remote'],
+    ['es', 'Desarrollador full stack', 'Desde 2020, casi siempre en remoto'],
+    ['en', 'Full stack developer', 'Since 2020, mostly remote'],
   ] as const) {
     test(`dice quién es, qué hace y cómo contactarlo sin desplazarse (${language})`, async ({
       page,

@@ -47,7 +47,7 @@ export const job = z
     /** Sin fecha de fin, es el empleo actual. */
     end: month.optional(),
     /** Tecnologías principales. Como el cargo, solo se usa en el CV. */
-    stack: bilingual,
+    stack: bilingual.optional(),
   })
   .refine(({ start, end }) => !end || start <= end, 'La fecha de fin es anterior a la de inicio');
 
