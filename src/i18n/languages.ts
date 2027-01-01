@@ -49,7 +49,7 @@ interface Texts {
   goHome: string;
   openTerminal: string;
   terminalIntro: string;
-  terminalNoScript: string;
+  terminalFallback: string;
   terminalWelcome: string;
   terminalOutput: string;
   terminalPrompt: string;
@@ -94,7 +94,8 @@ export const TEXTS: Record<Language, Texts> = {
     openTerminal: 'Abrir la terminal',
     terminalIntro:
       'Un extra para curiosear. Todo lo que cuenta está también en las páginas del menú.',
-    terminalNoScript: 'La terminal necesita JavaScript. Sin él, usa el menú: no te pierdes nada.',
+    terminalFallback:
+      'La terminal se está cargando. Si no aparece, usa el menú: no te pierdes nada.',
     terminalWelcome: 'Listo. Escribe «ayuda» o pulsa un botón.',
     terminalOutput: 'Respuestas de la terminal',
     terminalPrompt: 'Comando',
@@ -136,8 +137,8 @@ export const TEXTS: Record<Language, Texts> = {
     openTerminal: 'Open the terminal',
     terminalIntro:
       'An extra for the curious. Everything it tells you is also on the pages in the menu.',
-    terminalNoScript:
-      'The terminal needs JavaScript. Without it, use the menu: you are not missing anything.',
+    terminalFallback:
+      'The terminal is loading. If it does not appear, use the menu: you are not missing anything.',
     terminalWelcome: 'Ready. Type "help" or press a button.',
     terminalOutput: 'Terminal responses',
     terminalPrompt: 'Command',

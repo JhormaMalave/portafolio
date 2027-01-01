@@ -97,12 +97,6 @@
 }
 
 /* Terminal */
-@media (scripting: none) {
-  /* Va en <main> para ganar a la regla de abajo. */
-  main .terminal {
-    display: none;
-  }
-}
 .terminal {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -120,6 +114,7 @@
   box-shadow: var(--bevel-sunken);
 }
 .screen a {
+  --focus: var(--screen-link); /* El foco normal no se ve sobre la pantalla oscura. */
   color: var(--screen-link);
 }
 .screen .echo {

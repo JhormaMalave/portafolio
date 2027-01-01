@@ -15,6 +15,8 @@ export default function Terminal({ data }: { data: TerminalData }) {
   // Posición en el historial, contando desde el final. 0 es la línea que se está escribiendo.
   const [recall, setRecall] = useState(0);
   const history = useRef<string[]>([]);
+  /** Lo que había a medio escribir al empezar a recorrer el historial. */
+  const draft = useRef('');
   const nextId = useRef(1);
   const log = useRef<HTMLDivElement>(null);
   const last = useRef<HTMLDivElement>(null);
@@ -45,11 +47,14 @@ export default function Terminal({ data }: { data: TerminalData }) {
   // Solo las flechas: el tabulador debe seguir sirviendo para salir de aquí.
   const browseHistory = (event: KeyboardEvent) => {
     const step = { ArrowUp: 1, ArrowDown: -1 }[event.key];
-    if (!step) return;
-    event.preventDefault();
+    // Con Mayús se selecciona texto, y al componer un carácter las flechas eligen cuál.
+    if (!step || event.shiftKey || event.nativeEvent.isComposing) return;
     const position = Math.min(Math.max(recall + step, 0), history.current.length);
+    if (position === recall) return;
+    event.preventDefault();
+    if (recall === 0) draft.current = value;
     setRecall(position);
-    setValue(position === 0 ? '' : (history.current.at(-position) ?? ''));
+    setValue(position === 0 ? draft.current : (history.current.at(-position) ?? ''));
   };
 
   return (
@@ -81,7 +86,10 @@ export default function Terminal({ data }: { data: TerminalData }) {
         <input
           id="command"
           value={value}
-          onChange={(event) => setValue(event.target.value)}
+          onChange={(event) => {
+            setValue(event.target.value);
+            setRecall(0); // Lo recuperado y cambiado pasa a ser texto nuevo.
+          }}
           onKeyDown={browseHistory}
           autoCapitalize="none"
           autoComplete="off"

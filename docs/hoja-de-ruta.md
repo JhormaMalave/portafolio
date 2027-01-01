@@ -127,7 +127,7 @@ Los criterios visuales se comprueban a 1366×768 (escritorio) y a 390×844 (móv
 **Issue:** [#9](https://github.com/JhormaMalave/portafolio/issues/9)
 
 - [x] Todo lo que ofrece la terminal también está en el menú.
-- [x] Funciona con teclado y con lector de pantalla.
+- [x] Funciona con teclado y con lector de pantalla. Falta probarla con [un lector real](verificaciones-pendientes.md).
 - [x] Su JavaScript solo se carga donde se usa.
 
 ## Fase 9: Lanzamiento

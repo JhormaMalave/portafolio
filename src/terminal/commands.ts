@@ -1,5 +1,5 @@
 // Lógica de la terminal, sin React ni navegador: recibe lo que se escribe y devuelve líneas.
-import type { Language } from '../i18n/languages.ts';
+import { TEXTS, type Language } from '../i18n/languages.ts';
 
 export interface Line {
   text: string;
@@ -29,7 +29,7 @@ export interface TerminalData {
     result: string;
     href: string;
   }[];
-  steps: { title: string; text: string; href: string }[];
+  steps: { title: string; text: string; evidence: string; href: string }[];
   jobs: { company: string; location: string; period: string }[];
   otherLanguage: { name: string; href: string; lang: Language };
 }
@@ -48,7 +48,8 @@ const NAMES = {
 } as const satisfies Record<string, Record<Language, string>>;
 type Command = keyof typeof NAMES;
 
-const TEXTS = {
+/** Lo que solo dice la terminal. El resto de la interfaz está en `languages.ts`. */
+const MESSAGES = {
   es: {
     help: 'Escribe un comando o pulsa uno de los botones:',
     descriptions: {
@@ -65,11 +66,7 @@ const TEXTS = {
     },
     openHint: 'Para ver uno: abrir y su número.',
     whichProject: (total: number) => `Dime cuál, del 1 al ${total}. Por ejemplo: abrir 1`,
-    problem: 'Problema',
-    contribution: 'Qué hice',
-    result: 'Resultado',
     seePage: 'Ver en la página de proyectos',
-    cv: 'Descargar CV (PDF)',
     modeChanged: 'Modo cambiado.',
     unknown: (input: string) => `No conozco «${input}». Prueba con: ayuda`,
   },
@@ -89,11 +86,7 @@ const TEXTS = {
     },
     openHint: 'To read one: open and its number.',
     whichProject: (total: number) => `Tell me which one, from 1 to ${total}. For example: open 1`,
-    problem: 'Problem',
-    contribution: 'What I did',
-    result: 'Result',
     seePage: 'See it on the projects page',
-    cv: 'Download CV (PDF)',
     modeChanged: 'Mode changed.',
     unknown: (input: string) => `I don't know "${input}". Try: help`,
   },
@@ -123,6 +116,7 @@ export const shortcuts = (language: Language): string[] =>
   );
 
 export function execute(input: string, data: TerminalData): Output {
+  const messages = MESSAGES[data.language];
   const texts = TEXTS[data.language];
   const [word = '', argument = ''] = normalize(input).split(/\s+/);
   const lines = (...items: (string | Line)[]): Output => ({
@@ -132,29 +126,35 @@ export function execute(input: string, data: TerminalData): Output {
   switch (findCommand(word)) {
     case 'help':
       return lines(
-        texts.help,
+        messages.help,
         ...COMMANDS.map(
-          (command) => `${commandName(command, data.language)}: ${texts.descriptions[command]}`,
+          (command) => `${commandName(command, data.language)}: ${messages.descriptions[command]}`,
         ),
       );
     case 'about':
       return lines(`${data.name}. ${data.role}.`, data.bio);
     case 'projects':
-      return lines(...data.projects.map(({ title }, i) => `${i + 1}. ${title}`), texts.openHint);
+      return lines(
+        ...data.projects.map(({ title, href }, i) => ({ text: `${i + 1}. ${title}`, href })),
+        messages.openHint,
+      );
     case 'open': {
       const project = /^\d+$/.test(argument) ? data.projects[Number(argument) - 1] : undefined;
-      if (!project) return lines(texts.whichProject(data.projects.length));
+      if (!project) return lines(messages.whichProject(data.projects.length));
       return lines(
         project.title,
         `${texts.problem}: ${project.problem}`,
         `${texts.contribution}: ${project.contribution}`,
         `${texts.result}: ${project.result}`,
-        { text: texts.seePage, href: project.href },
+        { text: messages.seePage, href: project.href },
       );
     }
     case 'work':
       return lines(
-        ...data.steps.map(({ title, text, href }) => ({ text: `${title}. ${text}`, href })),
+        ...data.steps.flatMap(({ title, text, evidence, href }) => [
+          { text: `${title}. ${text}` },
+          { text: evidence, href },
+        ]),
       );
     case 'career':
       return lines(
@@ -164,17 +164,17 @@ export function execute(input: string, data: TerminalData): Output {
       return lines(
         { text: data.email, href: `mailto:${data.email}` },
         { text: 'GitHub', href: data.github },
-        ...(data.cv ? [{ text: texts.cv, href: data.cv }] : []),
+        ...(data.cv ? [{ text: texts.downloadCv, href: data.cv }] : []),
       );
     case 'language': {
       const { name, href, lang } = data.otherLanguage;
       return lines({ text: name, href, lang });
     }
     case 'mode':
-      return { ...lines(texts.modeChanged), effect: 'toggle-mode' };
+      return { ...lines(messages.modeChanged), effect: 'toggle-mode' };
     case 'clear':
       return { lines: [], effect: 'clear' };
     default:
-      return word ? lines(texts.unknown(input.trim())) : lines();
+      return word ? lines(messages.unknown(input.trim())) : lines();
   }
 }

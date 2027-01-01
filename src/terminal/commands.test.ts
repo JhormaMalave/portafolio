@@ -16,7 +16,14 @@ const spanish: TerminalData = {
     result: `Resultado ${n}`,
     href: `/proyectos/#caso-${n}`,
   })),
-  steps: [{ title: 'Paso', text: 'Explicación.', href: 'https://example.com/paso' }],
+  steps: [
+    {
+      title: 'Paso',
+      text: 'Explicación.',
+      evidence: 'Ver el paso',
+      href: 'https://example.com/paso',
+    },
+  ],
   jobs: [{ company: 'Empresa', location: 'Remoto', period: 'Hoy' }],
   otherLanguage: { name: 'English', href: '/en/terminal/', lang: 'en' },
 };
@@ -52,10 +59,22 @@ describe('los comandos', () => {
     assert.match(answer('abrir 1', english), /What I did: Aporte 1/);
   });
 
-  test('abrir muestra el proyecto pedido y enlaza a su página', () => {
-    const { lines } = execute('abrir 2', spanish);
-    assert.equal(lines[0]?.text, 'Caso 2');
-    assert.equal(lines.at(-1)?.href, '/proyectos/#caso-2');
+  test('abrir muestra cada dato del proyecto pedido con su nombre', () => {
+    assert.deepEqual(execute('abrir 2', spanish).lines, [
+      { text: 'Caso 2' },
+      { text: 'Problema: Problema 2' },
+      { text: 'Qué hice: Aporte 2' },
+      { text: 'Resultado: Resultado 2' },
+      { text: 'Ver en la página de proyectos', href: '/proyectos/#caso-2' },
+    ]);
+  });
+
+  test('la lista de proyectos enlaza a cada uno, sin tener que escribir', () => {
+    const { lines } = execute('proyectos', spanish);
+    assert.deepEqual(lines.slice(0, 2), [
+      { text: '1. Caso 1', href: '/proyectos/#caso-1' },
+      { text: '2. Caso 2', href: '/proyectos/#caso-2' },
+    ]);
   });
 
   test('abrir sin un número válido dice cuáles hay', () => {

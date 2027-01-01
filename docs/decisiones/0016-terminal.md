@@ -10,8 +10,8 @@ La terminal es un extra para quien quiera curiosear. No puede ser necesaria para
 ## Decisión
 
 - Tiene su propia página, `/terminal/` y `/en/terminal/`. Se llega desde un enlace de la portada; no ocupa sitio en el menú.
-- Solo repite lo que ya está en las páginas del menú. Una prueba compara los textos.
-- Los comandos más útiles son también botones: nadie tiene que escribir.
+- Solo repite lo que ya está en las páginas del menú. Una prueba ejecuta los comandos y busca cada respuesta en esas páginas.
+- Los comandos más útiles son también botones, y cada proyecto de la lista es un enlace: nadie tiene que escribir.
 - Se entienden en los dos idiomas, sin importar mayúsculas ni tildes, y responden en el idioma de la página.
 - La lógica está en `src/terminal/commands.ts`, sin React ni navegador. El componente solo dibuja y recoge lo que se escribe.
 - La pantalla es una región `log`, que los lectores de pantalla anuncian al recibir texto. El tabulador nunca se queda atrapado.
@@ -26,5 +26,5 @@ La terminal es un extra para quien quiera curiosear. No puede ser necesaria para
 ## Consecuencias
 
 - Esa página descarga unos 72 KB comprimidos de JavaScript. Las demás siguen sin descargar ningún archivo de JavaScript, y una prueba lo comprueba.
-- Sin JavaScript, la terminal no aparece y un aviso remite al menú.
+- La terminal aparece cuando ya funciona. Mientras carga, si falla la descarga o sin JavaScript, un aviso remite al menú.
 - Un comando nuevo se añade en un solo archivo, y los tipos exigen su nombre y su descripción en los dos idiomas.

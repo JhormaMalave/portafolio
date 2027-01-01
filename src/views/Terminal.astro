@@ -29,9 +29,10 @@ const data: TerminalData = {
     result: result[language],
     href: `${PATHS.projects[language]}#${id}`,
   })),
-  steps: (await readWork()).steps.map(({ title, text, link }) => ({
+  steps: (await readWork()).steps.map(({ title, text, evidence, link }) => ({
     title: title[language],
     text: text[language],
+    evidence: evidence[language],
     href: link,
   })),
   jobs: (await readCareer()).map(({ company, location, start, end }) => ({
@@ -45,8 +46,8 @@ const data: TerminalData = {
 
 <Window id="terminal" title={texts.pages.terminal} level="h1" class="terminal-window">
   <p class="intro">{texts.terminalIntro}</p>
-  <noscript>
-    <p class="intro">{texts.terminalNoScript}</p>
-  </noscript>
-  <Terminal {data} client:load />
+  <Terminal {data} client:only="react">
+    {/* Se ve hasta que la terminal funciona: nunca hay una que no responda. */}
+    <p slot="fallback">{texts.terminalFallback}</p>
+  </Terminal>
 </Window>

@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { LANGUAGES, MENU, otherLanguage, PAGES, PATHS, TEXTS } from '../src/i18n/languages.ts';
 import { CV } from './content.ts';
+import { openPage } from './open-page.ts';
 
 const ALL = PAGES.flatMap((pageId) =>
   LANGUAGES.map((language) => ({ pageId, language, path: PATHS[pageId][language] })),
@@ -52,7 +53,7 @@ test.describe('idioma', () => {
       page,
     }) => {
       const other = otherLanguage(language);
-      await page.goto(path);
+      await openPage(page, path);
       await expect(page.locator('html')).toHaveAttribute('lang', language);
       for (const target of [other, language]) {
         const selector = taskbar(page).getByRole('link', {
@@ -136,7 +137,7 @@ test.describe('teclado', () => {
     test(`el foco se ve en cada parada y nada lo tapa (${colorScheme})`, async ({ page }) => {
       await page.emulateMedia({ colorScheme });
       for (const { path } of ALL) {
-        await page.goto(path);
+        await openPage(page, path);
         const total = await page.locator('a[href], button:visible').count();
         const stops: string[] = [];
         for (let i = 0; i < total; i++) {
@@ -223,7 +224,7 @@ test('con movimiento reducido no hay animaciones', async ({ page }) => {
 test('en móvil hay una sola columna', async ({ page, isMobile }) => {
   test.skip(!isMobile);
   for (const { path } of ALL) {
-    await page.goto(path);
+    await openPage(page, path);
     expect(
       await page.locator('.desktop').evaluate((e) => getComputedStyle(e).gridTemplateColumns),
     ).toMatch(/^[\d.]+px$/);
