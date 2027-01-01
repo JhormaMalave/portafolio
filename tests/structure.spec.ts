@@ -272,7 +272,7 @@ test('los estilos de una página ganan a los comunes', async ({ page, isMobile }
     expect(left, `${id} va a la derecha de Inicio`).toBeGreaterThan(home.right);
     expect(bottom, `${id} no baja más que Inicio`).toBeLessThan(home.bottom);
   }
-  expect((await box('career')).left, 'Trayectoria va escalonada').toBeGreaterThan(home.left + 100);
+  expect((await box('career')).left, 'Trayectoria va escalonada').toBeGreaterThan(home.left + 150);
 });
 
 test('una página sin traducción no se presenta como otra', async ({ page }) => {

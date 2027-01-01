@@ -23,6 +23,8 @@ La IA nombró en español las variables, las funciones y los archivos, porque la
 ## Consecuencias
 
 - Es un cambio grande sin efecto visible. Se comprobó comparando el texto y la posición de cada elemento con el sitio publicado.
-- La lista de palabras no es completa. Se amplía cuando se escapa una.
+- La lista de palabras no es completa. Se amplía cuando se escapa una. Tampoco incluye las que también existen en inglés, como `actual` o `principal`.
+- La regla no mira CSS, YAML, nombres de archivo ni claves entre comillas.
+- Cambian las anclas del contenido y de las ventanas, como `#contenido` o `#contacto`. El sitio no enlazaba a las de las ventanas. Las de los casos se conservan.
 - El modo elegido por quien ya visitó el sitio se olvida una vez, porque cambia el nombre con el que se guarda.
 - Las decisiones anteriores muestran las rutas de archivo actuales, para que sus enlaces funcionen.

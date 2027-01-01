@@ -11,7 +11,7 @@ import { read } from './shell.ts';
 
 const PROTECTED = 'main';
 
-/** `main`: el push actualiza main. `duda`: no se puede saber. `null`: se permite. */
+/** `main`: el push actualiza main. `uncertain`: no se puede saber. `null`: se permite. */
 export type Result = 'main' | 'uncertain' | null;
 /** Devuelve la rama de una carpeta, o `null` si no se puede leer. */
 export type ReadBranch = (folder: string) => string | null;

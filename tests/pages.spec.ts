@@ -289,9 +289,9 @@ test.describe('sin JavaScript', () => {
 });
 
 test('sin light-dark() se conservan los colores de día y el foco', async ({ page }) => {
-  await page.route('**/*.css', async (path) => {
-    const response = await path.fetch();
-    await path.fulfill({
+  await page.route('**/*.css', async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({
       response,
       body: (await response.text()).replaceAll('light-dark(', 'no-existe('),
     });

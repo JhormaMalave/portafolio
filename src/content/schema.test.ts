@@ -41,14 +41,14 @@ describe('esquema de un proyecto', () => {
     assert.ok(isValid({ link: { url: 'https://example.com', text: { es: 'Ver', en: 'See' } } }));
   });
 
-  for (const readField of Object.keys(complete())) {
-    test(`rechaza que falte «${readField}»`, () => assert.ok(!isValid({ [readField]: undefined })));
+  for (const field of Object.keys(complete())) {
+    test(`rechaza que falte «${field}»`, () => assert.ok(!isValid({ [field]: undefined })));
   }
-  for (const readField of ['title', 'summary', 'problem', 'contribution', 'result', 'stack']) {
-    test(`rechaza «${readField}» sin inglés, sin español o vacío`, () => {
-      assert.ok(!isValid({ [readField]: { es: 'Hola' } }));
-      assert.ok(!isValid({ [readField]: { en: 'Hello' } }));
-      assert.ok(!isValid({ [readField]: { es: 'Hola', en: '  ' } }));
+  for (const field of ['title', 'summary', 'problem', 'contribution', 'result', 'stack']) {
+    test(`rechaza «${field}» sin inglés, sin español o vacío`, () => {
+      assert.ok(!isValid({ [field]: { es: 'Hola' } }));
+      assert.ok(!isValid({ [field]: { en: 'Hello' } }));
+      assert.ok(!isValid({ [field]: { es: 'Hola', en: '  ' } }));
     });
   }
   test('rechaza una frase copiada sin traducir', () => {
@@ -96,13 +96,10 @@ describe('perfil, empleos y forma de trabajar', () => {
   for (const kind of ['profile', 'job', 'step', 'work'] as const) {
     test(`${kind}: acepta datos completos y exige cada frase en los dos idiomas`, () => {
       assert.ok(accepts[kind]({}));
-      for (const readField of PHRASES[kind]) {
-        assert.ok(!accepts[kind]({ [readField]: undefined }), `falta ${readField}`);
-        assert.ok(!accepts[kind]({ [readField]: { es: 'Hola' } }), `${readField} sin inglés`);
-        assert.ok(
-          !accepts[kind]({ [readField]: { es: 'Hola', en: 'Hola' } }),
-          `${readField} sin traducir`,
-        );
+      for (const field of PHRASES[kind]) {
+        assert.ok(!accepts[kind]({ [field]: undefined }), `falta ${field}`);
+        assert.ok(!accepts[kind]({ [field]: { es: 'Hola' } }), `${field} sin inglés`);
+        assert.ok(!accepts[kind]({ [field]: { es: 'Hola', en: 'Hola' } }), `${field} sin traducir`);
       }
     });
   }

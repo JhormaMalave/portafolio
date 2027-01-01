@@ -54,7 +54,7 @@ describe('formatear', () => {
     writeFileSync(join(repo, '.prettierignore'), '.claude/worktrees/\n');
     execFileSync('git', ['init', '-q', repo]);
     git('add', '.prettierrc.json', '.prettierignore');
-    git('commit', '-qm', 'home');
+    git('commit', '-qm', 'inicio');
     git('worktree', 'add', '-q', '.claude/worktrees/copia');
   });
   after(() => rmSync(base, { recursive: true }));
